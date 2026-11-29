@@ -736,6 +736,9 @@ class Phykit:
                 quartet_network (alias: quartet_net; qnet; nanuq)
                     - quartet-based network inference (NANUQ-style)
                       distinguishing ILS from hybridization
+                topology_robustness
+                    Compare quartet support across assemblies or alignments
+
                 topology_landscape (alias: topomap)
                 topology_autocorrelation (alias: topo_ac)
                   map focal gene-tree concordance across reference genomes
@@ -7711,6 +7714,21 @@ class Phykit:
         _run_service(parser, argv, TopologyLandscape)
 
     @staticmethod
+    def topology_robustness(argv):
+        parser = _new_parser(description="Compare quartet support across matched assemblies or alignments.")
+        parser.add_argument("--scores", required=True, help="Matched gene and representation score TSV")
+        parser.add_argument("--score-type", choices=("log-likelihood", "quartet-support"),
+                            default="log-likelihood", help="Score units; quartet support uses 0–1 proportions")
+        parser.add_argument("--baseline", required=True, help="Baseline representation identifier")
+        parser.add_argument("--coordinates", nargs=3, metavar=("REFERENCE", "FORMAT", "PATH"),
+                            help="Optional BED or TSV gene coordinates for one reference")
+        parser.add_argument("--min-margin", type=float, default=0.0,
+                            help="Minimum winning margin (exclusive), per site for log likelihoods")
+        parser.add_argument("--output-prefix", "-o", required=True, help="Output file prefix")
+        _add_json_argument(parser)
+        _run_service(parser, argv, TopologyRobustness)
+
+    @staticmethod
     def topology_autocorrelation(argv):
         parser = _new_parser(description=_dedent(f"""\
             {help_header}
@@ -11009,6 +11027,10 @@ def quartet_network(argv=None):
 
 def topology_landscape(argv=None):
     Phykit.topology_landscape(_cli_argv(argv))
+
+
+def topology_robustness(argv=None):
+    Phykit.topology_robustness(_cli_argv(argv))
 
 
 def topology_autocorrelation(argv=None):

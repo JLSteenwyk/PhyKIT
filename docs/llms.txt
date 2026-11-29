@@ -2,7 +2,7 @@
 
 > Command-line tools for processing and analyzing multiple sequence alignments, phylogenetic trees, and comparative trait data.
 
-Documentation version: 2.9.3
+Documentation version: 2.10.0
 
 ## Start
 
@@ -118,6 +118,7 @@ Documentation version: 2.9.3
 - [spectral_discordance](https://jlsteenwyk.github.io/PhyKIT/reference/commands/spectral_discordance.html): PCA ordination and clustering of gene tree topologies
 - [topology_autocorrelation](https://jlsteenwyk.github.io/PhyKIT/reference/commands/topology_autocorrelation.html): Measure distance-dependent excess agreement among genomic gene-tree topologies
 - [topology_landscape](https://jlsteenwyk.github.io/PhyKIT/reference/commands/topology_landscape.html): Map focal gene-tree concordance across genomic neighborhoods
+- [topology_robustness](https://jlsteenwyk.github.io/PhyKIT/reference/commands/topology_robustness.html): Compare quartet support across matched assemblies or alignments
 - [tree_space](https://jlsteenwyk.github.io/PhyKIT/reference/commands/tree_space.html): Visualize gene tree topology space via MDS, t-SNE, UMAP, or clustered distance heatmap
 ### Tree manipulation & utilities
 - [branch_length_multiplier](https://jlsteenwyk.github.io/PhyKIT/reference/commands/branch_length_multiplier.html): Multiply branch lengths by a factor

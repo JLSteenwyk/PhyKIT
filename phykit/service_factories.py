@@ -106,6 +106,7 @@ CharacterMap = _LazyServiceFactory("phykit.services.tree.character_map", "Charac
 PhyloHeatmap = _LazyServiceFactory("phykit.services.tree.phylo_heatmap", "PhyloHeatmap")
 PruneTree = _LazyServiceFactory("phykit.services.tree.prune_tree", "PruneTree")
 QuartetPie = _LazyServiceFactory("phykit.services.tree.quartet_pie", "QuartetPie")
+TopologyRobustness = _LazyServiceFactory("phykit.services.tree.topology_robustness", "TopologyRobustness")
 TopologyLandscape = _LazyServiceFactory("phykit.services.tree.topology_landscape", "TopologyLandscape")
 TopologyAutocorrelation = _LazyServiceFactory("phykit.services.tree.topology_autocorrelation", "TopologyAutocorrelation")
 RenameTreeTips = _LazyServiceFactory("phykit.services.tree.rename_tree_tips", "RenameTreeTips")

@@ -2,6 +2,16 @@
   "schema_version": 1,
   "commands": [
     {
+      "canonical": "topology_robustness",
+      "handler": "topology_robustness",
+      "aliases": [],
+      "entry_points": ["pk_topology_robustness"],
+      "title": "Topology robustness",
+      "summary": "Compare quartet support across matched assemblies or alignments",
+      "categories": ["Tree comparison & consensus"],
+      "page": "reference/commands/topology_robustness.rst"
+    },
+    {
       "canonical": "topology_autocorrelation",
       "handler": "topology_autocorrelation",
       "aliases": ["topo_ac"],

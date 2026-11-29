@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "phykit_version": "2.9.3",
+  "phykit_version": "2.10.0",
   "generated_from": [
     "phykit/cli_registry.py",
     "live argparse parsers",
@@ -23852,6 +23852,148 @@
         "file_options": [
           "--output-prefix",
           "--plot-output"
+        ],
+        "json": {
+          "available": true,
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": [
+              "object",
+              "array"
+            ],
+            "description": "Command-specific fields are documented on the canonical page and in checked examples."
+          },
+          "examples": []
+        }
+      }
+    },
+    {
+      "canonical": "topology_robustness",
+      "handler": "topology_robustness",
+      "aliases": [],
+      "entry_points": [
+        "pk_topology_robustness"
+      ],
+      "title": "Topology robustness",
+      "summary": "Compare quartet support across matched assemblies or alignments",
+      "categories": [
+        "Tree comparison & consensus"
+      ],
+      "page": "reference/commands/topology_robustness.rst",
+      "arguments": [
+        {
+          "name": "scores",
+          "flags": [
+            "--scores"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "score_type",
+          "flags": [
+            "--score-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "log-likelihood",
+          "choices": [
+            "log-likelihood",
+            "quartet-support"
+          ],
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "baseline",
+          "flags": [
+            "--baseline"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "coordinates",
+          "flags": [
+            "--coordinates"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": 3,
+          "default": null,
+          "choices": null,
+          "metavar": [
+            "REFERENCE",
+            "FORMAT",
+            "PATH"
+          ],
+          "action": "_StoreAction"
+        },
+        {
+          "name": "min_margin",
+          "flags": [
+            "--min-margin"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "float",
+          "nargs": null,
+          "default": 0.0,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "output_prefix",
+          "flags": [
+            "--output-prefix",
+            "-o"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "json",
+          "flags": [
+            "--json"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        }
+      ],
+      "documentation_url": "reference/commands/topology_robustness.html",
+      "output_contract": {
+        "stdout": "Structured JSON with --json; otherwise command-specific text or data.",
+        "stderr": "Diagnostics and warnings; invalid command syntax exits with status 2.",
+        "file_options": [
+          "--output-prefix"
         ],
         "json": {
           "available": true,

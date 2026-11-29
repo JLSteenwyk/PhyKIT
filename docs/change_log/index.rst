@@ -6,6 +6,13 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**2.10.0**:
+
+* Add ``topology_robustness`` to compare evidence for competing quartet
+  resolutions at matched loci across assemblies or alignments.
+* Accept log likelihoods or quartet support proportions and report
+  changes in resolution and support, with optional genomic coordinates.
+
 **2.9.3**:
 
 * Correct the Pillai approximate F statistic in phylogenetic MANOVA and

@@ -74,6 +74,7 @@ ALIAS_TO_HANDLER: dict[str, str] = {
     "pgwas": "phylo_gwas",
     "vs": "variable_sites",
     # Tree aliases
+    "topology_robustness": "topology_robustness",
     "topology_landscape": "topology_landscape",
     "topomap": "topology_landscape",
     "topology_autocorrelation": "topology_autocorrelation",

@@ -169,3 +169,6 @@ Genetics, doi:10.1534/genetics.116.194720
 it assigns strictly classifiable genes whole votes rather than weighting sampled
 subtree resolutions. Cite PhyKIT for this implementation and describe the strict
 classification and coordinate-window rules used in the analysis.
+
+Use :doc:`topology_robustness` to compare separately scored quartet
+resolutions for matched loci across assemblies or alignments.
