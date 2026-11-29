@@ -8855,6 +8855,20 @@
           "action": "_StoreAction"
         },
         {
+          "name": "min_support",
+          "flags": [
+            "--min-support"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "float",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
           "name": "json",
           "flags": [
             "--json"

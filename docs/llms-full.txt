@@ -4360,6 +4360,7 @@ Categories: Homology assessment
 
 - tree: type=str; required=True; default=None; choices=None
 - -c, --clade: type=str; required=False; default=None; choices=None
+- --min-support: type=float; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
 
 ### Canonical guidance

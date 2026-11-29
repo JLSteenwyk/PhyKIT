@@ -778,3 +778,88 @@ class TestHiddenParalogyCheck(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def _support_checker(tmp_path, newick, clades, min_support):
+    tree_path = tmp_path / "tree.tre"
+    tree_path.write_text(newick)
+    clade_path = tmp_path / "clades.txt"
+    clade_path.write_text("\n".join(" ".join(c) for c in clades) + "\n")
+    checker = HiddenParalogyCheck(
+        Namespace(
+            tree=str(tree_path),
+            clade=str(clade_path),
+            json=False,
+            min_support=min_support,
+        )
+    )
+    return checker, checker.read_clades_file(str(clade_path))
+
+
+# Species B sits inside the E-H clade on a branch with the given support.
+_PARALOG_TREE = (
+    "((A:1,C:1,D:1):1,((B:1,E:1){support}:1,(F:1,(G:1,H:1)100:1)100:1)100:1);"
+)
+
+
+def test_min_support_defaults_to_off():
+    checker = HiddenParalogyCheck(
+        Namespace(tree="t.tre", clade="c.txt", json=False)
+    )
+    assert checker.min_support is None
+
+
+def test_min_support_ignores_weakly_supported_conflict(tmp_path):
+    checker, clades = _support_checker(
+        tmp_path,
+        _PARALOG_TREE.format(support="40"),
+        [["A", "B", "C", "D"]],
+        95,
+    )
+    assert checker._support_aware_results(clades) == [["unresolved", []]]
+
+
+def test_min_support_reports_well_supported_conflict(tmp_path):
+    checker, clades = _support_checker(
+        tmp_path,
+        _PARALOG_TREE.format(support="98"),
+        [["A", "B", "C", "D"]],
+        95,
+    )
+    [result] = checker._support_aware_results(clades)
+    # As in the default mode, unexpected taxa are those that fall inside the
+    # clade's common ancestor when the tree is rooted on the other taxa.
+    assert result[0] == "not_monophyletic"
+    assert sorted(result[1]) == ["E", "F", "G", "H"]
+
+
+def test_min_support_reads_sh_ufboot_labels(tmp_path):
+    newick = "((A:1,B:1)'90.1/97':1,(C:1,D:1)'95/100':1,E:1);"
+    checker, clades = _support_checker(
+        tmp_path, newick, [["A", "B"], ["A", "C"], ["C", "D", "E"]], 95
+    )
+    results = checker._support_aware_results(clades)
+    assert results[0] == ["monophyletic", []]
+    assert results[1][0] == "not_monophyletic"
+    assert sorted(results[1][1]) == ["B", "D", "E"]
+    # C D E is the complement of the supported A B split.
+    assert results[2] == ["monophyletic", []]
+
+    checker.min_support = 98
+    results = checker._support_aware_results(clades)
+    # Both branches (97 and 100 support for A B; 100 for C D) are read from
+    # the last value; A B now falls below 98 and is collapsed.
+    assert results[0] == ["unresolved", []]
+    assert results[1][0] == "not_monophyletic"
+
+
+def test_min_support_without_support_values_matches_default(tmp_path):
+    newick = "((A:1,B:1):1,(C:1,D:1):1,E:1);"
+    checker, clades = _support_checker(
+        tmp_path, newick, [["A", "B"], ["A", "C"], ["E"]], 95
+    )
+    results = checker._support_aware_results(clades)
+    assert results[0] == ["monophyletic", []]
+    assert results[1][0] == "not_monophyletic"
+    assert sorted(results[1][1]) == ["B", "D", "E"]
+    assert results[2] == ["insufficient_taxon_representation"]

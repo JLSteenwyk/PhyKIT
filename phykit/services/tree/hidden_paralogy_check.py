@@ -60,6 +60,92 @@ class HiddenParalogyCheck(Tree):
         parsed = self.process_args(args)
         super().__init__(tree_file_path=parsed["tree_file_path"], clade=parsed["clade"])
         self.json_output = parsed["json_output"]
+        self.min_support = parsed["min_support"]
+
+    @staticmethod
+    def _support_value(clade):
+        """Branch support from a numeric label or the last value of 'a/b'."""
+        if clade.confidence is not None:
+            return float(clade.confidence)
+        name = clade.name
+        if not name:
+            return None
+        try:
+            return float(str(name).split("/")[-1])
+        except ValueError:
+            return None
+
+    def _support_aware_results(self, clades) -> list[list]:
+        """Test each clade against well-supported branches only.
+
+        Branches with support below ``min_support`` are collapsed. A clade is
+        ``not_monophyletic`` only if a remaining split is incompatible with
+        it, ``monophyletic`` if it matches a split exactly, and ``unresolved``
+        if no supported split contradicts it but none recovers it either.
+        Branches without a support value are kept.
+        """
+        from copy import deepcopy
+
+        tree = self.read_tree_file_unmodified()
+        threshold = self.min_support
+        support_value = self._support_value
+
+        def is_weak(clade):
+            # collapse_all only passes internal clades (terminal=False).
+            support = support_value(clade)
+            return support is not None and support < threshold
+
+        tree.collapse_all(is_weak)
+        tips = frozenset(self.get_tip_names_from_tree(tree))
+        splits = []
+        tip_sets = {}
+        for node in tree.find_clades(order="postorder"):
+            if node.is_terminal():
+                tip_sets[id(node)] = frozenset([node.name])
+            else:
+                tip_sets[id(node)] = frozenset().union(
+                    *(tip_sets[id(child)] for child in node.clades)
+                )
+                if node is not tree.root:
+                    splits.append(tip_sets[id(node)])
+
+        res_arr = []
+        for clade in clades:
+            clade_of_interest = tips.intersection(clade)
+            if len(clade_of_interest) <= 1:
+                res_arr.append(["insufficient_taxon_representation"])
+                continue
+            others = tips - clade_of_interest
+            conflict = any(
+                split & clade_of_interest
+                and split - clade_of_interest
+                and clade_of_interest - split
+                and others - split
+                for split in splits
+            )
+            if not conflict:
+                recovered = len(others) <= 1 or any(
+                    split == clade_of_interest or split == others
+                    for split in splits
+                )
+                res_arr.append(
+                    ["monophyletic" if recovered else "unresolved", []]
+                )
+                continue
+            try:
+                rooted = deepcopy(tree)
+                rooted.root_with_outgroup(list(others))
+                subtree = rooted.common_ancestor(list(clade_of_interest))
+                ancestor_tips = set(self.get_tip_names_from_tree(subtree))
+                res_arr.append(
+                    [
+                        "not_monophyletic",
+                        list(clade_of_interest.symmetric_difference(ancestor_tips)),
+                    ]
+                )
+            except (ValueError, AttributeError):
+                res_arr.append(["processing_error"])
+        return res_arr
 
     @staticmethod
     def _process_clade_batch(
@@ -116,6 +202,11 @@ class HiddenParalogyCheck(Tree):
         return batch_results
 
     def run(self) -> None:
+        if self.min_support is not None:
+            clades = self.read_clades_file(self.clade)
+            self.print_results(self._support_aware_results(clades))
+            return
+
         # Read the master tree once to get all tip names
         master_tree = self.read_tree_file_unmodified()
         master_tree_tips = frozenset(self.get_tip_names_from_tree(master_tree))
@@ -263,6 +354,7 @@ class HiddenParalogyCheck(Tree):
             tree_file_path=args.tree,
             clade=args.clade,
             json_output=getattr(args, "json", False),
+            min_support=getattr(args, "min_support", None),
         )
 
     def read_clades_file(self, clades: str) -> list[list[str]]:

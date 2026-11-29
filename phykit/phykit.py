@@ -4579,7 +4579,7 @@ class Phykit:
                   pk_hidden_paralogy_check, pk_clan_check
 
                 Usage:
-                phykit hidden_paralogy_check <tree> -c/--clade <clade_file> [--json]
+                phykit hidden_paralogy_check <tree> -c/--clade <clade_file> [--min-support <float>] [--json]
 
                 Options
                 =====================================================
@@ -4591,6 +4591,24 @@ class Phykit:
                                             what monophyletic clades
                                             to expect
 
+                --min-support               optional support threshold.
+                                            Branches with lower support
+                                            are collapsed first, so a
+                                            clade is reported as
+                                            not_monophyletic only when a
+                                            well-supported branch
+                                            contradicts it. A clade that
+                                            no supported branch
+                                            contradicts but none recovers
+                                            is reported as unresolved.
+                                            Support is read from numeric
+                                            node labels or the last value
+                                            of labels such as "95.2/100"
+                                            (SH-aLRT/UFBoot). Branches
+                                            without support are kept.
+                                            Default: off (all branches
+                                            are used)
+
                 --json                      optional argument to output
                                             results as JSON
                 """
@@ -4598,6 +4616,9 @@ class Phykit:
         )
         parser.add_argument("tree", type=str, help=SUPPRESS)
         parser.add_argument("-c", "--clade", type=str, required=False, help=SUPPRESS)
+        parser.add_argument(
+            "--min-support", type=float, default=None, help=SUPPRESS
+        )
         _add_json_argument(parser)
         _run_service(parser, argv, HiddenParalogyCheck)
 

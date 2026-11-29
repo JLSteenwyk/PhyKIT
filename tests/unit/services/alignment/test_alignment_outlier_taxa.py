@@ -81,19 +81,19 @@ def test_row_sums_use_array_reduction(monkeypatch):
     np.testing.assert_allclose(observed, expected)
 
 
-def test_rcvt_from_composition_matrix_uses_array_reductions(monkeypatch):
-    comp_matrix = np.array(
+def test_rcvt_from_count_matrix_uses_array_reductions(monkeypatch):
+    count_matrix = np.array(
         [
-            [0.5, 0.5],
-            [0.75, 0.25],
-            [0.25, 0.75],
+            [2.0, 2.0],
+            [3.0, 1.0],
+            [1.0, 1.0],
         ],
         dtype=float,
     )
     valid_lengths = np.array([4.0, 4.0, 2.0])
-    average_counts = comp_matrix.sum(axis=0) / comp_matrix.shape[0]
-    expected = np.abs(comp_matrix - average_counts).sum(axis=1) / (
-        comp_matrix.shape[0] * valid_lengths
+    average_counts = count_matrix.sum(axis=0) / count_matrix.shape[0]
+    expected = np.abs(count_matrix - average_counts).sum(axis=1) / (
+        count_matrix.shape[0] * valid_lengths
     )
 
     def fail_sum(*_args, **_kwargs):
@@ -106,13 +106,74 @@ def test_rcvt_from_composition_matrix_uses_array_reductions(monkeypatch):
         raising=False,
     )
 
-    observed = alignment_outlier_taxa_module._rcvt_from_composition_matrix(
-        comp_matrix,
+    observed = alignment_outlier_taxa_module._rcvt_from_count_matrix(
+        count_matrix,
         valid_lengths,
-        comp_matrix.shape[0],
+        count_matrix.shape[0],
     )
 
     np.testing.assert_allclose(observed, expected)
+
+
+def test_rcvt_matches_rcvt_command():
+    from phykit.services.alignment.rcvt import (
+        RelativeCompositionVariabilityTaxon,
+    )
+
+    alignment = AlignIO.read(
+        f"{here.parent.parent.parent.parent}/sample_files/alignment_outlier_taxa.fa",
+        "fasta",
+    )
+    service = AlignmentOutlierTaxa(
+        Namespace(
+            alignment="unused.fa",
+            gap_z=3.0,
+            composition_z=3.0,
+            distance_z=3.0,
+            rcvt_z=3.0,
+            occupancy_z=3.0,
+            entropy_z=3.0,
+            json=False,
+        )
+    )
+    observed = {
+        row["taxon"]: row["rcvt"]
+        for row in service.calculate_outliers(alignment, is_protein=False)["rows"]
+    }
+    rcvt = RelativeCompositionVariabilityTaxon.__new__(
+        RelativeCompositionVariabilityTaxon
+    )
+    expected = {
+        row["taxon"]: row["rcvt"]
+        for row in rcvt.calculate_rows(alignment, False)
+    }
+    assert observed == expected
+    assert max(observed.values()) > 0.0
+
+
+def test_zero_mad_fallback_does_not_flag_tied_majority_at_maximum():
+    service = AlignmentOutlierTaxa(
+        Namespace(
+            alignment="unused.fa",
+            gap_z=3.0,
+            composition_z=3.0,
+            distance_z=3.0,
+            rcvt_z=3.0,
+            occupancy_z=3.0,
+            entropy_z=3.0,
+            json=False,
+        )
+    )
+    tied_at_max = np.array([0.2] + [0.9] * 11)
+    assert service._high_outlier_threshold(tied_at_max, 3.0) == 0.9
+    assert not np.any(tied_at_max > service._high_outlier_threshold(tied_at_max, 3.0))
+
+    tied_at_min = np.array([0.8] + [0.1] * 11)
+    assert service._low_outlier_threshold(tied_at_min, 3.0) == 0.1
+    assert not np.any(tied_at_min < service._low_outlier_threshold(tied_at_min, 3.0))
+
+    one_high = np.array([0.0] * 11 + [0.5])
+    assert np.flatnonzero(one_high > service._high_outlier_threshold(one_high, 3.0)).tolist() == [11]
 
 
 class TestAlignmentOutlierTaxa:
@@ -207,7 +268,7 @@ class TestAlignmentOutlierTaxa:
         assert dna_result["rows"][0]["gap_rate"] == 0.5
         assert dna_result["rows"][0]["long_branch_proxy"] == 0.5
         assert dna_result["rows"][2]["long_branch_proxy"] is None
-        assert dna_result["rows"][2]["rcvt"] == 0.2222
+        assert dna_result["rows"][2]["rcvt"] == 0.4444
 
         assert protein_result["rows"][0]["gap_rate"] == 0.0
         assert protein_result["rows"][2]["long_branch_proxy"] == 1.0
@@ -527,9 +588,10 @@ class TestAlignmentOutlierTaxa:
         assert rows["b"]["gap_rate"] == 0.5
         assert rows["b"]["occupancy"] == 0.5
         assert rows["b"]["flagged"] is True
+        # RCVT is count based, so the shorter sequence also has a higher RCVT.
         assert [
             reason["feature"] for reason in rows["b"]["reasons"]
-        ] == ["gap_rate", "occupancy"]
+        ] == ["gap_rate", "occupancy", "rcvt"]
 
     def test_ascii_path_uses_invalid_lookup_instead_of_isin(self, mocker):
         service = self._service()

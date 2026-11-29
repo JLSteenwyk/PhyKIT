@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit hidden_paralogy_check <tree> [--clade <clade>] [--json]
+   phykit hidden_paralogy_check <tree> [--clade <clade>] [--min-support <min_support>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -28,6 +28,11 @@ source for accepted spellings, required arguments, types, defaults, and choices.
    * - ``-c, --clade``
      - false
      - str
+     - none
+     - any
+   * - ``--min-support``
+     - false
+     - float
      - none
      - any
    * - ``--json``
