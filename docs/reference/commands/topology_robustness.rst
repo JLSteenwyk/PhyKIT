@@ -7,10 +7,25 @@ Topology robustness
 Compare support for three fixed quartet resolutions across assemblies or
 alignments of matched orthologous loci.
 
+Command identity
+----------------
+
+:Canonical command: ``topology_robustness``
+:Handler: ``topology_robustness``
+:Aliases: none
+:Standalone executables: pk_topology_robustness
+:Categories: Tree comparison & consensus
+
+Runtime interface
+-----------------
+
 .. include:: /_generated/commands/topology_robustness.inc
 
+Guidance, interpretation, and examples
+--------------------------------------
+
 Inputs
-------
+^^^^^^
 
 Supply a tab-separated score table with these columns. Scores are total
 natural-log likelihoods, with larger values indicating a better fit. For
@@ -42,7 +57,7 @@ Optional coordinates use the same BED or TSV format as
 system. Unmapped loci remain in the results with blank coordinates.
 
 Outputs and interpretation
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * ``.scores.tsv`` contains the three input scores, the per-site contrasts
   of topologies 2 and 3 against topology 1, and the winning margin over
@@ -61,7 +76,7 @@ introgression, incomplete lineage sorting, and other causes requires
 additional evidence.
 
 Example with quartet support
-----------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use ``--score-type quartet-support`` to compare support proportions for the
 same three resolutions. For example, supply normalized quartet concordance
