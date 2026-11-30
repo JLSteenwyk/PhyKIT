@@ -166,8 +166,27 @@ def test_recipe_build_bump_preserves_jinja_and_unrelated_fields():
     assert parsed["requirements"]["host"] == ["python >=3.11", "pip", "setuptools"]
     assert "pk_old --help" not in parsed["test"]["commands"]
     assert "echo keep-this-test" in parsed["test"]["commands"]
-    assert sync.TEST_NAME in parsed["test"]["files"]
+    # run_test.py runs automatically; it must not be a command or listed file,
+    # because Bioconda's mulled test does not mount recipe files.
+    assert sync.TEST_NAME == "run_test.py"
+    assert "files" not in parsed["test"]
+    assert not any(sync.TEST_NAME in c for c in parsed["test"]["commands"])
     assert update(result) == result
+
+
+def test_legacy_release_test_command_and_file_are_removed():
+    legacy = RECIPE.replace(
+        "    - echo keep-this-test\n",
+        "    - echo keep-this-test\n"
+        f"    - python {sync.LEGACY_TEST_NAME}\n"
+        "  files:\n"
+        f"    - {sync.LEGACY_TEST_NAME}\n"
+        "    - other_fixture.txt\n",
+    )
+    _, parsed, _, _, _ = sync.parse_recipe(update(legacy))
+    assert f"python {sync.LEGACY_TEST_NAME}" not in parsed["test"]["commands"]
+    assert "echo keep-this-test" in parsed["test"]["commands"]
+    assert parsed["test"]["files"] == ["other_fixture.txt"]
 
 
 def test_new_version_resets_build_number():
@@ -233,6 +252,20 @@ def test_cli_sync_and_second_run_are_idempotent(monkeypatch, tmp_path):
     sync.main()
     assert json.loads(result.read_text())["changed"] is False
     assert (recipe / "meta.yaml").read_text() == first
+    assert (recipe / sync.TEST_NAME).exists()
+
+
+def test_cli_sync_replaces_legacy_test_file(monkeypatch, tmp_path):
+    recipe = tmp_path / "recipe"
+    recipe.mkdir()
+    (recipe / "meta.yaml").write_text(RECIPE)
+    (recipe / sync.LEGACY_TEST_NAME).write_text("print('old')\n")
+    result = tmp_path / "result.json"
+    monkeypatch.setattr(sync, "wait_for_release", lambda *args: ({"wheel": True}, SOURCE))
+    monkeypatch.setattr(sync, "verified_download", lambda artifact: make_wheel() if "wheel" in artifact else b"source")
+    monkeypatch.setattr(sys, "argv", ["sync", "--version", "v2.7.0", "--recipe", str(recipe), "--output", str(result)])
+    sync.main()
+    assert not (recipe / sync.LEGACY_TEST_NAME).exists()
     assert (recipe / sync.TEST_NAME).exists()
 
 

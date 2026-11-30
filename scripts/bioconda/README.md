@@ -66,7 +66,11 @@ version if GitHub replaces a pending run with a newer one.
   manual review rather than being dropped or guessed.
 - Existing recipe metadata, build script, run exports, maintainers, and tests
   are retained. Obsolete help checks for removed entry points are removed.
-  A managed `phykit_release_test.py` is added alongside existing tests.
+  The managed `run_test.py` checks installed commands, imports, a tree length,
+  and headless plotting. conda-build runs it automatically; it is not listed
+  under test commands, because Bioconda's mulled container test does not mount
+  recipe test files. A legacy `phykit_release_test.py` and its command are
+  removed.
 - A new version starts at build 0; changes to the current version increment
   its upstream build number. A synchronized recipe is a no-op. Rerunning an
   unmerged automation PR uses the upstream recipe as the baseline, so it does
