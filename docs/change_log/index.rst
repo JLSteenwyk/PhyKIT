@@ -6,6 +6,24 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**Unreleased**:
+
+* ``alignment_outlier_taxa`` now computes RCVT from symbol counts, so its
+  values match ``phykit rcvt``. Previously, composition proportions were
+  divided by sequence length a second time, and values rounded to 0 for
+  alignments of typical length.
+* ``alignment_outlier_taxa`` no longer flags a tied majority when the median
+  absolute deviation is zero. The low-variation fallback threshold is now
+  never below the median (or above it, for occupancy).
+* ``hidden_paralogy_check`` gains ``--min-support``. Branches below the
+  threshold are collapsed, a clade is reported as ``not_monophyletic`` only
+  when a well-supported branch contradicts it, and a clade that is neither
+  contradicted nor recovered is reported as ``unresolved``. Support is read
+  from numeric labels or the last value of labels such as ``95.2/100``.
+  Default behavior is unchanged.
+* ``spurious_sequence --tree-list`` reports each tree as written in the list
+  file instead of the resolved path.
+
 **2.10.0**:
 
 * Add ``topology_robustness`` to compare evidence for competing quartet

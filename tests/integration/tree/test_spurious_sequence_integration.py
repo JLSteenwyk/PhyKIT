@@ -200,7 +200,7 @@ class TestSpuriousSequence(object):
         assert payload["scope"] == "per-species"
         assert payload["tree_count"] == 5
         assert [row["taxon"] for row in payload["rows"]] == ["outlier"]
-        assert payload["rows"][0]["tree"] == str(tmp_path / "gene_0.tre")
+        assert payload["rows"][0]["tree"] == "gene_0.tre"
 
     @patch("builtins.print")
     def test_spurious_sequence_diameter_requires_branch_lengths(

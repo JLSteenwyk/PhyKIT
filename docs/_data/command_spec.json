@@ -9,7 +9,21 @@
       "title": "Topology robustness",
       "summary": "Compare quartet support across matched assemblies or alignments",
       "categories": ["Tree comparison & consensus"],
-      "page": "reference/commands/topology_robustness.rst"
+      "page": "reference/commands/topology_robustness.rst",
+      "documentation": {
+        "purpose": "Compare evidence for three fixed quartet resolutions at matched loci across assemblies or alignments, relative to a named baseline.",
+        "use_cases": ["Check whether a quartet resolution changes between genome assemblies or alignment strategies", "Track changes in per-site likelihood contrasts or quartet support along a reference genome"],
+        "input_formats": ["Scores TSV with gene_id, representation, sites, and three topology scores (log likelihoods or quartet support proportions)", "Optional BED or TSV coordinates, as in topology_landscape"],
+        "outputs": ["Scores TSV with per-site contrasts and winning margins", "Comparisons TSV with topology and contrast changes against the baseline", "Optional JSON with both tables and status counts"],
+        "errors": ["Missing, duplicate, or malformed score fields", "Duplicate gene and representation keys", "Quartet support outside [0, 1]", "Missing baseline or comparison representation", "Negative or non-finite --min-margin", "Output paths that collide or overwrite an input"],
+        "limitations": ["Scores come from an upstream tool and must use the same model, sites, and protocol across representations", "Differences in retained sites can still affect comparisons", "Margins are descriptive; no p-values are computed"],
+        "scientific_interpretation": "A switch in the preferred resolution indicates sensitivity to the representations tested; distinguishing introgression, incomplete lineage sorting, and other causes requires additional evidence.",
+        "validation": ["Matched topologies and missing-data handling", "Duplicate-score rejection before output", "Quartet support not rescaled by site counts; percentages rejected"],
+        "citations": [],
+        "examples": ["phykit topology_robustness --scores quartet_scores.tsv --baseline assembly_a --output-prefix robustness --json", "phykit topology_robustness --score-type quartet-support --scores quartet_support.tsv --baseline assembly_a --output-prefix robustness"],
+        "related_commands": ["topology_landscape", "topology_autocorrelation", "quartet_pie"],
+        "related_tutorials": []
+      }
     },
     {
       "canonical": "topology_autocorrelation",

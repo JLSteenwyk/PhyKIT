@@ -73,12 +73,16 @@ def _average_site_entropy(site_entropies, aln_len: int) -> float:
     return float(np.sum(site_entropies) / aln_len)
 
 
-def _rcvt_from_composition_matrix(comp_matrix, valid_lengths, n_taxa: int):
-    if comp_matrix.shape[1] == 0:
-        return np.zeros(comp_matrix.shape[0], dtype=np.float64)
+def _rcvt_from_count_matrix(count_matrix, valid_lengths, n_taxa: int):
+    """RCVT (Phylter definition, as in ``phykit rcvt``).
 
-    average_counts = comp_matrix.sum(axis=0) / n_taxa
-    deviations = np.abs(comp_matrix - average_counts)
+    ``count_matrix`` must hold raw symbol counts per taxon, not proportions.
+    """
+    if count_matrix.shape[1] == 0:
+        return np.zeros(count_matrix.shape[0], dtype=np.float64)
+
+    average_counts = count_matrix.sum(axis=0) / n_taxa
+    deviations = np.abs(count_matrix - average_counts)
     seq_sums = deviations.sum(axis=1)
     denom = n_taxa * valid_lengths
     return np.divide(
@@ -146,10 +150,13 @@ class AlignmentOutlierTaxa(Alignment):
             robust_sigma = 1.4826 * mad
             return median + (z * robust_sigma)
 
-        # Fallback when variation is very low: flag values above second-highest.
+        # Fallback when variation is very low (MAD is zero because at least
+        # half of the values are tied): flag values above the second-highest
+        # unique value, but never below the median. Otherwise, a tied majority
+        # at the maximum would itself be flagged.
         unique_vals = np.unique(finite_values)
         if unique_vals.size > 1:
-            return float(unique_vals[-2])
+            return max(median, float(unique_vals[-2]))
         return float("inf")
 
     def _low_outlier_threshold(self, values: np.ndarray, z: float) -> float:
@@ -165,10 +172,11 @@ class AlignmentOutlierTaxa(Alignment):
             robust_sigma = 1.4826 * mad
             return median - (z * robust_sigma)
 
-        # Fallback when variation is very low: flag values below second-lowest.
+        # Fallback when variation is very low: flag values below the
+        # second-lowest unique value, but never above the median.
         unique_vals = np.unique(finite_values)
         if unique_vals.size > 1:
-            return float(unique_vals[1])
+            return min(median, float(unique_vals[1]))
         return float("-inf")
 
     @classmethod
@@ -614,7 +622,7 @@ class AlignmentOutlierTaxa(Alignment):
             composition_distances = _row_l2_norms(comp_matrix - center)
         else:
             composition_distances = np.zeros(n_taxa, dtype=np.float64)
-            comp_matrix = np.zeros((n_taxa, 0), dtype=np.float64)
+            symbol_counts = np.zeros((n_taxa, 0), dtype=np.float64)
 
         long_branch_proxy = np.full(n_taxa, np.nan, dtype=np.float64)
         pairwise_cells = n_taxa * n_taxa
@@ -715,8 +723,8 @@ class AlignmentOutlierTaxa(Alignment):
         distance_threshold = self._high_outlier_threshold(
             long_branch_proxy, self.distance_z
         )
-        rcvt_values = _rcvt_from_composition_matrix(
-            comp_matrix,
+        rcvt_values = _rcvt_from_count_matrix(
+            symbol_counts,
             valid_lengths,
             n_taxa,
         )

@@ -150,12 +150,17 @@ class SpuriousSequence(Tree):
         )
 
     def _run_diameter_impact(self) -> None:
-        tree_paths = (
-            self._read_tree_list(self.tree_file_path)
+        # Each entry is (label, path). The label is the tree as the user wrote
+        # it, so reports echo the input instead of an expanded filesystem path.
+        tree_entries = (
+            self._read_tree_list_entries(self.tree_file_path)
             if self.tree_list
-            else [self.tree_file_path]
+            else [(self.tree_file_path, self.tree_file_path)]
         )
-        analyses = [self._analyze_tree_path(path) for path in tree_paths]
+        analyses = [
+            self._analyze_tree_path(path, label=label)
+            for label, path in tree_entries
+        ]
 
         if self.tree_list:
             scope = "per-species" if self.per_species else "all-genes"
@@ -193,8 +198,12 @@ class SpuriousSequence(Tree):
         except BrokenPipeError:
             pass
 
+    @classmethod
+    def _read_tree_list(cls, list_path: str) -> list[str]:
+        return [path for _, path in cls._read_tree_list_entries(list_path)]
+
     @staticmethod
-    def _read_tree_list(list_path: str) -> list[str]:
+    def _read_tree_list_entries(list_path: str) -> list[tuple[str, str]]:
         from pathlib import Path
 
         source = Path(list_path)
@@ -218,7 +227,7 @@ class SpuriousSequence(Tree):
                 path = Path(value)
                 if not path.is_absolute():
                     path = source.parent / path
-                paths.append(str(path))
+                paths.append((value, str(path)))
 
         if not paths:
             raise PhykitUserError(
@@ -227,7 +236,7 @@ class SpuriousSequence(Tree):
             )
         return paths
 
-    def _analyze_tree_path(self, tree_path: str) -> dict:
+    def _analyze_tree_path(self, tree_path: str, label: str | None = None) -> dict:
         original_path = self.tree_file_path
         self.tree_file_path = tree_path
         try:
@@ -271,7 +280,7 @@ class SpuriousSequence(Tree):
             details[taxon] = step
 
         return {
-            "tree": tree_path,
+            "tree": label if label is not None else tree_path,
             "tip_count": tip_count,
             "max_remove": max_remove,
             "initial_diameter": initial_diameter,
