@@ -7,11 +7,14 @@ Usage
 
    <span id="cmd-topology_landscape"></span>
    <span id="cmd-topology_autocorrelation"></span>
+   <span id="cmd-topology_robustness"></span>
 
 - :doc:`Topology landscape </reference/commands/topology_landscape>` maps focal
   gene-tree concordance across reference-genome neighborhoods.
 - :doc:`Topology autocorrelation </reference/commands/topology_autocorrelation>`
   quantifies excess agreement versus genomic distance.
+- :doc:`Topology robustness </reference/commands/topology_robustness>`
+  compares quartet support across matched assemblies or alignments.
 
 PhyKIT provides 100+ functions for processing and analyzing multiple sequence
 alignments and phylogenies. Functions span alignment quality assessment,

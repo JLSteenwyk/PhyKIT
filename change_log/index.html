@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Change log &mdash; phykit 2.9.3 documentation</title>
+  <title>Change log &mdash; phykit 2.10.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ae8b8648" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2fd2eeca"></script>
+      <script src="../_static/documentation_options.js?v=67920a36"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -85,6 +85,31 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to PhyKIT are summarized here.</p>
+<p><strong>Unreleased</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">alignment_outlier_taxa</span></code> now computes RCVT from symbol counts, so its
+values match <code class="docutils literal notranslate"><span class="pre">phykit</span> <span class="pre">rcvt</span></code>. Previously, composition proportions were
+divided by sequence length a second time, and values rounded to 0 for
+alignments of typical length.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">alignment_outlier_taxa</span></code> no longer flags a tied majority when the median
+absolute deviation is zero. The low-variation fallback threshold is now
+never below the median (or above it, for occupancy).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hidden_paralogy_check</span></code> gains <code class="docutils literal notranslate"><span class="pre">--min-support</span></code>. Branches below the
+threshold are collapsed, a clade is reported as <code class="docutils literal notranslate"><span class="pre">not_monophyletic</span></code> only
+when a well-supported branch contradicts it, and a clade that is neither
+contradicted nor recovered is reported as <code class="docutils literal notranslate"><span class="pre">unresolved</span></code>. Support is read
+from numeric labels or the last value of labels such as <code class="docutils literal notranslate"><span class="pre">95.2/100</span></code>.
+Default behavior is unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spurious_sequence</span> <span class="pre">--tree-list</span></code> reports each tree as written in the list
+file instead of the resolved path.</p></li>
+</ul>
+<p><strong>2.10.0</strong>:</p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">topology_robustness</span></code> to compare evidence for competing quartet
+resolutions at matched loci across assemblies or alignments.</p></li>
+<li><p>Accept log likelihoods or quartet support proportions and report
+changes in resolution and support, with optional genomic coordinates.</p></li>
+</ul>
 <p><strong>2.9.3</strong>:</p>
 <ul class="simple">
 <li><p>Correct the Pillai approximate F statistic in phylogenetic MANOVA and

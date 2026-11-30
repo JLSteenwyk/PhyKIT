@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "phykit_version": "2.9.3",
+  "phykit_version": "2.10.0",
   "generated_from": [
     "phykit/cli_registry.py",
     "live argparse parsers",
@@ -8848,6 +8848,20 @@
           "positional": false,
           "required": false,
           "type": "str",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "min_support",
+          "flags": [
+            "--min-support"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "float",
           "nargs": null,
           "default": null,
           "choices": null,
@@ -23852,6 +23866,194 @@
         "file_options": [
           "--output-prefix",
           "--plot-output"
+        ],
+        "json": {
+          "available": true,
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": [
+              "object",
+              "array"
+            ],
+            "description": "Command-specific fields are documented on the canonical page and in checked examples."
+          },
+          "examples": []
+        }
+      }
+    },
+    {
+      "canonical": "topology_robustness",
+      "handler": "topology_robustness",
+      "aliases": [],
+      "entry_points": [
+        "pk_topology_robustness"
+      ],
+      "title": "Topology robustness",
+      "summary": "Compare quartet support across matched assemblies or alignments",
+      "categories": [
+        "Tree comparison & consensus"
+      ],
+      "page": "reference/commands/topology_robustness.rst",
+      "documentation": {
+        "purpose": "Compare evidence for three fixed quartet resolutions at matched loci across assemblies or alignments, relative to a named baseline.",
+        "use_cases": [
+          "Check whether a quartet resolution changes between genome assemblies or alignment strategies",
+          "Track changes in per-site likelihood contrasts or quartet support along a reference genome"
+        ],
+        "input_formats": [
+          "Scores TSV with gene_id, representation, sites, and three topology scores (log likelihoods or quartet support proportions)",
+          "Optional BED or TSV coordinates, as in topology_landscape"
+        ],
+        "outputs": [
+          "Scores TSV with per-site contrasts and winning margins",
+          "Comparisons TSV with topology and contrast changes against the baseline",
+          "Optional JSON with both tables and status counts"
+        ],
+        "errors": [
+          "Missing, duplicate, or malformed score fields",
+          "Duplicate gene and representation keys",
+          "Quartet support outside [0, 1]",
+          "Missing baseline or comparison representation",
+          "Negative or non-finite --min-margin",
+          "Output paths that collide or overwrite an input"
+        ],
+        "limitations": [
+          "Scores come from an upstream tool and must use the same model, sites, and protocol across representations",
+          "Differences in retained sites can still affect comparisons",
+          "Margins are descriptive; no p-values are computed"
+        ],
+        "scientific_interpretation": "A switch in the preferred resolution indicates sensitivity to the representations tested; distinguishing introgression, incomplete lineage sorting, and other causes requires additional evidence.",
+        "validation": [
+          "Matched topologies and missing-data handling",
+          "Duplicate-score rejection before output",
+          "Quartet support not rescaled by site counts; percentages rejected"
+        ],
+        "citations": [],
+        "examples": [
+          "phykit topology_robustness --scores quartet_scores.tsv --baseline assembly_a --output-prefix robustness --json",
+          "phykit topology_robustness --score-type quartet-support --scores quartet_support.tsv --baseline assembly_a --output-prefix robustness"
+        ],
+        "related_commands": [
+          "topology_landscape",
+          "topology_autocorrelation",
+          "quartet_pie"
+        ],
+        "related_tutorials": []
+      },
+      "arguments": [
+        {
+          "name": "scores",
+          "flags": [
+            "--scores"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "score_type",
+          "flags": [
+            "--score-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "log-likelihood",
+          "choices": [
+            "log-likelihood",
+            "quartet-support"
+          ],
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "baseline",
+          "flags": [
+            "--baseline"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "coordinates",
+          "flags": [
+            "--coordinates"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": 3,
+          "default": null,
+          "choices": null,
+          "metavar": [
+            "REFERENCE",
+            "FORMAT",
+            "PATH"
+          ],
+          "action": "_StoreAction"
+        },
+        {
+          "name": "min_margin",
+          "flags": [
+            "--min-margin"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "float",
+          "nargs": null,
+          "default": 0.0,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "output_prefix",
+          "flags": [
+            "--output-prefix",
+            "-o"
+          ],
+          "positional": false,
+          "required": true,
+          "type": "string",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "json",
+          "flags": [
+            "--json"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        }
+      ],
+      "documentation_url": "reference/commands/topology_robustness.html",
+      "output_contract": {
+        "stdout": "Structured JSON with --json; otherwise command-specific text or data.",
+        "stderr": "Diagnostics and warnings; invalid command syntax exits with status 2.",
+        "file_options": [
+          "--output-prefix"
         ],
         "json": {
           "available": true,

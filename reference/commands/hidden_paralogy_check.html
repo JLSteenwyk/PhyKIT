@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hidden paralogy check &mdash; phykit 2.9.3 documentation</title>
+  <title>Hidden paralogy check &mdash; phykit 2.10.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=2fd2eeca"></script>
+      <script src="../../_static/documentation_options.js?v=67920a36"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -135,7 +135,7 @@
 <h2>Runtime interface<a class="headerlink" href="#runtime-interface" title="Link to this heading"></a></h2>
 <section id="synopsis">
 <h3>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit hidden_paralogy_check &lt;tree&gt; [--clade &lt;clade&gt;] [--json]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit hidden_paralogy_check &lt;tree&gt; [--clade &lt;clade&gt;] [--min-support &lt;min_support&gt;] [--json]
 </pre></div>
 </div>
 </section>
@@ -172,7 +172,13 @@ source for accepted spellings, required arguments, types, defaults, and choices.
 <td><p>none</p></td>
 <td><p>any</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--min-support</span></code></p></td>
+<td><p>false</p></td>
+<td><p>float</p></td>
+<td><p>none</p></td>
+<td><p>any</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
 <td><p>false</p></td>
 <td><p>boolean</p></td>
 <td><p>false</p></td>

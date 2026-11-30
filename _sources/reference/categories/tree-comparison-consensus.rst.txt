@@ -1,6 +1,7 @@
 Tree comparison & consensus
 ===========================
 
+- :doc:`Topology robustness <../commands/topology_robustness>` - Compare quartet support across matched assemblies or alignments.
 - :doc:`Topology landscape <../commands/topology_landscape>` - Map gene-tree concordance across genomic neighborhoods
 - :doc:`Topology autocorrelation <../commands/topology_autocorrelation>` - Measure genomic distance-decay in topology agreement
 
@@ -21,6 +22,7 @@ Tree comparison & consensus
    :hidden:
 
    ../commands/topology_landscape
+   ../commands/topology_robustness
    ../commands/topology_autocorrelation
 
    ../commands/consensus_network
