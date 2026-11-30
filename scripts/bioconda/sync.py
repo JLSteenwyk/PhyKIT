@@ -36,7 +36,11 @@ DEPENDENCIES = {
     "tqdm": "tqdm",
     "umap-learn": "umap-learn",
 }
-TEST_NAME = "phykit_release_test.py"
+# conda-build runs run_test.py automatically in its test phase. Bioconda's
+# mulled container test only runs test commands and does not mount recipe test
+# files, so a test file invoked from commands fails there.
+TEST_NAME = "run_test.py"
+LEGACY_TEST_NAME = "phykit_release_test.py"
 VERSION_LINE = re.compile(r'(?m)^{% set version = ["\']([^"\']+)["\'] %}$')
 
 
@@ -185,14 +189,10 @@ def update_recipe(text, version, source, entries, python, dependencies, test_cha
     if python not in host:
         raise ValueError("Missing host Python requirement")
     test = recipe.setdefault("test", {})
-    files = list(test.get("files", []))
-    if TEST_NAME not in files:
-        files.append(TEST_NAME)
+    files = [f for f in test.get("files", []) if f != LEGACY_TEST_NAME]
     commands = [c for c in test.get("commands", []) if not (
         c.endswith(" --help") and c[:-7] in names and c[:-7] not in entries
-    )]
-    if f"python {TEST_NAME}" not in commands:
-        commands.append(f"python {TEST_NAME}")
+    ) and c != f"python {LEGACY_TEST_NAME}"]
     changed = any((
         previous != version,
         recipe["source"].get("sha256") != source["digests"]["sha256"],
@@ -218,7 +218,10 @@ def update_recipe(text, version, source, entries, python, dependencies, test_cha
     build["entry_points"] = desired_entries
     recipe["requirements"]["host"] = host
     recipe["requirements"]["run"] = run
-    test["files"] = files
+    if files:
+        test["files"] = files
+    else:
+        test.pop("files", None)
     test["commands"] = commands
     output = io.StringIO()
     yaml.dump(recipe, output)
@@ -246,10 +249,14 @@ def main():
     before = path.read_text()
     test_path = args.recipe / TEST_NAME
     test = Path(__file__).with_name("package_test.py").read_text()
-    test_changed = not test_path.exists() or test_path.read_text() != test
+    test_changed = (not test_path.exists() or test_path.read_text() != test
+                    or (args.recipe / LEGACY_TEST_NAME).exists())
     after = update_recipe(before, version, source, entries, python, dependencies, test_changed)
     path.write_text(after)
     test_path.write_text(test)
+    legacy = args.recipe / LEGACY_TEST_NAME
+    if legacy.exists():
+        legacy.unlink()
     result = {"version": version, "changed": before != after or test_changed,
               "entry_points": len(entries), "source_sha256": source["digests"]["sha256"]}
     args.output.write_text(json.dumps(result, indent=2) + "\n")
