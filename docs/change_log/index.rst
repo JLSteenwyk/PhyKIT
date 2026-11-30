@@ -6,7 +6,7 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
-**Unreleased**:
+**2.10.1**:
 
 * ``alignment_outlier_taxa`` now computes RCVT from symbol counts, so its
   values match ``phykit rcvt``. Previously, composition proportions were
