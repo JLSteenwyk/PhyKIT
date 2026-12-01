@@ -2,7 +2,7 @@
 """Profile representative PhyKIT commands from a source checkout.
 
 This script is intentionally small and dependency-free. It times real CLI
-dispatch through ``phykit-runner.py`` against existing sample files, then sorts
+dispatch through ``python -m phykit`` against existing sample files, then sorts
 commands by mean wall time so optimization passes can start from measured
 bottlenecks instead of one-off ad hoc snippets.
 """
@@ -21,7 +21,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER = ROOT / "phykit-runner.py"
+RUNNER = ("-m", "phykit")
 SAMPLES = ROOT / "tests" / "sample_files"
 PROFILE_FIXTURES = ROOT / "benchmarks" / "fixtures"
 _OUTPUT_PATH_TOKEN = "__PROFILE_OUTPUT_PATH__"
@@ -154,7 +154,7 @@ def _command_map() -> dict[str, tuple[str, ...]]:
 def _run_once(command_args: tuple[str, ...], env: dict[str, str]) -> float:
     start = time.perf_counter()
     subprocess.run(
-        (sys.executable, str(RUNNER), *command_args),
+        (sys.executable, *RUNNER, *command_args),
         cwd=ROOT,
         env=env,
         stdout=subprocess.DEVNULL,
@@ -193,7 +193,7 @@ def profile_commands(
                 subprocess.run(
                     (
                         sys.executable, "-m", "cProfile", "-o",
-                        str(profile_dir / f"{name}.prof"), str(RUNNER), *command_args,
+                        str(profile_dir / f"{name}.prof"), *RUNNER, *command_args,
                     ),
                     cwd=ROOT,
                     env=env,

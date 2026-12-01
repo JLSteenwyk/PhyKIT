@@ -85,7 +85,7 @@ def main():
             workloads = make_inputs(directory, taxa, sites)
             for name in args.command or COMMANDS:
                 for threads in args.threads:
-                    cli = [str(ROOT / "phykit-runner.py"), "--threads", str(threads), name, *workloads[name]]
+                    cli = ["-m", "phykit", "--threads", str(threads), name, *workloads[name]]
                     results = measure([sys.executable, *cli], directory, args.repeat, args.gnu_time)
                     print(json.dumps({
                         "command": name, "size": size, "taxa": taxa, "alignment_sites": sites,
