@@ -6,7 +6,7 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
-**Unreleased**:
+**2.11.0**:
 
 * ``thread_dna`` no longer prints a ``BrokenPipeError`` traceback when its
   output is piped to a command that stops reading early, such as ``head``.
