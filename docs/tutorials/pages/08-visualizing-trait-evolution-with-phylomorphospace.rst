@@ -1,27 +1,33 @@
 .. _tutorial-08:
 .. _tutorial-visualizing-trait-evolution-with-phylomorphospace:
 
-Tutorial 8: Visualizing trait evolution with phylomorphospace
-=============================================================
+.. _tutorial-8-visualizing-trait-evolution-with-phylomorphospace:
+
+Tutorial 11: Visualizing trait evolution with phylomorphospace
+==============================================================
 
 Objectives
 ----------
 
-- Complete the visualizing trait evolution with phylomorphospace workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Plot body mass and brain size together and connect reconstructed ancestors to
+descendants in trait space.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-08
-   cd phykit-tutorial-08
+   mkdir phykit-tutorial-11
+   cd phykit-tutorial-11
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -45,11 +51,6 @@ despite being distantly related?
 
 PhyKIT's ``phylomorphospace`` command (aliases: ``phylomorpho``, ``phmo``) generates these
 plots directly from the command line. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -136,9 +137,8 @@ The R equivalent is ``phytools::phylomorphospace()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The command writes a phylomorphospace plot. The JSON output contains the
+selected traits, tip values, and plot path.
 
 Troubleshooting
 ---------------

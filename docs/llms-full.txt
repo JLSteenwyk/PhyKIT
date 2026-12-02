@@ -42,13 +42,11 @@ Install with conda
 Run a first analysis
 --------------------
 
-Create a working directory and download a versioned example alignment.
+Download the :download:`example alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`
+and run the command from the directory containing that file.
 
 .. code-block:: shell
 
-   mkdir phykit-first-analysis
-   cd phykit-first-analysis
-   curl -LO https://jlsteenwyk.github.io/PhyKIT/data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
    phykit alignment_length Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
 
 Expected output:
@@ -137,6 +135,12 @@ no header. Blank lines and lines beginning with ``#`` are ignored::
 
 Multi-trait tables
 ------------------
+
+Header layout
+^^^^^^^^^^^^^
+
+A PhyKIT multi-trait table begins with a header row that names the taxon
+column and each trait column.
 
 Regression, ordination, and other multi-trait commands use a header. The first
 column contains taxa and subsequent columns contain named traits::
@@ -11770,21 +11774,26 @@ Tutorial 1: Summarizing information content
 Objectives
 ----------
 
-- Complete the summarizing information content workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Measure how many aligned sites, variable sites, and informative sites this
+fungal gene contains. Compare its alignment statistics with the support and
+branch-length statistics from its gene tree.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-01
    cd phykit-tutorial-01
+
+Download these example files into that directory.
+
+- :download:`Multiple sequence alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`
+- :download:`Single-gene phylogeny </data/Steenwyk_etal_mBio_2019_EOG091N44MS.tre>`
 
 Related command references
 --------------------------
@@ -11836,11 +11845,6 @@ some of the metrics have been modified following newer insights).
 
 In this tutorial, we will use the following test multiple sequence alignment and phylogenetic tree, which came
 from `Steenwyk et al. 2019 <https://mbio.asm.org/content/10/4/e00925-19>`_. |br|
-
-.. centered::
-   Download test data:
-   :download:`Multiple sequence alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`;
-   :download:`Single-gene phylogeny </data/Steenwyk_etal_mBio_2019_EOG091N44MS.tre>`
 
 |
 
@@ -12057,9 +12061,9 @@ col3: percentage of variable sites
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The example alignment contains 624 columns. The alignment and tree commands
+print separate summaries to the terminal. Keep the alignment and tree paired
+when comparing these metrics across genes.
 
 Troubleshooting
 ---------------
@@ -12077,27 +12081,28 @@ Troubleshooting
 .. _tutorial-02:
 .. _tutorial-evaluating-gene-gene-covariation:
 
-Tutorial 2: Evaluating gene-gene covariation
+.. _tutorial-2-evaluating-gene-gene-covariation:
+
+Tutorial 3: Evaluating gene-gene covariation
 ============================================
 
 Objectives
 ----------
 
-- Complete the evaluating gene-gene covariation workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit branch lengths on matching gene-tree topologies, root the trees
+consistently, and compare evolutionary rates for two genes.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>`. Install `IQ-TREE 2 <https://www.iqtree.org/doc/>`_ for the branch-length estimation step.
+Download :download:`the sample archive </data/gene_gene_covariation_tutorial.tar.gz>` into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-02
-   cd phykit-tutorial-02
+   tar -xzf gene_gene_covariation_tutorial.tar.gz
+   cd gene_gene_covariation_tutorial
 
 Related command references
 --------------------------
@@ -12110,166 +12115,88 @@ Related command references
 Workflow
 --------
 
-Identifying genes that significantly covary (or coevolve) with one another is known to accurately and sensitively 
-identify genes that have shared functions, are coexpressed, and/or are part of the same multimeric complexes 
-(`Sato et al. 2005 <https://academic.oup.com/bioinformatics/article/21/17/3482/212654>`_; 
-`Clark et al. 2012 <https://genome.cshlp.org/content/22/4/714.full>`_).
-Furthermore, gene-gene covariation serves as a powerful evolution-based genetic screen for predicting gene function
-(`Brunette et al. 2019 <https://www.pnas.org/content/116/39/19593>`_).
-
-PhyKIT implements the CovER branch-ratio method to identify genes that covary with one another. For every branch,
-the gene-tree length is divided by the corresponding reference-tree length, and the resulting branch-rate vectors
-are correlated. Thus, the two gene trees and reference tree must have the same rooted topology after all three are
-pruned to their shared taxa. Gene trees should be inferred with the reference topology constrained rather than
-estimated as unconstrained topologies. See the :doc:`command reference
-</reference/commands/covarying_evolutionary_rates>` for filtering and statistical details.
-
-To provide a comprehensive tutorial, we will start with the sequence alignments for three genes and their constrained 
-tree topologies that match the putative species tree from `Shen et al. 2020
-<https://www.biorxiv.org/content/10.1101/2020.05.11.088658v1.abstract>`_. 
-
-Choosing a method when topologies differ
------------------------------------------
-
-The published CovER implementation, ``cover``, is appropriate for the
-constrained and topology-matched trees used in this tutorial. If gene trees
-were inferred without a topological constraint and disagree with one another
-or with the species tree, the experimental ``pcover`` command provides a
-different analysis:
-
-.. code-block:: shell
-
-   phykit pcover unconstrained_gene_a.tre unconstrained_gene_b.tre \
-       -r species_tree.tre --json > projected_rates.json
-
-``pcover`` projects each gene's pairwise patristic distances onto the species
-tree's unrooted edge basis before correlating relative rates. It reports a
-projection NRMSE for each gene; zero is an exact fit to the reference basis,
-whereas larger values indicate unexplained topological distance signal.
-Interpret the correlation only alongside both NRMSE values. The ``cover`` and
-``pcover`` coefficients estimate different quantities and should not be mixed
-within the same gene-pair network. See :doc:`Projected Covarying Rates
-</reference/commands/projected_covarying_rates>` for assumptions and output
-details.
-
-Localizing covariation after projection
----------------------------------------
-
-A whole-tree ``pcover`` coefficient asks whether projected rates covary across
-all retained reference edges. To investigate whether that signal is
-concentrated in a particular part of the tree, run the experimental episodic
-scan on the same inputs and settings:
-
-.. code-block:: shell
-
-   phykit erc_scan unconstrained_gene_a.tre unconstrained_gene_b.tre \
-       -r species_tree.tre --permutations 9999 --seed 814 \
-       --output episodic_clades.tsv \
-       --annotated-tree episodic_reference.tre --json > episodic_scan.json
-
-For each eligible rooted clade, the scan contrasts the products of the two
-standardized projected rates inside the clade with those elsewhere in the
-tree. It permutes rates among similarly deep edges and reports both
-unadjusted and maximum-statistic family-wise error rate (FWER) p-values. Base
-discovery claims on ``fwer_p_value``, inspect both projection NRMSE values, and
-record the permutation count and seed. The scan is exploratory and does not
-replace independent validation of a proposed episodic interaction. See
-:doc:`Episodic Rate Covariation
-</reference/commands/episodic_rate_covariation>` for the statistic, edge
-eligibility rules, and interpretation of concordant versus antagonistic
-coupling.
-
-.. centered::
-   Download test data:
-   :download:`gene_gene_covariation_tutorial.tar.gz </data/gene_gene_covariation_tutorial.tar.gz>`
-
-|
-
-Step 0: Prepare data
-********************
-The mirror tree method for determining significant gene-gene covariation requires that both input phylogenies have the same topology.
-As a result, gene trees must be constrained to the species tree, which is typically inferred from whole genome or proteome data.
-In the present tutorial, the species tree has already been inferred. Additionally, the guide trees used to constrain the gene trees
-have been generated. These trees were generated by pruning the species tree to match the taxon representation of the sequences in
-the multiple sequence alignment.
+CovER divides each gene-tree branch length by the corresponding species-tree
+branch length, then correlates the two vectors of relative rates. The two
+gene trees and the reference must share a rooted topology after pruning to
+their common taxa. This worked example compares *NUF2* and *NDC80* from
+:download:`the bundled dataset </data/gene_gene_covariation_tutorial.tar.gz>`,
+originally analyzed by `Shen et al. (2020) <https://doi.org/10.1126/sciadv.abd0079>`_.
+The archive includes the reference tree and guide topologies pruned to match
+each alignment.
 
 Step 1: Estimate gene tree branch lengths
 *****************************************
-To infer the constrained tree, we will use `IQ-TREE2 <http://www.iqtree.org/>`_. The species tree (or guide tree) is specified
-with the *-g* argument. Lastly, the best-fitting substitution model was specified according to what was reported in 
-`Shen et al. 2020 supplementary data <https://jlsteenwyk.com/publication_pdfs/2020_Shen_etal_Science_Advances.pdf>`_; however,
-if the best-fitting model is unknown, this will have to be determined prior to estimating gene tree branch lengths.
-
-Estimate the gene tree branch lengths using the following commands:
+Fit branch lengths on each supplied guide topology with IQ-TREE 2.
+The ``-te`` flag fixes the topology. The example uses the substitution models
+from the original analysis and fixes the seed for reproducibility.
 
 .. code-block:: shell
 
-   # infer constrained trees
-   iqtree2 -s Shen_etal_SciAdv_2020_NDC80.fa -te Shen_etal_SciAdv_2020_NDC80.constrained.tre -pre Shen_etal_SciAdv_2020_NDC80 -m JTT+G4+F -keep-ident
-   iqtree2 -s Shen_etal_SciAdv_2020_NUF2.fa -te Shen_etal_SciAdv_2020_NUF2.constrained.tre -pre Shen_etal_SciAdv_2020_NUF2 -m LG+G4 -keep-ident
-   iqtree2 -s Shen_etal_SciAdv_2020_SEC7.fa -te Shen_etal_SciAdv_2020_SEC7.constrained.tre -pre Shen_etal_SciAdv_2020_SEC7 -m LG+G4 -keep-ident
+   iqtree2 -s Shen_etal_SciAdv_2020_NDC80.fa \
+       -te Shen_etal_SciAdv_2020_NDC80.constrained.tre \
+       -pre Shen_etal_SciAdv_2020_NDC80 -m JTT+G4+F -keep-ident -nt 1 -seed 42
+   iqtree2 -s Shen_etal_SciAdv_2020_NUF2.fa \
+       -te Shen_etal_SciAdv_2020_NUF2.constrained.tre \
+       -pre Shen_etal_SciAdv_2020_NUF2 -m LG+G4 -keep-ident -nt 1 -seed 42
 
 Step 2: Root constrained trees
 ******************************
-To ensure PhyKIT traverses each tree the same, root each tree using the outgroup taxa. PhyKIT has
-a function for rooting and takes as input a single column file with the names of the outgroup taxa.
-For sake of simplicity, I have provided the necessary input files.
-
-Root the trees with the inferred branch lengths using the following commands:
+Root each fitted tree using the supplied outgroup list, with one taxon name
+per line. The outgroups correspond to the same root in the reference while
+accounting for the taxa present in each gene.
 
 .. code-block:: shell
 
-   # root trees
-   pk_root Shen_etal_SciAdv_2020_NUF2.treefile -r Shen_etal_SciAdv_2020_NUF2_taxa_for_rooting.txt -o Shen_etal_SciAdv_2020_NUF2.treefile.rooted
-   pk_root Shen_etal_SciAdv_2020_SEC7.treefile -r Shen_etal_SciAdv_2020_SEC7_taxa_for_rooting.txt -o Shen_etal_SciAdv_2020_SEC7.treefile.rooted
-   pk_root Shen_etal_SciAdv_2020_NDC80.treefile -r Shen_etal_SciAdv_2020_NDC80_taxa_for_rooting.txt -o Shen_etal_SciAdv_2020_NDC80.treefile.rooted
+   phykit root Shen_etal_SciAdv_2020_NUF2.treefile \
+       -r Shen_etal_SciAdv_2020_NUF2_taxa_for_rooting.txt \
+       -o Shen_etal_SciAdv_2020_NUF2.treefile.rooted
+   phykit root Shen_etal_SciAdv_2020_NDC80.treefile \
+       -r Shen_etal_SciAdv_2020_NDC80_taxa_for_rooting.txt \
+       -o Shen_etal_SciAdv_2020_NDC80.treefile.rooted
 
 Step 3: Evaluate gene-gene covariation
 **************************************
-When determining gene-gene covariation, it is best to use a high significance threshold for coevolutionary coefficients.
-Here, we will use a threshold of 0.5; however, I recommend users explore their own data and distribution of coevolutionary 
-coefficients.
-
-To evaluate gene-gene covariation, execute the following commands:
+Use 0.5 as an illustrative effect-size cutoff for the correlation coefficient.
+Evaluate statistical evidence separately, and account for multiple comparisons
+when screening many gene pairs.
 
 .. code-block:: shell
 
-   # Evaluate gene-gene covariation between NUF2 and SEC7
-   phykit cover Shen_etal_SciAdv_2020_NUF2.treefile.rooted Shen_etal_SciAdv_2020_SEC7.treefile.rooted -r Shen_etal_SciAdv_2020_species_tree.tre
-
-   # Evaluate gene-gene covariation between NDC80 and SEC7
-   phykit cover Shen_etal_SciAdv_2020_NDC80.treefile.rooted Shen_etal_SciAdv_2020_SEC7.treefile.rooted -r Shen_etal_SciAdv_2020_species_tree.tre
+   phykit cover Shen_etal_SciAdv_2020_NUF2.treefile.rooted \
+       Shen_etal_SciAdv_2020_NDC80.treefile.rooted \
+       -r Shen_etal_SciAdv_2020_species_tree.tre
 
 .. code-block:: text
 
-   0.1885  0.0
-   0.2105   0.0
+   0.6693   0.0
 
-Given our thresholds, neither *NUF2* nor *NDC80* significantly covary with *SEC7*. Next, evaluate gene-gene covariation between
-*NUF2* and *NDC80*.
+The first column is the correlation coefficient and the second is the
+p-value at the command's display precision. Here the coefficient exceeds the
+illustrative 0.5 cutoff. The correlation is compatible with the two proteins'
+membership in the `NDC80 complex <https://www.yeastgenome.org/complex/CPX-548>`_.
+A correlation alone leaves other explanations open.
 
-.. code-block:: shell
+When topologies differ
+**********************
 
-   # Evaluate gene-gene covariation between NUF2 and NDC80
-   phykit cover Shen_etal_SciAdv_2020_NUF2.treefile.rooted Shen_etal_SciAdv_2020_NDC80.treefile.rooted -r Shen_etal_SciAdv_2020_species_tree.tre
+The archive also includes *SEC7*. The supplied *SEC7* outgroup and guide
+combination gives a rooted-topology mismatch for the strict CovER
+comparison with *NUF2*. If you see that error in your own data, compare
+the shared taxa and roots before refitting branch lengths.
 
-.. code-block:: text
-
-   0.6693  0.0
-
-These two genes significantly covary with one another. This raises the hypothesis that these two genes have shared function. A literature-
-based examination of these genes reveals the encoded proteins are part of the same kinetochore-associated complex termed the 
-`NDC80 complex <https://www.yeastgenome.org/complex/CPX-548>`_. Thus, PhyKIT is useful for determining gene-gene covariation, which can be 
-driven by shared function, coexpression, and/or membership in the same multimeric complexes.
-
-|
+For gene trees inferred without a constraint, the experimental
+:doc:`projected-rate analysis </reference/commands/projected_covarying_rates>`
+projects gene-tree distances onto the reference edge basis. Evaluate both
+projection errors alongside the correlation. The experimental
+:doc:`episodic scan </reference/commands/episodic_rate_covariation>`
+can then examine localized rate covariation. Use the adjusted p-values
+and document the seed and permutation count for that scan.
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+IQ-TREE produces two ``.treefile`` files. PhyKIT writes two rooted trees.
+The CovER command prints a correlation coefficient and a p-value.
 
 Troubleshooting
 ---------------
@@ -12287,27 +12214,29 @@ Troubleshooting
 .. _tutorial-03:
 .. _tutorial-identifying-signatures-of-rapid-radiations:
 
-Tutorial 3: Identifying signatures of rapid radiations
+.. _tutorial-3-identifying-signatures-of-rapid-radiations:
+
+Tutorial 4: Identifying signatures of rapid radiations
 ======================================================
 
 Objectives
 ----------
 
-- Complete the identifying signatures of rapid radiations workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Compare support for three alternative relationships between groups of fungi.
+Interpret the chi-square test alongside the number of gene trees it could
+classify.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>`.
+Download :download:`the sample archive </data/polytomy_tutorial.tar.gz>` into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-03
-   cd phykit-tutorial-03
+   tar -xzf polytomy_tutorial.tar.gz
+   cd polytomy_tutorial
 
 Related command references
 --------------------------
@@ -12324,19 +12253,13 @@ Signatures of rapid radiations or diversification events can be identified by pi
 
 PhyKIT uses a gene-based approach to evaluate polytomies. In other words, PhyKIT will determine what topology each gene supports.
 Thereafter, PhyKIT will conduct a chi-squared test to determine if there is equal support among gene trees for the various topologies.
-In the chi-squared test, the null hypothesis is that there is equal support among gene trees for the various topologies and the
-alternative hypothesis is that there is unequal support for the various topologies. Thus, failing to reject the null hypothesis
-would indicate that there is a polytomy whereas rejecting the null hypothesis would indicate there is no polytomy.
-The various topologies examined by PhyKIT are determined by the groups file. Formatting this file will be explained later. 
+The null hypothesis is equal support for the three resolutions. A small
+p-value indicates unequal support. A large p-value leaves equal support
+plausible and can also reflect limited power. The groups file defines the
+comparison.
 
 To demonstrate how to identify polytomies, we will use a subset of 250 gene phylogenies from 
 `Steenwyk et al. 2019 <https://mbio.asm.org/content/10/4/e00925-19>`_. 
-
-.. centered::
-   Download test data:
-   :download:`polytomy_tutorial.tar.gz </data/polytomy_tutorial.tar.gz>`
-
-|
 
 Step 0: Prepare data
 ********************
@@ -12420,20 +12343,18 @@ Next, conduct a polytomy test using the other group file using the following com
    0-2: 84
    1-2: 80
 
-In contrast to the previous test, the *chi-squared* value is very low and the *p* value is very high indicating a failure to reject the null
-hypothesis. Thus, there is a signature of rapid radiation or diversification event for these groups. Additional details provided by PhyKIT
-reveal 248 genes were used during the polytomy test and that there is nearly equal support for the various topologies. 
-
-Taken together, this tutorial reveals how to identify signatures of rapid radiation or diversification events in phylogenomic data.
+The second test uses 248 gene trees and finds nearly equal support for the
+three resolutions. With p = 0.937521, this comparison is consistent with
+equal frequencies. Investigate alternative explanations, including gene-tree
+uncertainty and limited power, before inferring a rapid radiation.
 
 |
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The first test classifies 240 of 250 gene trees and the second classifies 248.
+The three topology counts add up to the number of trees used in each test.
 
 Troubleshooting
 ---------------
@@ -12451,27 +12372,28 @@ Troubleshooting
 .. _tutorial-04:
 .. _tutorial-evaluating-the-accuracy-of-a-multiple-sequence-alignment:
 
-Tutorial 4: Evaluating the accuracy of a multiple sequence alignment
+.. _tutorial-4-evaluating-the-accuracy-of-a-multiple-sequence-alignment:
+
+Tutorial 2: Evaluating the accuracy of a multiple sequence alignment
 ====================================================================
 
 Objectives
 ----------
 
-- Complete the evaluating the accuracy of a multiple sequence alignment workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Align the same protein sequences with three MAFFT strategies and compare each
+result with a BAliBASE reference using sum-of-pairs and column scores.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>`. Install `MAFFT <https://mafft.ddbj.nig.ac.jp/alignment/software/>`_ to generate the query alignments.
+Download :download:`the sample archive </data/msa_accuracy.tar.gz>` into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-04
-   cd phykit-tutorial-04
+   tar -xzf msa_accuracy.tar.gz
+   cd msa_accuracy
 
 Related command references
 --------------------------
@@ -12493,19 +12415,13 @@ perfectly (or near-perfectly) aligned is required. A reference alignment can be 
 publicly available databases such as BAliBASE 4 (http://www.lbgi.fr/balibase/). For this tutorial we will use a reference alignment
 from BAliBASE.
 
-.. centered::
-   Download test data:
-   :download:`msa_accuracy.tar.gz </data/msa_accuracy.tar.gz>`
-
-|
-
 Step 0: Generate query alignments
 *********************************
 In the *msa_accuracy* directory, there are two fasta files: *BBA0001_query.faa*, an unaligned set of sequences and *BBA0001_reference.faa*,
-the reference alignment. We will align *BBA0001_query.faa* using three different strategies implemented in Mafft, v.7.475
+the reference alignment. We will align *BBA0001_query.faa* using three different strategies implemented in MAFFT
 (https://mafft.cbrc.jp/alignment/software/), and evaluate the accuracy of each strategy.
 
-To do so, please ensure Mafft is installed and then execute the following commands:
+To do so, please ensure MAFFT is installed and then execute the following commands:
 
 .. code-block:: shell
 
@@ -12523,7 +12439,9 @@ of each alignment using the *aln_len* function
 
 .. code-block:: shell
 
-   for i in $(ls *pair.faa) ; do phykit aln_len $i ; done
+   for alignment in BBA0001_query.*pair.faa; do
+       phykit aln_len "$alignment"
+   done
 
 .. code-block:: text
 
@@ -12544,35 +12462,33 @@ We will programmatically score each alignment using the same for loop that was u
 
 .. code-block:: shell
 
-   echo -e "BAliBASE_id_and_aln_strategy\tsop\tcs"
-   for i in $(ls *pair.faa)
-   do
-      sop=$(phykit sum_of_pairs_score $i -r BBA0001_reference.faa)
-      cs=$(phykit column_score $i -r BBA0001_reference.faa)
-      echo -e "$i\t$sop\t$cs"
+   printf "alignment\tsop\tcs\n"
+   for alignment in BBA0001_query.*pair.faa; do
+       sop=$(phykit sum_of_pairs_score "$alignment" -r BBA0001_reference.faa)
+       cs=$(phykit column_score "$alignment" -r BBA0001_reference.faa)
+       printf "%s\t%s\t%s\n" "$alignment" "$sop" "$cs"
    done
 
 .. code-block:: text
 
-   BAliBASE_id_and_aln_strategy	sop	cs
-   BBA0001_query.genafpair.faa	0.8964	0.2943
-   BBA0001_query.globalpair.faa	0.9025	0.292
-   BBA0001_query.localpair.faa	0.8992	0.2959
+   alignment	sop	cs
+   BBA0001_query.genafpair.faa	0.2119	0.1237
+   BBA0001_query.globalpair.faa	0.2362	0.1441
+   BBA0001_query.localpair.faa	0.2314	0.1376
 
-Examination of the output reveals that the *globalpair* strategy has more correctly aligned pairs because it has a higher sum-of-pairs
-score whereas the *localpair* strategy has more correctly aligned columns. Of note, the column scores are generally low, which 
-reflects a potential limitation of column score wherein column score is sensitive to alignment errors.
-
-In summary, calculating sum-of-pairs score and column score can help assess the accuracy of multiple sequence alignment strategies.
+With MAFFT 7.526, ``--globalpair`` produces the highest score by both
+measures on this dataset. The scores are reference-relative. Column score
+requires a whole column to agree with the reference, while sum-of-pairs
+credits individual residue pairs. MAFFT version or settings can change
+the alignments and their scores.
 
 |
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+MAFFT writes three ``BBA0001_query.*pair.faa`` files. The final table reports
+one sum-of-pairs score and one column score for each query alignment.
 
 Troubleshooting
 ---------------
@@ -12590,27 +12506,33 @@ Troubleshooting
 .. _tutorial-05:
 .. _tutorial-mapping-the-evolutionary-history-of-discrete-traits:
 
-Tutorial 5: Mapping the evolutionary history of discrete traits
+.. _tutorial-5-mapping-the-evolutionary-history-of-discrete-traits:
+
+Tutorial 8: Mapping the evolutionary history of discrete traits
 ===============================================================
 
 Objectives
 ----------
 
-- Complete the mapping the evolutionary history of discrete traits workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Simulate histories of a discrete diet trait and interpret the fitted
+transition rates, time spent in each state, and uncertainty across maps.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-05
-   cd phykit-tutorial-05
+   mkdir phykit-tutorial-08
+   cd phykit-tutorial-08
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -12641,11 +12563,6 @@ questions directly from the command line.
 
 In this tutorial, we will use test data included with PhyKIT: an eight-taxon mammal phylogeny
 and a tab-delimited file assigning each species to a dietary category. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 |
 
@@ -12845,9 +12762,9 @@ The R equivalent is ``phytools::make.simmap()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Expect summaries of state occupancy and transitions. The plotting step writes
+``simmap_diet.png``. The JSON example also reports the fitted rate matrix and
+summary statistics.
 
 Troubleshooting
 ---------------
@@ -12865,27 +12782,34 @@ Troubleshooting
 .. _tutorial-06:
 .. _tutorial-testing-for-phylogenetic-signal-in-continuous-traits:
 
-Tutorial 6: Testing for phylogenetic signal in continuous traits
+.. _tutorial-6-testing-for-phylogenetic-signal-in-continuous-traits:
+
+Tutorial 9: Testing for phylogenetic signal in continuous traits
 ================================================================
 
 Objectives
 ----------
 
-- Complete the testing for phylogenetic signal in continuous traits workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Estimate Blomberg’s K and Pagel’s lambda for a continuous trait. Use the test
+outputs to distinguish estimated signal from evidence against the relevant
+null model.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-06
-   cd phykit-tutorial-06
+   mkdir phykit-tutorial-09
+   cd phykit-tutorial-09
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -12914,11 +12838,6 @@ widely used measures: Blomberg's K and Pagel's lambda.
 
 In this tutorial, we will use the test data included with PhyKIT: an eight-taxon mammal
 phylogeny and a tab-delimited trait file containing log-transformed body mass values. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -13063,9 +12982,9 @@ The R equivalent is ``phytools::phylosig()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The text and JSON examples report the selected statistic, the number of
+matched tips, and the associated test results. Use the same permutation count
+and seed when comparing repeated K tests.
 
 Troubleshooting
 ---------------
@@ -13083,27 +13002,34 @@ Troubleshooting
 .. _tutorial-07:
 .. _tutorial-phylogenetic-ordination-for-multivariate-trait-analysis:
 
-Tutorial 7: Phylogenetic ordination for multivariate trait analysis
-===================================================================
+.. _tutorial-7-phylogenetic-ordination-for-multivariate-trait-analysis:
+
+Tutorial 10: Phylogenetic ordination for multivariate trait analysis
+====================================================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic ordination for multivariate trait analysis workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Ordinate three traits while accounting for phylogenetic covariance. Compare
+the interpretable axes of phylogenetic PCA with the visual structure of t-SNE
+and UMAP.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-07
-   cd phykit-tutorial-07
+   mkdir phykit-tutorial-10
+   cd phykit-tutorial-10
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -13133,11 +13059,6 @@ longevity for eight mammal species and want to identify the major axes of morpho
 variation while accounting for phylogenetic relationships. Which traits load most heavily
 on the primary axes? Do any species emerge as outliers after phylogenetic correction?
 Are there nonlinear patterns that PCA might miss?
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -13360,9 +13281,9 @@ The R equivalent is ``phytools::phyl.pca()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The PCA run reports eigenvalues, loadings, and scores. The plotting example
+saves ``ppca_plot.png``. t-SNE and UMAP return embeddings for visualization,
+with different output fields from PCA.
 
 Troubleshooting
 ---------------
@@ -13380,27 +13301,33 @@ Troubleshooting
 .. _tutorial-08:
 .. _tutorial-visualizing-trait-evolution-with-phylomorphospace:
 
-Tutorial 8: Visualizing trait evolution with phylomorphospace
-=============================================================
+.. _tutorial-8-visualizing-trait-evolution-with-phylomorphospace:
+
+Tutorial 11: Visualizing trait evolution with phylomorphospace
+==============================================================
 
 Objectives
 ----------
 
-- Complete the visualizing trait evolution with phylomorphospace workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Plot body mass and brain size together and connect reconstructed ancestors to
+descendants in trait space.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-08
-   cd phykit-tutorial-08
+   mkdir phykit-tutorial-11
+   cd phykit-tutorial-11
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -13424,11 +13351,6 @@ despite being distantly related?
 
 PhyKIT's ``phylomorphospace`` command (aliases: ``phylomorpho``, ``phmo``) generates these
 plots directly from the command line. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -13515,9 +13437,8 @@ The R equivalent is ``phytools::phylomorphospace()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The command writes a phylomorphospace plot. The JSON output contains the
+selected traits, tip values, and plot path.
 
 Troubleshooting
 ---------------
@@ -13535,27 +13456,33 @@ Troubleshooting
 .. _tutorial-09:
 .. _tutorial-phylogenetic-regression-pgls:
 
-Tutorial 9: Phylogenetic regression (PGLS)
-==========================================
+.. _tutorial-9-phylogenetic-regression-pgls:
+
+Tutorial 12: Phylogenetic regression (PGLS)
+===========================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic regression (pgls) workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit phylogenetic regressions with one and multiple predictors and interpret
+coefficients, residual error, and estimated phylogenetic signal.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-09
-   cd phykit-tutorial-09
+   mkdir phykit-tutorial-12
+   cd phykit-tutorial-12
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -13581,11 +13508,6 @@ species? Is the relationship significant, and how much variance does it explain?
 
 PhyKIT's ``phylogenetic_regression`` command (aliases: ``phylo_regression``, ``pgls``)
 fits PGLS regressions under a Brownian motion model. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -13722,9 +13644,9 @@ The R equivalent is ``caper::pgls()`` or ``nlme::gls()`` with ``ape::corBrownian
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The fitted models report regression coefficients with standard errors and test
+statistics. Use the term names and response variable to confirm the model
+matches the question.
 
 Troubleshooting
 ---------------
@@ -13742,27 +13664,34 @@ Troubleshooting
 .. _tutorial-10:
 .. _tutorial-phylogenetic-glm-for-binary-and-count-data:
 
-Tutorial 10: Phylogenetic GLM for binary and count data
+.. _tutorial-10-phylogenetic-glm-for-binary-and-count-data:
+
+Tutorial 13: Phylogenetic GLM for binary and count data
 =======================================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic glm for binary and count data workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit a binomial model for a binary trait and a Poisson model for a count trait.
+Check the response, model family, and fit diagnostics before interpreting
+coefficient estimates.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-10
-   cd phykit-tutorial-10
+   mkdir phykit-tutorial-13
+   cd phykit-tutorial-13
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Binary and count trait data </data/tree_simple_glm_traits.tsv>`
 
 Related command references
 --------------------------
@@ -13783,11 +13712,6 @@ accounting for phylogenetic relationships?
 
 PhyKIT's ``phylogenetic_glm`` command (aliases: ``phylo_glm``, ``pglm``) supports
 two families: binomial (logistic MPLE) and Poisson (GEE). |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Binary and count trait data </data/tree_simple_glm_traits.tsv>`
 
 |
 
@@ -13812,21 +13736,24 @@ Test whether body mass predicts a binary trait:
    Formula: binary_trait ~ body_mass
    Family: binomial, Method: logistic_MPLE
 
-   Estimated alpha: 0.0183
+   Estimated alpha: 0.0215
 
    Coefficients:
                            Estimate   Std.Error     z-value     p-value
-   (Intercept)             -10.0000     23.6347     -0.4231    0.672218
-   body_mass                10.0000     22.0222      0.4541    0.649766
+   (Intercept)              -2.2374      2.0639     -1.0841    0.278342
+   body_mass                 2.2432      1.6808      1.3346    0.181992
    ---
    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1
 
-   Log-likelihood: -5.3694    AIC: 16.7387
+   Log-likelihood: -1.8327    AIC: 9.6653
+   Pseudo-R² (McFadden): 0.6131
    Number of observations: 8
 
 The logistic MPLE method jointly estimates regression coefficients and the
-phylogenetic signal parameter alpha. The coefficients hit the btol boundary
-in this example due to quasi-complete separation in the small dataset.
+phylogenetic parameter alpha. In this run, the body-mass coefficient is
+positive with substantial uncertainty (p = 0.182). Treat the fitted values
+as an example of the output from an eight-observation dataset. Optimizer
+results can vary slightly across environments.
 
 Step 2: Fit a Poisson model for count data
 *******************************************
@@ -13896,9 +13823,9 @@ for Poisson GEE. The R equivalent is ``phylolm::phyloglm()``.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The two fits each use eight observations. The output names the model family
+and reports coefficients with standard errors. The Poisson output also reports
+dispersion.
 
 Troubleshooting
 ---------------
@@ -13916,27 +13843,35 @@ Troubleshooting
 .. _tutorial-11:
 .. _tutorial-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny:
 
-Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny
+.. _tutorial-11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny:
+
+Tutorial 14: Reconstructing ancestral trait values and mapping them onto a phylogeny
 ====================================================================================
 
 Objectives
 ----------
 
-- Complete the reconstructing ancestral trait values and mapping them onto a phylogeny workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Reconstruct continuous and discrete ancestral traits on the same tree and
+choose the appropriate way to display uncertainty for each trait type.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-11
-   cd phykit-tutorial-11
+   mkdir phykit-tutorial-14
+   cd phykit-tutorial-14
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Trait data </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -13967,13 +13902,6 @@ PhyKIT's ``ancestral_state_reconstruction`` command (aliases: ``asr``,
 what were the estimated body masses of their ancestors? And given dietary
 categories (carnivore, herbivore, omnivore), what were the most likely diets
 of ancestral species? |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Trait data </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 |
 
@@ -14245,9 +14173,9 @@ contMap plots, and ``ape::ace(type="discrete")`` for discrete ASR.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The continuous workflows write ``contmap.png`` and ``brain_contmap.png``. The
+discrete workflow writes ``discrete_asr.png`` and reports estimated
+probabilities for each state at the internal nodes.
 
 Troubleshooting
 ---------------
@@ -14265,27 +14193,33 @@ Troubleshooting
 .. _tutorial-12:
 .. _tutorial-spectral-discordance-decomposition:
 
-Tutorial 12: Spectral discordance decomposition
-===============================================
+.. _tutorial-12-spectral-discordance-decomposition:
+
+Tutorial 5: Spectral discordance decomposition
+==============================================
 
 Objectives
 ----------
 
-- Complete the spectral discordance decomposition workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Summarize how gene trees vary across bipartitions, inspect clusters of gene
+trees, and compare the result with a branch-length-weighted analysis.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-12
-   cd phykit-tutorial-12
+   mkdir phykit-tutorial-05
+   cd phykit-tutorial-05
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 Related command references
 --------------------------
@@ -14300,11 +14234,6 @@ but this loses the global structure of tree-space variation. Spectral
 discordance decomposition uses PCA on a bipartition presence/absence
 matrix to ordinate gene trees and spectral clustering to identify groups of
 genes that share alternative topologies.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 |
 
@@ -14378,9 +14307,9 @@ to control output detail:
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The plotting command writes ``sd_results.json``, ``sd_output_scatter.png``,
+and ``sd_output_eigengap.png``. Check the JSON for cluster assignments and
+bipartition loadings.
 
 Troubleshooting
 ---------------
@@ -14398,27 +14327,34 @@ Troubleshooting
 .. _tutorial-13:
 .. _tutorial-testing-for-rate-heterogeneity-across-phylogenetic-regimes:
 
-Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes
+.. _tutorial-13-testing-for-rate-heterogeneity-across-phylogenetic-regimes:
+
+Tutorial 15: Testing for rate heterogeneity across phylogenetic regimes
 =======================================================================
 
 Objectives
 ----------
 
-- Complete the testing for rate heterogeneity across phylogenetic regimes workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Compare a common evolutionary rate with regime-specific rates, then use the
+bootstrap and annotated tree to examine the result.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-13
-   cd phykit-tutorial-13
+   mkdir phykit-tutorial-15
+   cd phykit-tutorial-15
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 Related command references
 --------------------------
@@ -14450,12 +14386,6 @@ You need three input files:
 
 We will use the test data included with PhyKIT: an eight-taxon mammal phylogeny,
 log-transformed body mass values, and regime assignments (aquatic vs. terrestrial). |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 |
 
@@ -14570,9 +14500,8 @@ The R equivalent is ``phytools::brownie.lite()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The terminal or JSON output compares the common-rate and separate-rate models.
+The plot step writes ``regime_tree.png``.
 
 Troubleshooting
 ---------------
@@ -14590,27 +14519,34 @@ Troubleshooting
 .. _tutorial-14:
 .. _tutorial-visualization-commands:
 
-Tutorial 14: Visualization commands
+.. _tutorial-14-visualization-commands:
+
+Tutorial 20: Visualization commands
 ===================================
 
 Objectives
 ----------
 
-- Complete the visualization commands workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Choose among a continuous trait map, a discrete state-probability map, a
+phenogram, and a tanglegram.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-14
-   cd phykit-tutorial-14
+   mkdir phykit-tutorial-20
+   cd phykit-tutorial-20
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -14626,12 +14562,6 @@ Workflow
 PhyKIT provides several phylogenetic visualization commands analogous to
 R's ``phytools`` plotting functions. All produce publication-quality plots
 saved at 300 DPI.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 **contMap** — continuous trait mapping onto a phylogram:
 
@@ -14671,9 +14601,9 @@ For methodological details, see
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The four commands write ``contmap.png``, ``densitymap.png``,
+``phenogram.png``, and ``tanglegram.png``. The tanglegram compares the sample
+tree with itself to illustrate the layout.
 
 Troubleshooting
 ---------------
@@ -14691,27 +14621,33 @@ Troubleshooting
 .. _tutorial-15:
 .. _tutorial-comparing-continuous-trait-evolution-models:
 
-Tutorial 15: Comparing continuous trait evolution models
+.. _tutorial-15-comparing-continuous-trait-evolution-models:
+
+Tutorial 16: Comparing continuous trait evolution models
 ========================================================
 
 Objectives
 ----------
 
-- Complete the comparing continuous trait evolution models workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit alternative continuous-trait models to the same data and compare their
+relative support using AICc and BIC.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-15
-   cd phykit-tutorial-15
+   mkdir phykit-tutorial-16
+   cd phykit-tutorial-16
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -14726,11 +14662,6 @@ continuous trait evolution best explains observed trait variation on a
 phylogeny. PhyKIT's ``fit_continuous`` command (aliases: ``fitcontinuous``,
 ``fc``) fits up to 7 models and ranks them by AIC, BIC, and AIC weights,
 analogous to R's ``geiger::fitContinuous()``.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -14765,7 +14696,7 @@ Expected output:
    Number of tips: 8
 
    Model       Param     Value      Sigma2    z0        LL         AIC      dAIC     AICw     BIC      dBIC     R2
-   White       -         -          0.7667    1.2062    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
+   White       -         -          0.7667    1.2063    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
    EB          a         -0.0785    0.0854    1.4827    -9.595     25.19    0.61     0.224    25.43    0.69     0.889
    Kappa       kappa     0.0100     0.3428    1.3230    -9.722     25.44    0.87     0.197    25.68    0.94     0.553
    OU          alpha     0.7848     1.2035    1.2063    -10.289    26.58    2.00     0.112    26.82    2.08     -0.570
@@ -14801,7 +14732,7 @@ Step 3: Run with a subset of models
 
 .. code-block:: shell
 
-   phykit fc -t tree.nwk -d traits.tsv --models BM,OU,Lambda
+   phykit fc -t tree_simple.tre -d tree_simple_traits.tsv --models BM,OU,Lambda
 
 |
 
@@ -14810,7 +14741,7 @@ Step 4: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit fc -t tree.nwk -d traits.tsv --json
+   phykit fc -t tree_simple.tre -d tree_simple_traits.tsv --json
 
 The JSON output includes all model results, the best model by AIC and
 BIC, and the number of tips.
@@ -14820,9 +14751,9 @@ BIC, and the number of tips.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The model table reports fit and model-selection statistics. Check the
+candidate set, the number of observations, and the information criterion
+before comparing rankings.
 
 Troubleshooting
 ---------------
@@ -14840,27 +14771,34 @@ Troubleshooting
 .. _tutorial-16:
 .. _tutorial-multi-regime-ou-models-ouwie:
 
-Tutorial 16: Multi-regime OU models (OUwie)
+.. _tutorial-16-multi-regime-ou-models-ouwie:
+
+Tutorial 17: Multi-regime OU models (OUwie)
 ===========================================
 
 Objectives
 ----------
 
-- Complete the multi-regime ou models (ouwie) workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Assign taxa to two regimes and compare models that allow different
+evolutionary rates, optima, or strengths of attraction across regimes.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-16
-   cd phykit-tutorial-16
+   mkdir phykit-tutorial-17
+   cd phykit-tutorial-17
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 Related command references
 --------------------------
@@ -14874,12 +14812,6 @@ PhyKIT's ``ouwie`` command (aliases: ``fit_ouwie``, ``multi_regime_ou``)
 fits multi-regime Ornstein-Uhlenbeck models, analogous to R's OUwie
 package (Beaulieu et al. 2012). These models allow different clades to
 evolve toward different trait optima with potentially different rates.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 |
 
@@ -14932,33 +14864,12 @@ Step 2: Run OUwie with all models
 
    phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv
 
-Expected output:
-
-.. code-block:: text
-
-   OUwie Model Comparison (Multi-Regime OU)
-
-   Number of tips: 8
-   Regimes: 2 (aquatic, terrestrial)
-
-   Model   k    LL          AIC       AICc      dAICc    AICcW    BIC       dBIC     R2
-   BM1     2    -11.570     27.14     29.54     0.00     0.759    27.30     2.93     0.000
-   OU1     3    -10.289     26.58     32.58     3.04     0.166    26.82     2.45     -30.335
-   BMS     3    -11.205     28.41     34.41     4.87     0.067    28.65     4.28     -0.034
-   OUM     4    -8.630      25.26     38.59     9.05     0.008    25.58     1.21     -19.695
-   OUMA    5    -6.986      23.97     53.97     24.43    0.000    24.37     0.00     -143.555
-   OUMV    5    -6.986      23.97     53.97     24.43    0.000    24.37     0.00     -59.882
-   OUMVA   6    -6.986      25.97     109.97    80.43    0.000    26.45     2.08     -861.136
-
-   Best model (AICc): BM1
-   Best model (BIC):  OUMA
-
-**Interpretation.** By AICc (preferred for small samples), BM1 is the best model
-with an AICc weight of 0.76, meaning a single Brownian motion rate adequately
-explains the data. The more complex OU models are penalized by the AICc correction
-for only 8 taxa. By BIC, OUMA wins — but this should be treated cautiously given
-the small sample size. This illustrates why model selection criteria matter: AICc
-is more conservative with few taxa.
+The example has 8 tips and two regimes. BM1 has the lowest AICc
+(29.54) and an AICc weight of about 0.76 in this run. OUMA and OUMV
+both have BIC about 24.37 at the displayed precision, so an optimizer
+can change which appears first. These are relative rankings within
+the candidate set. With so few tips, interpret regime-specific
+parameters and apparent BIC ties cautiously.
 
 |
 
@@ -14969,7 +14880,7 @@ To compare only specific models, use ``--models``:
 
 .. code-block:: shell
 
-   phykit ouwie -t tree.nwk -d traits.tsv -r regimes.tsv --models BM1,OUM,OUMVA
+   phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv --models BM1,OUM,OUMVA
 
 |
 
@@ -14988,8 +14899,7 @@ The output table includes:
 Key parameters:
 
 - **sigma2** -- diffusion rate (BM rate of evolution)
-- **alpha** -- strength of selection toward the optimum (OU pull-back
-  parameter; larger values = stronger constraint)
+- **alpha** -- rate of attraction toward the optimum under the OU model
 - **theta** -- trait optimum for each regime (the value the trait is
   "pulled" toward)
 - **z0** -- root ancestral state (BM models only)
@@ -15019,7 +14929,7 @@ Step 6: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit ouwie -t tree.nwk -d traits.tsv -r regimes.tsv --json
+   phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv --json
 
 The JSON output includes all model results, the best model by AICc and
 BIC, regime labels, and parameter estimates. This is useful for
@@ -15042,9 +14952,9 @@ datasets.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The output reports eight tips and two regimes. Compare the AICc and BIC
+rankings, and inspect parameter and fit diagnostics before interpreting the
+more complex models.
 
 Troubleshooting
 ---------------
@@ -15062,27 +14972,33 @@ Troubleshooting
 .. _tutorial-17:
 .. _tutorial-automatic-detection-of-adaptive-shifts-on-a-phylogeny:
 
-Tutorial 17: Automatic detection of adaptive shifts on a phylogeny
+.. _tutorial-17-automatic-detection-of-adaptive-shifts-on-a-phylogeny:
+
+Tutorial 18: Automatic detection of adaptive shifts on a phylogeny
 ==================================================================
 
 Objectives
 ----------
 
-- Complete the automatic detection of adaptive shifts on a phylogeny workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Use OU shift detection to compare candidate regime shifts and examine how the
+choice of information criterion changes the selected model.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-17
-   cd phykit-tutorial-17
+   mkdir phykit-tutorial-18
+   cd phykit-tutorial-18
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -15092,7 +15008,7 @@ Related command references
 Workflow
 --------
 
-OUwie (tutorial 15, above) requires specifying regimes *a priori*. But
+:doc:`OUwie <16-multi-regime-ou-models-ouwie>` requires specifying regimes *a priori*. But
 what if you don't know where on the tree the trait optimum changed?
 PhyKIT's ``ou_shift_detection`` command (aliases: ``l1ou``, ``ou_shifts``,
 ``detect_shifts``) answers this question automatically using the
@@ -15104,11 +15020,6 @@ and want to discover which lineages experienced shifts in their adaptive
 optimum — for example, identifying which lizard clades adapted to
 different body sizes, or which mammal lineages evolved distinct metabolic
 rates. Unlike OUwie, no regime file is needed.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -15203,9 +15114,9 @@ Three criteria are available:
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion pBIC   # default, most conservative
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion BIC    # standard BIC
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion AICc   # corrected AIC
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion pBIC   # default, most conservative
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion BIC    # standard BIC
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion AICc   # corrected AIC
 
 - **pBIC** (phylogenetic BIC) accounts for the combinatorial cost of
   choosing which edges shifted and is recommended for most analyses. It
@@ -15223,7 +15134,7 @@ the analysis:
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --max-shifts 10
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --max-shifts 10
 
 |
 
@@ -15232,7 +15143,7 @@ Step 6: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --json
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --json
 
 The JSON output includes all model parameters, information criterion
 scores, and a list of detected shift edges with their descriptions and
@@ -15240,40 +15151,20 @@ optima.
 
 |
 
-Biological example: lizard body size evolution
-*************************************************
+Interpret candidate shifts
+***************************
 
-Consider a phylogeny of 100 Anolis lizard species with log-transformed
-body size measurements. Running:
-
-.. code-block:: shell
-
-   phykit l1ou -t lizards.tre -d lizard_body_size.tsv
-
-might reveal 8 adaptive shifts, indicating that 8 lineages independently
-evolved toward different body size optima. The output shows which clades
-shifted and their new optimal values, enabling you to map adaptive
-radiation without specifying regimes in advance.
-
-|
-
-Comparison with R's l1ou
-**************************
-
-PhyKIT's OU shift detection implementation has been validated against
-R's l1ou package (Khabbazian et al. 2016). On a 100-tip Anolis dataset,
-PhyKIT detects the same 8 shifts with matching alpha (0.607) and
-comparable pBIC scores (PhyKIT: 17.6, R: 16.8). The small numerical
-difference arises from optimizer precision, not algorithmic differences.
-
-|
+A selected shift identifies a branch where the fitted model puts a change
+in the trait optimum. Compare candidate results across criteria and check
+whether the shift remains when taxon sampling or the search cap changes.
+Independent ecological evidence helps evaluate an adaptive explanation.
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Expect the selected model, criterion, and a list of detected shifts. For the
+small example, inspect the selected shift count before interpreting the regime
+estimates.
 
 Troubleshooting
 ---------------
@@ -15291,27 +15182,33 @@ Troubleshooting
 .. _tutorial-18:
 .. _tutorial-visualizing-conflicting-phylogenetic-signal-with-splits-networks:
 
-Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks
-=============================================================================
+.. _tutorial-18-visualizing-conflicting-phylogenetic-signal-with-splits-networks:
+
+Tutorial 6: Visualizing conflicting phylogenetic signal with splits networks
+============================================================================
 
 Objectives
 ----------
 
-- Complete the visualizing conflicting phylogenetic signal with splits networks workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Build a consensus splits network from multiple gene trees. Compare how the
+support cutoff changes the splits retained and how conflict appears in the
+network.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-18
-   cd phykit-tutorial-18
+   mkdir phykit-tutorial-06
+   cd phykit-tutorial-06
+
+Download these example files into that directory.
+
+- :download:`Four example gene trees </data/consensus_network_tutorial.nwk>`
 
 Related command references
 --------------------------
@@ -15326,10 +15223,6 @@ conflicting tree topologies. PhyKIT's ``consensus_network`` command
 (aliases: ``consnet``, ``splitnet``, ``splits_network``) extracts
 bipartition splits from gene trees, counts their frequency, and
 optionally visualizes them as a circular splits network.
-
-.. centered::
-   Download test data:
-   :download:`Four example gene trees </data/consensus_network_tutorial.nwk>`
 
 |
 
@@ -15425,9 +15318,9 @@ prune all trees to their intersection before extracting splits:
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The plotting step writes ``network.png``. Compare the reported split support
+with the requested threshold. The JSON command exposes the split records for
+further analysis.
 
 Troubleshooting
 ---------------
@@ -15451,21 +15344,26 @@ Tutorial 19: End-to-end comparative methods workflow
 Objectives
 ----------
 
-- Complete the end-to-end comparative methods workflow workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Take a comparative analysis from a signal check through model comparison and
+regression to three complementary visualizations.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-19
    cd phykit-tutorial-19
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data (body mass) </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data (body mass, brain size, longevity) </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -15517,12 +15415,6 @@ We will use an eight-taxon mammal tree and body-mass trait data to:
 Data files used in this tutorial:
 ************************************
 
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data (body mass) </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data (body mass, brain size, longevity) </data/tree_simple_multi_traits.tsv>`
-
 - ``tree_simple.tre`` — an eight-taxon mammal phylogeny in Newick format
 - ``tree_simple_traits.tsv`` — body mass (log-transformed kg), tab-delimited
   with taxon and value columns (no header, lines starting with ``#`` are comments)
@@ -15559,7 +15451,8 @@ Here, K = 0.58 and the permutation p-value of 0.474 is non-significant
 with these 8 taxa. R²_phylo = 0.95 indicates that the Brownian-motion
 model has substantially lower fitted variance than the white-noise model.
 It is not an estimate of Pagel's lambda; calculate lambda explicitly with
-``-m lambda`` as shown in Tutorial 6.
+``-m lambda`` as shown in the :doc:`phylogenetic signal tutorial
+<06-testing-for-phylogenetic-signal-in-continuous-traits>`.
 
 *What if signal is weak?* A K near 0 with a non-significant permutation
 test provides little evidence for phylogenetic signal in this analysis.
@@ -15604,7 +15497,7 @@ Expected output:
    Number of tips: 8
 
    Model       Param     Value      Sigma2    z0        LL         AIC      dAIC     AICw     BIC      dBIC     R2
-   White       -         -          0.7667    1.2062    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
+   White       -         -          0.7667    1.2063    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
    EB          a         -0.0785    0.0854    1.4827    -9.595     25.19    0.61     0.224    25.43    0.69     0.889
    Kappa       kappa     0.0100     0.3428    1.3230    -9.722     25.44    0.87     0.197    25.68    0.94     0.553
    OU          alpha     0.7848     1.2035    1.2063    -10.289    26.58    2.00     0.112    26.82    2.08     -0.570
@@ -15779,9 +15672,9 @@ own tree, trait data, and biological question.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Record the signal results, candidate-model rankings, and PGLS coefficient
+summaries. The visualization steps write ``body_mass_contmap.png``,
+``body_mass_phenogram.png``, and ``morphospace.png``.
 
 Troubleshooting
 ---------------
@@ -15799,27 +15692,36 @@ Troubleshooting
 .. _tutorial-20:
 .. _tutorial-gene-tree-discordance-analysis-pipeline:
 
-Tutorial 20: Gene tree discordance analysis pipeline
-====================================================
+.. _tutorial-20-gene-tree-discordance-analysis-pipeline:
+
+Tutorial 7: Gene tree discordance analysis pipeline
+===================================================
 
 Objectives
 ----------
 
-- Complete the gene tree discordance analysis pipeline workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Summarize conflicting gene trees, compare support across branches, and examine
+how discordance changes the uncertainty in trait analyses.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-20
-   cd phykit-tutorial-20
+   mkdir phykit-tutorial-07
+   cd phykit-tutorial-07
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny (species tree) </data/tree_simple.tre>`
+- :download:`Gene trees (10 loci) </data/gene_trees_simple.nwk>`
+- :download:`Synthetic dated tree for the LTT step </data/tutorial_ultrametric.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -15885,13 +15787,6 @@ We will:
 
 Data files used in this tutorial:
 ************************************
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny (species tree) </data/tree_simple.tre>`;
-   :download:`Gene trees (10 loci) </data/gene_trees_simple.nwk>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 - ``tree_simple.tre`` — an eight-taxon mammal species tree in Newick format
 - ``gene_trees_simple.nwk`` — 10 gene trees (one per line), most concordant
@@ -16051,8 +15946,9 @@ Expected output:
    ---
    Summary: 4 branches tested, 0 significant (FDR<0.05)
 
-No branches show significant asymmetry in this small dataset, which is
-consistent with the ILS-only scenario. The {bear,raccoon} branch has
+No branches show significant asymmetry in this small dataset. Equal
+frequencies are compatible with incomplete lineage sorting, and a test
+with few discordant gene trees has limited power. The {bear,raccoon} branch has
 the most discordant gene trees (3 total: 1 alt1 + 2 alt2), but the
 difference between 1 and 2 is far from significant (binomial p = 1.0).
 
@@ -16067,37 +15963,32 @@ To visualize asymmetry on the phylogeny:
    :align: center
    :width: 80%
 
-Branches are colored by asymmetry ratio (blue = symmetric, red =
-asymmetric). All branches are blue here, confirming symmetric
-discordance consistent with ILS. In datasets with introgression,
-branches near hybridization events would appear red with significant
-p-values.
+The color scale represents the asymmetry ratio. Read it alongside the
+number of discordant trees and the adjusted p-value for each branch.
+A large ratio from one or two observations can carry little evidence.
 
 |
 
 Step 4: Identify diversification patterns with LTT
 *****************************************************
 
-Before diving into trait analyses, examine the tempo of diversification.
-For a suspected rapid radiation, the lineage-through-time (LTT) plot
-can confirm whether most speciation events were clustered early in the
-clade's history — which would also explain the high gene tree conflict
-observed in Step 1 (short internodes produce more ILS).
+Use the separate synthetic dated tree to practice reading a lineage-through-time
+plot. The mammal reference tree has a multifurcation at the root and is
+unsuitable for this calculation.
 
 .. code-block:: shell
 
-   phykit ltt -t <your_rooted_tree.nwk> --plot-output ltt_plot.png
+   phykit ltt -t tutorial_ultrametric.tre --plot-output ltt_plot.png
 
-Note: the ``ltt`` command requires a rooted, fully bifurcating tree.
-The sample tree used in this tutorial has a trifurcation at the root,
-so substitute your own rooted tree for this step.
+.. code-block:: text
 
-The gamma statistic tests whether branching events are uniformly
-distributed over time (null: constant-rate pure-birth). A significantly
-negative gamma would confirm a rapid-radiation hypothesis — most
-lineages originated in a short burst, leaving little time for gene tree
-coalescence and producing the discordance observed in the splits
-network.
+   -1.2298	0.2188
+
+The first value is gamma and the second is its two-sided p-value. With
+p = 0.2188, the example leaves the constant-rate pure-birth null plausible.
+Use a rooted, fully bifurcating, ultrametric tree for interpreting gamma
+over time. The synthetic tree illustrates the output and carries no
+information about the origin of discordance in the mammal example.
 
 |
 
@@ -16197,7 +16088,8 @@ the true shared history.
     "vcv_metadata": {"n_gene_trees": 10, "n_shared_taxa": 8,
                      "psd_corrected": false}}
 
-Compare these results to the species-tree-only analysis in tutorial 18
+Compare these results with the species-tree-only analysis in the
+:doc:`comparative methods workflow <19-end-to-end-comparative-methods-workflow>`
 (K = 0.5842, R²_phylo = 0.9499). The discordance-aware values are very
 similar here because most gene trees are concordant with the species
 tree. In datasets with more discordance, the differences would be larger.
@@ -16270,9 +16162,9 @@ the standard analysis was adequate.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The workflow writes ``splits_network.png``, ``tempo_map.png``,
+``asymmetry.png``, and ``asr_discordance.png``. Compare the summaries and
+uncertainty with and without concordance-aware modeling.
 
 Troubleshooting
 ---------------
@@ -16296,21 +16188,25 @@ Tutorial 21: Customizing phylogenetic plots
 Objectives
 ----------
 
-- Complete the customizing phylogenetic plots workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Customize quartet pies so the plotted tree communicates the intended topology,
+labels, concordance proportions, and taxon annotations.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-21
    cd phykit-tutorial-21
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 Related command references
 --------------------------
@@ -16331,11 +16227,6 @@ and ``cophylo``.
 We use the 8-taxon mammal tree and 10 gene trees included in PhyKIT's
 sample data:
 
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Gene trees </data/gene_trees_simple.nwk>`
-
 .. code-block:: shell
 
    TREE=tree_simple.tre
@@ -16351,7 +16242,7 @@ at internal nodes showing concordance proportions:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_default.png
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_default.png
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_default.png
    :alt: PhyKIT qpie default figure
@@ -16368,7 +16259,7 @@ tips at each node, producing a cleaner visual layout:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_ladderize.png --ladderize
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_ladderize.png --ladderize
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_ladderize.png
    :alt: PhyKIT qpie ladderize figure
@@ -16380,14 +16271,14 @@ tips at each node, producing a cleaner visual layout:
 Cladogram layout
 ******************
 
-The ``--cladogram`` flag draws the tree with equal branch lengths and
-all tips aligned at the right edge. This is useful when branch lengths
+The ``--cladogram`` flag uses layout distances instead of the input branch
+lengths and aligns the tips at the right edge. This is useful when branch lengths
 are uninformative or when you want to emphasize topology over
 evolutionary distance:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_cladogram.png --cladogram
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_cladogram.png --cladogram
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_cladogram.png
    :alt: PhyKIT qpie cladogram figure
@@ -16405,7 +16296,7 @@ connect sister clades at each internal node:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_circular.png --circular
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_circular.png --circular
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_circular.png
    :alt: PhyKIT qpie circular figure
@@ -16423,7 +16314,7 @@ equal distance from the center:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_circular_clado.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_circular_clado.png \
        --circular --cladogram
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_circular_cladogram.png
@@ -16441,7 +16332,7 @@ pie chart:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_annotate.png --annotate
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_annotate.png --annotate
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_annotate.png
    :alt: PhyKIT qpie annotate figure
@@ -16459,7 +16350,7 @@ concordant, discordant alt 1, and discordant alt 2:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colors.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colors.png \
        --colors "#2ca02c,#ff7f0e,#9467bd"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_custom_colors.png
@@ -16477,7 +16368,7 @@ the title entirely:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_title.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_title.png \
        --title "Mammal Quartet Concordance"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_custom_title.png
@@ -16487,7 +16378,7 @@ the title entirely:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_no_title.png --no-title
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_no_title.png --no-title
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_no_title.png
    :alt: PhyKIT qpie no title figure
@@ -16505,7 +16396,7 @@ The ``--legend-position`` flag controls legend placement. Options include
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_legend.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_legend.png \
        --legend-position "lower right"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_legend_lower.png
@@ -16522,18 +16413,9 @@ The ``--color-file`` flag accepts an iTOL-inspired TSV file for coloring
 tip labels, highlighting clades with transparent background bands, and
 coloring clade branches.
 
-Create a color annotation file (e.g., ``colors.tsv``):
-
-.. code-block:: text
-
-   # node(s)            type     color      label
-   bear                 label    #e41a1c
-   raccoon              label    #e41a1c
-   sea_lion             label    #377eb8
-   seal                 label    #377eb8
-   bear,raccoon         range    #ffe0e0    Ursids
-   sea_lion,seal        range    #e0e0ff    Pinnipeds
-   monkey,cat,weasel    range    #e0ffe0    Carnivorans+Primates
+Download :download:`colors.tsv </data/colors.tsv>` into the working directory.
+The columns are tab-separated. Each row names a tip or a set of taxa, an
+annotation type, a color, and an optional label.
 
 The file supports three entry types:
 
@@ -16548,7 +16430,7 @@ taxon from each side of the clade.
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colored.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colored.png \
        --color-file colors.tsv
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_colorfile.png
@@ -16560,7 +16442,7 @@ The color file also works with the circular layout:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colored_circ.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colored_circ.png \
        --color-file colors.tsv --circular
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_colorfile_circular.png
@@ -16577,7 +16459,7 @@ All options can be combined for maximum customization:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_full.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_full.png \
        --circular --ladderize --color-file colors.tsv \
        --annotate --legend-position "upper left" \
        --title "Full Customization"
@@ -16610,9 +16492,9 @@ specific dimensions or resolutions are required.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The examples save distinct ``qpie_*.png`` files. Compare the default plot with
+the circular and annotated versions to see which options change the layout or
+labels.
 
 Troubleshooting
 ---------------
@@ -16642,7 +16524,7 @@ classification; they are not empirical evidence about animal relationships.
 Prerequisites and working directory
 -----------------------------------
 
-Install PhyKIT with ``topology_landscape`` support. Download
+Install PhyKIT 2.7.0 or newer for ``topology_landscape``. Download
 :download:`the complete example </data/topology_landscape_tutorial.tar.gz>`
 into a new working directory, then unpack it:
 
@@ -16732,8 +16614,10 @@ classification is not Twisst's fractional subtree weighting.
 
 .. _tutorial-23:
 
-23. Topology autocorrelation
-============================
+.. _topology-autocorrelation:
+
+Tutorial 23: Topology autocorrelation
+=====================================
 
 Objectives
 ----------
@@ -16744,8 +16628,8 @@ excess agreement, and examine pointwise uncertainty across block sizes.
 Prerequisites and working directory
 -----------------------------------
 
-Use a PhyKIT installation containing ``topology_autocorrelation``. This command
-is under development on ``main`` and is not part of the 2.7.0 PyPI release.
+Use PhyKIT 2.8.0 or newer. Confirm the command is available with
+``phykit topology_autocorrelation --help``.
 Download :download:`the synthetic example archive </data/topology_autocorrelation_tutorial.tar.gz>`
 into an empty working directory, then extract it:
 
@@ -16812,7 +16696,7 @@ run includes resampling results. JSON contains parameters and diagnostic counts.
 Troubleshooting
 ---------------
 
-- Unknown command: install the development version containing this function.
+- Unknown command: check the active environment for PhyKIT 2.8.0 or newer.
 - Withheld intervals: inspect reasons; a short chromosome or sparse bin cannot
   supply enough spatial blocks. Reducing block size can violate the distance
   safeguard, and increasing it reduces replication. Do not force an interval.

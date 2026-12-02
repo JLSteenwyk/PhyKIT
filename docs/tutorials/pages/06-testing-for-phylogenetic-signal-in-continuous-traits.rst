@@ -1,27 +1,34 @@
 .. _tutorial-06:
 .. _tutorial-testing-for-phylogenetic-signal-in-continuous-traits:
 
-Tutorial 6: Testing for phylogenetic signal in continuous traits
+.. _tutorial-6-testing-for-phylogenetic-signal-in-continuous-traits:
+
+Tutorial 9: Testing for phylogenetic signal in continuous traits
 ================================================================
 
 Objectives
 ----------
 
-- Complete the testing for phylogenetic signal in continuous traits workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Estimate Blomberg’s K and Pagel’s lambda for a continuous trait. Use the test
+outputs to distinguish estimated signal from evidence against the relevant
+null model.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-06
-   cd phykit-tutorial-06
+   mkdir phykit-tutorial-09
+   cd phykit-tutorial-09
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -50,11 +57,6 @@ widely used measures: Blomberg's K and Pagel's lambda.
 
 In this tutorial, we will use the test data included with PhyKIT: an eight-taxon mammal
 phylogeny and a tab-delimited trait file containing log-transformed body mass values. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -199,9 +201,9 @@ The R equivalent is ``phytools::phylosig()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The text and JSON examples report the selected statistic, the number of
+matched tips, and the associated test results. Use the same permutation count
+and seed when comparing repeated K tests.
 
 Troubleshooting
 ---------------

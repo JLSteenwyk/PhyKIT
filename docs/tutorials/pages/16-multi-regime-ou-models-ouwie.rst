@@ -1,27 +1,34 @@
 .. _tutorial-16:
 .. _tutorial-multi-regime-ou-models-ouwie:
 
-Tutorial 16: Multi-regime OU models (OUwie)
+.. _tutorial-16-multi-regime-ou-models-ouwie:
+
+Tutorial 17: Multi-regime OU models (OUwie)
 ===========================================
 
 Objectives
 ----------
 
-- Complete the multi-regime ou models (ouwie) workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Assign taxa to two regimes and compare models that allow different
+evolutionary rates, optima, or strengths of attraction across regimes.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-16
-   cd phykit-tutorial-16
+   mkdir phykit-tutorial-17
+   cd phykit-tutorial-17
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 Related command references
 --------------------------
@@ -35,12 +42,6 @@ PhyKIT's ``ouwie`` command (aliases: ``fit_ouwie``, ``multi_regime_ou``)
 fits multi-regime Ornstein-Uhlenbeck models, analogous to R's OUwie
 package (Beaulieu et al. 2012). These models allow different clades to
 evolve toward different trait optima with potentially different rates.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Regime assignments </data/tree_simple_regimes.tsv>`
 
 |
 
@@ -93,33 +94,12 @@ Step 2: Run OUwie with all models
 
    phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv
 
-Expected output:
-
-.. code-block:: text
-
-   OUwie Model Comparison (Multi-Regime OU)
-
-   Number of tips: 8
-   Regimes: 2 (aquatic, terrestrial)
-
-   Model   k    LL          AIC       AICc      dAICc    AICcW    BIC       dBIC     R2
-   BM1     2    -11.570     27.14     29.54     0.00     0.759    27.30     2.93     0.000
-   OU1     3    -10.289     26.58     32.58     3.04     0.166    26.82     2.45     -30.335
-   BMS     3    -11.205     28.41     34.41     4.87     0.067    28.65     4.28     -0.034
-   OUM     4    -8.630      25.26     38.59     9.05     0.008    25.58     1.21     -19.695
-   OUMA    5    -6.986      23.97     53.97     24.43    0.000    24.37     0.00     -143.555
-   OUMV    5    -6.986      23.97     53.97     24.43    0.000    24.37     0.00     -59.882
-   OUMVA   6    -6.986      25.97     109.97    80.43    0.000    26.45     2.08     -861.136
-
-   Best model (AICc): BM1
-   Best model (BIC):  OUMA
-
-**Interpretation.** By AICc (preferred for small samples), BM1 is the best model
-with an AICc weight of 0.76, meaning a single Brownian motion rate adequately
-explains the data. The more complex OU models are penalized by the AICc correction
-for only 8 taxa. By BIC, OUMA wins — but this should be treated cautiously given
-the small sample size. This illustrates why model selection criteria matter: AICc
-is more conservative with few taxa.
+The example has 8 tips and two regimes. BM1 has the lowest AICc
+(29.54) and an AICc weight of about 0.76 in this run. OUMA and OUMV
+both have BIC about 24.37 at the displayed precision, so an optimizer
+can change which appears first. These are relative rankings within
+the candidate set. With so few tips, interpret regime-specific
+parameters and apparent BIC ties cautiously.
 
 |
 
@@ -130,7 +110,7 @@ To compare only specific models, use ``--models``:
 
 .. code-block:: shell
 
-   phykit ouwie -t tree.nwk -d traits.tsv -r regimes.tsv --models BM1,OUM,OUMVA
+   phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv --models BM1,OUM,OUMVA
 
 |
 
@@ -149,8 +129,7 @@ The output table includes:
 Key parameters:
 
 - **sigma2** -- diffusion rate (BM rate of evolution)
-- **alpha** -- strength of selection toward the optimum (OU pull-back
-  parameter; larger values = stronger constraint)
+- **alpha** -- rate of attraction toward the optimum under the OU model
 - **theta** -- trait optimum for each regime (the value the trait is
   "pulled" toward)
 - **z0** -- root ancestral state (BM models only)
@@ -180,7 +159,7 @@ Step 6: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit ouwie -t tree.nwk -d traits.tsv -r regimes.tsv --json
+   phykit ouwie -t tree_simple.tre -d tree_simple_traits.tsv -r tree_simple_regimes.tsv --json
 
 The JSON output includes all model results, the best model by AICc and
 BIC, regime labels, and parameter estimates. This is useful for
@@ -203,9 +182,9 @@ datasets.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The output reports eight tips and two regimes. Compare the AICc and BIC
+rankings, and inspect parameter and fit diagnostics before interpreting the
+more complex models.
 
 Troubleshooting
 ---------------

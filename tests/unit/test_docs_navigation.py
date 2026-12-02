@@ -24,7 +24,7 @@ def test_primary_navigation_pages_exist_and_are_linked():
 
 def test_homepage_contains_a_runnable_first_analysis():
     index = (DOCS / "index.rst").read_text()
-    assert "PhyKIT\n======" in index
+    assert "Analyze alignments, trees, and traits" in index.splitlines()
     assert "python -m pip install phykit" in index
     assert "phykit alignment_length" in index
     assert "Expected output" in index

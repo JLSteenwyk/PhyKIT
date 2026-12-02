@@ -1,0 +1,8 @@
+# taxa	type	color	label
+bear	label	#e41a1c
+raccoon	label	#e41a1c
+sea_lion	label	#377eb8
+seal	label	#377eb8
+bear,raccoon	range	#ffe0e0	Bear and raccoon
+sea_lion,seal	range	#e0e0ff	Pinnipeds
+monkey,cat,weasel	range	#e0ffe0	Monkey, cat, and weasel

@@ -7,21 +7,25 @@ Tutorial 21: Customizing phylogenetic plots
 Objectives
 ----------
 
-- Complete the customizing phylogenetic plots workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Customize quartet pies so the plotted tree communicates the intended topology,
+labels, concordance proportions, and taxon annotations.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-21
    cd phykit-tutorial-21
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 Related command references
 --------------------------
@@ -42,11 +46,6 @@ and ``cophylo``.
 We use the 8-taxon mammal tree and 10 gene trees included in PhyKIT's
 sample data:
 
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Gene trees </data/gene_trees_simple.nwk>`
-
 .. code-block:: shell
 
    TREE=tree_simple.tre
@@ -62,7 +61,7 @@ at internal nodes showing concordance proportions:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_default.png
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_default.png
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_default.png
    :alt: PhyKIT qpie default figure
@@ -79,7 +78,7 @@ tips at each node, producing a cleaner visual layout:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_ladderize.png --ladderize
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_ladderize.png --ladderize
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_ladderize.png
    :alt: PhyKIT qpie ladderize figure
@@ -91,14 +90,14 @@ tips at each node, producing a cleaner visual layout:
 Cladogram layout
 ******************
 
-The ``--cladogram`` flag draws the tree with equal branch lengths and
-all tips aligned at the right edge. This is useful when branch lengths
+The ``--cladogram`` flag uses layout distances instead of the input branch
+lengths and aligns the tips at the right edge. This is useful when branch lengths
 are uninformative or when you want to emphasize topology over
 evolutionary distance:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_cladogram.png --cladogram
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_cladogram.png --cladogram
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_cladogram.png
    :alt: PhyKIT qpie cladogram figure
@@ -116,7 +115,7 @@ connect sister clades at each internal node:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_circular.png --circular
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_circular.png --circular
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_circular.png
    :alt: PhyKIT qpie circular figure
@@ -134,7 +133,7 @@ equal distance from the center:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_circular_clado.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_circular_clado.png \
        --circular --cladogram
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_circular_cladogram.png
@@ -152,7 +151,7 @@ pie chart:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_annotate.png --annotate
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_annotate.png --annotate
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_annotate.png
    :alt: PhyKIT qpie annotate figure
@@ -170,7 +169,7 @@ concordant, discordant alt 1, and discordant alt 2:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colors.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colors.png \
        --colors "#2ca02c,#ff7f0e,#9467bd"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_custom_colors.png
@@ -188,7 +187,7 @@ the title entirely:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_title.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_title.png \
        --title "Mammal Quartet Concordance"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_custom_title.png
@@ -198,7 +197,7 @@ the title entirely:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_no_title.png --no-title
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_no_title.png --no-title
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_no_title.png
    :alt: PhyKIT qpie no title figure
@@ -216,7 +215,7 @@ The ``--legend-position`` flag controls legend placement. Options include
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_legend.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_legend.png \
        --legend-position "lower right"
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_legend_lower.png
@@ -233,18 +232,9 @@ The ``--color-file`` flag accepts an iTOL-inspired TSV file for coloring
 tip labels, highlighting clades with transparent background bands, and
 coloring clade branches.
 
-Create a color annotation file (e.g., ``colors.tsv``):
-
-.. code-block:: text
-
-   # node(s)            type     color      label
-   bear                 label    #e41a1c
-   raccoon              label    #e41a1c
-   sea_lion             label    #377eb8
-   seal                 label    #377eb8
-   bear,raccoon         range    #ffe0e0    Ursids
-   sea_lion,seal        range    #e0e0ff    Pinnipeds
-   monkey,cat,weasel    range    #e0ffe0    Carnivorans+Primates
+Download :download:`colors.tsv </data/colors.tsv>` into the working directory.
+The columns are tab-separated. Each row names a tip or a set of taxa, an
+annotation type, a color, and an optional label.
 
 The file supports three entry types:
 
@@ -259,7 +249,7 @@ taxon from each side of the clade.
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colored.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colored.png \
        --color-file colors.tsv
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_colorfile.png
@@ -271,7 +261,7 @@ The color file also works with the circular layout:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_colored_circ.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_colored_circ.png \
        --color-file colors.tsv --circular
 
 .. image:: /_static/img/tutorial_plot_customization/qpie_colorfile_circular.png
@@ -288,7 +278,7 @@ All options can be combined for maximum customization:
 
 .. code-block:: shell
 
-   phykit quartet_pie -t $TREE -g $GENES -o qpie_full.png \
+   phykit quartet_pie -t "$TREE" -g "$GENES" -o qpie_full.png \
        --circular --ladderize --color-file colors.tsv \
        --annotate --legend-position "upper left" \
        --title "Full Customization"
@@ -321,9 +311,9 @@ specific dimensions or resolutions are required.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The examples save distinct ``qpie_*.png`` files. Compare the default plot with
+the circular and annotated versions to see which options change the layout or
+labels.
 
 Troubleshooting
 ---------------

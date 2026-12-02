@@ -1,7 +1,9 @@
 .. _tutorial-23:
 
-23. Topology autocorrelation
-============================
+.. _topology-autocorrelation:
+
+Tutorial 23: Topology autocorrelation
+=====================================
 
 Objectives
 ----------
@@ -12,8 +14,8 @@ excess agreement, and examine pointwise uncertainty across block sizes.
 Prerequisites and working directory
 -----------------------------------
 
-Use a PhyKIT installation containing ``topology_autocorrelation``. This command
-is under development on ``main`` and is not part of the 2.7.0 PyPI release.
+Use PhyKIT 2.8.0 or newer. Confirm the command is available with
+``phykit topology_autocorrelation --help``.
 Download :download:`the synthetic example archive </data/topology_autocorrelation_tutorial.tar.gz>`
 into an empty working directory, then extract it:
 
@@ -80,7 +82,7 @@ run includes resampling results. JSON contains parameters and diagnostic counts.
 Troubleshooting
 ---------------
 
-- Unknown command: install the development version containing this function.
+- Unknown command: check the active environment for PhyKIT 2.8.0 or newer.
 - Withheld intervals: inspect reasons; a short chromosome or sparse bin cannot
   supply enough spatial blocks. Reducing block size can violate the distance
   safeguard, and increasing it reduces replication. Do not force an interval.
