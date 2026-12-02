@@ -6,6 +6,11 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**Unreleased**:
+
+* ``thread_dna`` no longer prints a ``BrokenPipeError`` traceback when its
+  output is piped to a command that stops reading early, such as ``head``.
+
 **2.10.1**:
 
 * ``alignment_outlier_taxa`` now computes RCVT from symbol counts, so its

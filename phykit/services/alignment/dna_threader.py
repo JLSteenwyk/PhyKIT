@@ -108,7 +108,10 @@ class DNAThreader(Alignment):
             append = blocks.append
             for gene_id, sequence in pal2nal.items():
                 append(f">{gene_id}\n{sequence}")
-            print("\n".join(blocks))
+            try:
+                print("\n".join(blocks))
+            except BrokenPipeError:
+                pass
 
     def create_mask(self, length: int) -> list[bool]:
         return self._create_mask_and_all_true(length)[0]
