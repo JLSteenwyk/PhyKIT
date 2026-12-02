@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial 10: Phylogenetic GLM for binary and count data &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 13: Phylogenetic GLM for binary and count data &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html" />
-    <link rel="prev" title="Tutorial 9: Phylogenetic regression (PGLS)" href="09-phylogenetic-regression-pgls.html" /> 
+    <link rel="next" title="Tutorial 14: Reconstructing ancestral trait values and mapping them onto a phylogeny" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html" />
+    <link rel="prev" title="Tutorial 12: Phylogenetic regression (PGLS)" href="09-phylogenetic-regression-pgls.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,54 +45,66 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">Tutorial 2: Evaluating gene-gene covariation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 10: Phylogenetic GLM for binary and count data</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">2. Evaluating the accuracy of a multiple sequence alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">3. Evaluating gene-gene covariation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">7. Gene tree discordance analysis pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">13. Phylogenetic GLM for binary and count data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-fit-a-binomial-logistic-model">Step 1: Fit a binomial (logistic) model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-fit-a-poisson-model-for-count-data">Step 2: Fit a Poisson model for count data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-export-results-as-json">Step 3: Export results as JSON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summary">Summary</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">Tutorial 20: Gene tree discordance analysis pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">Tutorial 21: Customizing phylogenetic plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">21. Customizing phylogenetic plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -101,8 +113,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -111,7 +162,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
-      <li class="breadcrumb-item active">Tutorial 10: Phylogenetic GLM for binary and count data</li>
+      <li class="breadcrumb-item active">Tutorial 13: Phylogenetic GLM for binary and count data</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -120,25 +171,28 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tutorial-10-phylogenetic-glm-for-binary-and-count-data">
-<span id="tutorial-phylogenetic-glm-for-binary-and-count-data"></span><span id="tutorial-10"></span><h1>Tutorial 10: Phylogenetic GLM for binary and count data<a class="headerlink" href="#tutorial-10-phylogenetic-glm-for-binary-and-count-data" title="Link to this heading"></a></h1>
+  <section id="tutorial-13-phylogenetic-glm-for-binary-and-count-data">
+<span id="tutorial-10-phylogenetic-glm-for-binary-and-count-data"></span><span id="tutorial-phylogenetic-glm-for-binary-and-count-data"></span><span id="tutorial-10"></span><h1>Tutorial 13: Phylogenetic GLM for binary and count data<a class="headerlink" href="#tutorial-13-phylogenetic-glm-for-binary-and-count-data" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Complete the phylogenetic glm for binary and count data workflow.</p></li>
-<li><p>Interpret the reported values and generated artifacts in their scientific context.</p></li>
-<li><p>Identify the canonical command references for each analysis step.</p></li>
-</ul>
+<p>Fit a binomial model for a binary trait and a Poisson model for a count trait.
+Check the response, model family, and fit diagnostics before interpreting
+coefficient estimates.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-10
-<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-10
+<p>Install <a class="reference internal" href="../../getting_started/index.html"><span class="doc">PhyKIT</span></a> and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-13
+<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-13
 </pre></div>
 </div>
+<p>Download these example files into that directory.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/e3c8dd503c99414b95b995c5b28320ec/tree_simple_glm_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Binary</span> <span class="pre">and</span> <span class="pre">count</span> <span class="pre">trait</span> <span class="pre">data</span></code></a></p></li>
+</ul>
 </section>
 <section id="related-command-references">
 <h2>Related command references<a class="headerlink" href="#related-command-references" title="Link to this heading"></a></h2>
@@ -157,10 +211,7 @@ trait (e.g., dietary specialization) or a count trait (e.g., litter size) after
 accounting for phylogenetic relationships?</p>
 <p>PhyKIT's <code class="docutils literal notranslate"><span class="pre">phylogenetic_glm</span></code> command (aliases: <code class="docutils literal notranslate"><span class="pre">phylo_glm</span></code>, <code class="docutils literal notranslate"><span class="pre">pglm</span></code>) supports
 two families: binomial (logistic MPLE) and Poisson (GEE). <br /></p>
-<p class="centered">
-<strong>Download test data:
-<a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span></code></a>;
-<a class="reference download internal" download="" href="../../_downloads/e3c8dd503c99414b95b995c5b28320ec/tree_simple_glm_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Binary</span> <span class="pre">and</span> <span class="pre">count</span> <span class="pre">trait</span> <span class="pre">data</span></code></a></strong></p><div class="line-block">
+<div class="line-block">
 <div class="line"><br /></div>
 </div>
 <section id="step-1-fit-a-binomial-logistic-model">
@@ -179,22 +230,25 @@ two families: binomial (logistic MPLE) and Poisson (GEE). <br /></p>
 Formula: binary_trait ~ body_mass
 Family: binomial, Method: logistic_MPLE
 
-Estimated alpha: 0.0183
+Estimated alpha: 0.0215
 
 Coefficients:
                         Estimate   Std.Error     z-value     p-value
-(Intercept)             -10.0000     23.6347     -0.4231    0.672218
-body_mass                10.0000     22.0222      0.4541    0.649766
+(Intercept)              -2.2374      2.0639     -1.0841    0.278342
+body_mass                 2.2432      1.6808      1.3346    0.181992
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1
 
-Log-likelihood: -5.3694    AIC: 16.7387
+Log-likelihood: -1.8327    AIC: 9.6653
+Pseudo-R² (McFadden): 0.6131
 Number of observations: 8
 </pre></div>
 </div>
 <p>The logistic MPLE method jointly estimates regression coefficients and the
-phylogenetic signal parameter alpha. The coefficients hit the btol boundary
-in this example due to quasi-complete separation in the small dataset.</p>
+phylogenetic parameter alpha. In this run, the body-mass coefficient is
+positive with substantial uncertainty (p = 0.182). Treat the fitted values
+as an example of the output from an eight-observation dataset. Optimizer
+results can vary slightly across environments.</p>
 </section>
 <section id="step-2-fit-a-poisson-model-for-count-data">
 <h3>Step 2: Fit a Poisson model for count data<a class="headerlink" href="#step-2-fit-a-poisson-model-for-count-data" title="Link to this heading"></a></h3>
@@ -258,9 +312,9 @@ for Poisson GEE. The R equivalent is <code class="docutils literal notranslate">
 </section>
 <section id="expected-artifacts">
 <h2>Expected artifacts<a class="headerlink" href="#expected-artifacts" title="Link to this heading"></a></h2>
-<p>Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.</p>
+<p>The two fits each use eight observations. The output names the model family
+and reports coefficients with standard errors. The Poisson output also reports
+dispersion.</p>
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
@@ -280,8 +334,8 @@ and error-reporting guidance.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="09-phylogenetic-regression-pgls.html" class="btn btn-neutral float-left" title="Tutorial 9: Phylogenetic regression (PGLS)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html" class="btn btn-neutral float-right" title="Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="09-phylogenetic-regression-pgls.html" class="btn btn-neutral float-left" title="Tutorial 12: Phylogenetic regression (PGLS)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html" class="btn btn-neutral float-right" title="Tutorial 14: Reconstructing ancestral trait values and mapping them onto a phylogeny" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

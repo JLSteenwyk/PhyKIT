@@ -1,27 +1,33 @@
 .. _tutorial-09:
 .. _tutorial-phylogenetic-regression-pgls:
 
-Tutorial 9: Phylogenetic regression (PGLS)
-==========================================
+.. _tutorial-9-phylogenetic-regression-pgls:
+
+Tutorial 12: Phylogenetic regression (PGLS)
+===========================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic regression (pgls) workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit phylogenetic regressions with one and multiple predictors and interpret
+coefficients, residual error, and estimated phylogenetic signal.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-09
-   cd phykit-tutorial-09
+   mkdir phykit-tutorial-12
+   cd phykit-tutorial-12
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -47,11 +53,6 @@ species? Is the relationship significant, and how much variance does it explain?
 
 PhyKIT's ``phylogenetic_regression`` command (aliases: ``phylo_regression``, ``pgls``)
 fits PGLS regressions under a Brownian motion model. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -188,9 +189,9 @@ The R equivalent is ``caper::pgls()`` or ``nlme::gls()`` with ``ape::corBrownian
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The fitted models report regression coefficients with standard errors and test
+statistics. Use the term names and response variable to confirm the model
+matches the question.
 
 Troubleshooting
 ---------------

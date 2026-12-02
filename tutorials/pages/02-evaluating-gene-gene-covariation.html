@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial 2: Evaluating gene-gene covariation &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 3: Evaluating gene-gene covariation &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tutorial 3: Identifying signatures of rapid radiations" href="03-identifying-signatures-of-rapid-radiations.html" />
-    <link rel="prev" title="Tutorial 1: Summarizing information content" href="01-summarizing-information-content.html" /> 
+    <link rel="next" title="Tutorial 4: Identifying signatures of rapid radiations" href="03-identifying-signatures-of-rapid-radiations.html" />
+    <link rel="prev" title="Tutorial 2: Evaluating the accuracy of a multiple sequence alignment" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,56 +45,66 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 2: Evaluating gene-gene covariation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#choosing-a-method-when-topologies-differ">Choosing a method when topologies differ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#localizing-covariation-after-projection">Localizing covariation after projection</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">2. Evaluating the accuracy of a multiple sequence alignment</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3. Evaluating gene-gene covariation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-estimate-gene-tree-branch-lengths">Step 1: Estimate gene tree branch lengths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-root-constrained-trees">Step 2: Root constrained trees</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-evaluate-gene-gene-covariation">Step 3: Evaluate gene-gene covariation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#when-topologies-differ">When topologies differ</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">Tutorial 10: Phylogenetic GLM for binary and count data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">Tutorial 20: Gene tree discordance analysis pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">Tutorial 21: Customizing phylogenetic plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">7. Gene tree discordance analysis pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">13. Phylogenetic GLM for binary and count data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">21. Customizing phylogenetic plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -103,8 +113,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -113,7 +162,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
-      <li class="breadcrumb-item active">Tutorial 2: Evaluating gene-gene covariation</li>
+      <li class="breadcrumb-item active">Tutorial 3: Evaluating gene-gene covariation</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -122,23 +171,20 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tutorial-2-evaluating-gene-gene-covariation">
-<span id="tutorial-evaluating-gene-gene-covariation"></span><span id="tutorial-02"></span><h1>Tutorial 2: Evaluating gene-gene covariation<a class="headerlink" href="#tutorial-2-evaluating-gene-gene-covariation" title="Link to this heading"></a></h1>
+  <section id="tutorial-3-evaluating-gene-gene-covariation">
+<span id="tutorial-2-evaluating-gene-gene-covariation"></span><span id="tutorial-evaluating-gene-gene-covariation"></span><span id="tutorial-02"></span><h1>Tutorial 3: Evaluating gene-gene covariation<a class="headerlink" href="#tutorial-3-evaluating-gene-gene-covariation" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Complete the evaluating gene-gene covariation workflow.</p></li>
-<li><p>Interpret the reported values and generated artifacts in their scientific context.</p></li>
-<li><p>Identify the canonical command references for each analysis step.</p></li>
-</ul>
+<p>Fit branch lengths on matching gene-tree topologies, root the trees
+consistently, and compare evolutionary rates for two genes.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-02
-<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-02
+<p>Install <a class="reference internal" href="../../getting_started/index.html"><span class="doc">PhyKIT</span></a>. Install <a class="reference external" href="https://www.iqtree.org/doc/">IQ-TREE 2</a> for the branch-length estimation step.
+Download <a class="reference download internal" download="" href="../../_downloads/baacaa62787a1e1b03db323b16d03049/gene_gene_covariation_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">sample</span> <span class="pre">archive</span></code></a> into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzf<span class="w"> </span>gene_gene_covariation_tutorial.tar.gz
+<span class="nb">cd</span><span class="w"> </span>gene_gene_covariation_tutorial
 </pre></div>
 </div>
 </section>
@@ -153,142 +199,80 @@ the commands. All paths below are relative to this directory.</p>
 </section>
 <section id="workflow">
 <h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h2>
-<p>Identifying genes that significantly covary (or coevolve) with one another is known to accurately and sensitively
-identify genes that have shared functions, are coexpressed, and/or are part of the same multimeric complexes
-(<a class="reference external" href="https://academic.oup.com/bioinformatics/article/21/17/3482/212654">Sato et al. 2005</a>;
-<a class="reference external" href="https://genome.cshlp.org/content/22/4/714.full">Clark et al. 2012</a>).
-Furthermore, gene-gene covariation serves as a powerful evolution-based genetic screen for predicting gene function
-(<a class="reference external" href="https://www.pnas.org/content/116/39/19593">Brunette et al. 2019</a>).</p>
-<p>PhyKIT implements the CovER branch-ratio method to identify genes that covary with one another. For every branch,
-the gene-tree length is divided by the corresponding reference-tree length, and the resulting branch-rate vectors
-are correlated. Thus, the two gene trees and reference tree must have the same rooted topology after all three are
-pruned to their shared taxa. Gene trees should be inferred with the reference topology constrained rather than
-estimated as unconstrained topologies. See the <a class="reference internal" href="../../reference/commands/covarying_evolutionary_rates.html"><span class="doc">command reference</span></a> for filtering and statistical details.</p>
-<p>To provide a comprehensive tutorial, we will start with the sequence alignments for three genes and their constrained
-tree topologies that match the putative species tree from <a class="reference external" href="https://www.biorxiv.org/content/10.1101/2020.05.11.088658v1.abstract">Shen et al. 2020</a>.</p>
-</section>
-<section id="choosing-a-method-when-topologies-differ">
-<h2>Choosing a method when topologies differ<a class="headerlink" href="#choosing-a-method-when-topologies-differ" title="Link to this heading"></a></h2>
-<p>The published CovER implementation, <code class="docutils literal notranslate"><span class="pre">cover</span></code>, is appropriate for the
-constrained and topology-matched trees used in this tutorial. If gene trees
-were inferred without a topological constraint and disagree with one another
-or with the species tree, the experimental <code class="docutils literal notranslate"><span class="pre">pcover</span></code> command provides a
-different analysis:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>pcover<span class="w"> </span>unconstrained_gene_a.tre<span class="w"> </span>unconstrained_gene_b.tre<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-r<span class="w"> </span>species_tree.tre<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>projected_rates.json
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">pcover</span></code> projects each gene's pairwise patristic distances onto the species
-tree's unrooted edge basis before correlating relative rates. It reports a
-projection NRMSE for each gene; zero is an exact fit to the reference basis,
-whereas larger values indicate unexplained topological distance signal.
-Interpret the correlation only alongside both NRMSE values. The <code class="docutils literal notranslate"><span class="pre">cover</span></code> and
-<code class="docutils literal notranslate"><span class="pre">pcover</span></code> coefficients estimate different quantities and should not be mixed
-within the same gene-pair network. See <a class="reference internal" href="../../reference/commands/projected_covarying_rates.html"><span class="doc">Projected Covarying Rates</span></a> for assumptions and output
-details.</p>
-</section>
-<section id="localizing-covariation-after-projection">
-<h2>Localizing covariation after projection<a class="headerlink" href="#localizing-covariation-after-projection" title="Link to this heading"></a></h2>
-<p>A whole-tree <code class="docutils literal notranslate"><span class="pre">pcover</span></code> coefficient asks whether projected rates covary across
-all retained reference edges. To investigate whether that signal is
-concentrated in a particular part of the tree, run the experimental episodic
-scan on the same inputs and settings:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>erc_scan<span class="w"> </span>unconstrained_gene_a.tre<span class="w"> </span>unconstrained_gene_b.tre<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-r<span class="w"> </span>species_tree.tre<span class="w"> </span>--permutations<span class="w"> </span><span class="m">9999</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">814</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--output<span class="w"> </span>episodic_clades.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--annotated-tree<span class="w"> </span>episodic_reference.tre<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>episodic_scan.json
-</pre></div>
-</div>
-<p>For each eligible rooted clade, the scan contrasts the products of the two
-standardized projected rates inside the clade with those elsewhere in the
-tree. It permutes rates among similarly deep edges and reports both
-unadjusted and maximum-statistic family-wise error rate (FWER) p-values. Base
-discovery claims on <code class="docutils literal notranslate"><span class="pre">fwer_p_value</span></code>, inspect both projection NRMSE values, and
-record the permutation count and seed. The scan is exploratory and does not
-replace independent validation of a proposed episodic interaction. See
-<a class="reference internal" href="../../reference/commands/episodic_rate_covariation.html"><span class="doc">Episodic Rate Covariation</span></a> for the statistic, edge
-eligibility rules, and interpretation of concordant versus antagonistic
-coupling.</p>
-<p class="centered">
-<strong>Download test data:
-<a class="reference download internal" download="" href="../../_downloads/baacaa62787a1e1b03db323b16d03049/gene_gene_covariation_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">gene_gene_covariation_tutorial.tar.gz</span></code></a></strong></p><div class="line-block">
-<div class="line"><br /></div>
-</div>
-<section id="step-0-prepare-data">
-<h3>Step 0: Prepare data<a class="headerlink" href="#step-0-prepare-data" title="Link to this heading"></a></h3>
-<p>The mirror tree method for determining significant gene-gene covariation requires that both input phylogenies have the same topology.
-As a result, gene trees must be constrained to the species tree, which is typically inferred from whole genome or proteome data.
-In the present tutorial, the species tree has already been inferred. Additionally, the guide trees used to constrain the gene trees
-have been generated. These trees were generated by pruning the species tree to match the taxon representation of the sequences in
-the multiple sequence alignment.</p>
-</section>
+<p>CovER divides each gene-tree branch length by the corresponding species-tree
+branch length, then correlates the two vectors of relative rates. The two
+gene trees and the reference must share a rooted topology after pruning to
+their common taxa. This worked example compares <em>NUF2</em> and <em>NDC80</em> from
+<a class="reference download internal" download="" href="../../_downloads/baacaa62787a1e1b03db323b16d03049/gene_gene_covariation_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">bundled</span> <span class="pre">dataset</span></code></a>,
+originally analyzed by <a class="reference external" href="https://doi.org/10.1126/sciadv.abd0079">Shen et al. (2020)</a>.
+The archive includes the reference tree and guide topologies pruned to match
+each alignment.</p>
 <section id="step-1-estimate-gene-tree-branch-lengths">
 <h3>Step 1: Estimate gene tree branch lengths<a class="headerlink" href="#step-1-estimate-gene-tree-branch-lengths" title="Link to this heading"></a></h3>
-<p>To infer the constrained tree, we will use <a class="reference external" href="http://www.iqtree.org/">IQ-TREE2</a>. The species tree (or guide tree) is specified
-with the <em>-g</em> argument. Lastly, the best-fitting substitution model was specified according to what was reported in
-<a class="reference external" href="https://jlsteenwyk.com/publication_pdfs/2020_Shen_etal_Science_Advances.pdf">Shen et al. 2020 supplementary data</a>; however,
-if the best-fitting model is unknown, this will have to be determined prior to estimating gene tree branch lengths.</p>
-<p>Estimate the gene tree branch lengths using the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># infer constrained trees</span>
-iqtree2<span class="w"> </span>-s<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.fa<span class="w"> </span>-te<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.constrained.tre<span class="w"> </span>-pre<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80<span class="w"> </span>-m<span class="w"> </span>JTT+G4+F<span class="w"> </span>-keep-ident
-iqtree2<span class="w"> </span>-s<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.fa<span class="w"> </span>-te<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.constrained.tre<span class="w"> </span>-pre<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2<span class="w"> </span>-m<span class="w"> </span>LG+G4<span class="w"> </span>-keep-ident
-iqtree2<span class="w"> </span>-s<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.fa<span class="w"> </span>-te<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.constrained.tre<span class="w"> </span>-pre<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7<span class="w"> </span>-m<span class="w"> </span>LG+G4<span class="w"> </span>-keep-ident
+<p>Fit branch lengths on each supplied guide topology with IQ-TREE 2.
+The <code class="docutils literal notranslate"><span class="pre">-te</span></code> flag fixes the topology. The example uses the substitution models
+from the original analysis and fixes the seed for reproducibility.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>iqtree2<span class="w"> </span>-s<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.fa<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-te<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.constrained.tre<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-pre<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80<span class="w"> </span>-m<span class="w"> </span>JTT+G4+F<span class="w"> </span>-keep-ident<span class="w"> </span>-nt<span class="w"> </span><span class="m">1</span><span class="w"> </span>-seed<span class="w"> </span><span class="m">42</span>
+iqtree2<span class="w"> </span>-s<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.fa<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-te<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.constrained.tre<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-pre<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2<span class="w"> </span>-m<span class="w"> </span>LG+G4<span class="w"> </span>-keep-ident<span class="w"> </span>-nt<span class="w"> </span><span class="m">1</span><span class="w"> </span>-seed<span class="w"> </span><span class="m">42</span>
 </pre></div>
 </div>
 </section>
 <section id="step-2-root-constrained-trees">
 <h3>Step 2: Root constrained trees<a class="headerlink" href="#step-2-root-constrained-trees" title="Link to this heading"></a></h3>
-<p>To ensure PhyKIT traverses each tree the same, root each tree using the outgroup taxa. PhyKIT has
-a function for rooting and takes as input a single column file with the names of the outgroup taxa.
-For sake of simplicity, I have provided the necessary input files.</p>
-<p>Root the trees with the inferred branch lengths using the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># root trees</span>
-pk_root<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2_taxa_for_rooting.txt<span class="w"> </span>-o<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile.rooted
-pk_root<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.treefile<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7_taxa_for_rooting.txt<span class="w"> </span>-o<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.treefile.rooted
-pk_root<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80_taxa_for_rooting.txt<span class="w"> </span>-o<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile.rooted
+<p>Root each fitted tree using the supplied outgroup list, with one taxon name
+per line. The outgroups correspond to the same root in the reference while
+accounting for the taxa present in each gene.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>root<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2_taxa_for_rooting.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile.rooted
+phykit<span class="w"> </span>root<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80_taxa_for_rooting.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile.rooted
 </pre></div>
 </div>
 </section>
 <section id="step-3-evaluate-gene-gene-covariation">
 <h3>Step 3: Evaluate gene-gene covariation<a class="headerlink" href="#step-3-evaluate-gene-gene-covariation" title="Link to this heading"></a></h3>
-<p>When determining gene-gene covariation, it is best to use a high significance threshold for coevolutionary coefficients.
-Here, we will use a threshold of 0.5; however, I recommend users explore their own data and distribution of coevolutionary
-coefficients.</p>
-<p>To evaluate gene-gene covariation, execute the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate gene-gene covariation between NUF2 and SEC7</span>
-phykit<span class="w"> </span>cover<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile.rooted<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.treefile.rooted<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_species_tree.tre
-
-<span class="c1"># Evaluate gene-gene covariation between NDC80 and SEC7</span>
-phykit<span class="w"> </span>cover<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile.rooted<span class="w"> </span>Shen_etal_SciAdv_2020_SEC7.treefile.rooted<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_species_tree.tre
+<p>Use 0.5 as an illustrative effect-size cutoff for the correlation coefficient.
+Evaluate statistical evidence separately, and account for multiple comparisons
+when screening many gene pairs.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>cover<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile.rooted<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>Shen_etal_SciAdv_2020_NDC80.treefile.rooted<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_species_tree.tre
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.1885  0.0
-0.2105   0.0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.6693   0.0
 </pre></div>
 </div>
-<p>Given our thresholds, neither <em>NUF2</em> nor <em>NDC80</em> significantly covary with <em>SEC7</em>. Next, evaluate gene-gene covariation between
-<em>NUF2</em> and <em>NDC80</em>.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate gene-gene covariation between NUF2 and NDC80</span>
-phykit<span class="w"> </span>cover<span class="w"> </span>Shen_etal_SciAdv_2020_NUF2.treefile.rooted<span class="w"> </span>Shen_etal_SciAdv_2020_NDC80.treefile.rooted<span class="w"> </span>-r<span class="w"> </span>Shen_etal_SciAdv_2020_species_tree.tre
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.6693  0.0
-</pre></div>
-</div>
-<p>These two genes significantly covary with one another. This raises the hypothesis that these two genes have shared function. A literature-
-based examination of these genes reveals the encoded proteins are part of the same kinetochore-associated complex termed the
-<a class="reference external" href="https://www.yeastgenome.org/complex/CPX-548">NDC80 complex</a>. Thus, PhyKIT is useful for determining gene-gene covariation, which can be
-driven by shared function, coexpression, and/or membership in the same multimeric complexes.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+<p>The first column is the correlation coefficient and the second is the
+p-value at the command's display precision. Here the coefficient exceeds the
+illustrative 0.5 cutoff. The correlation is compatible with the two proteins'
+membership in the <a class="reference external" href="https://www.yeastgenome.org/complex/CPX-548">NDC80 complex</a>.
+A correlation alone leaves other explanations open.</p>
+</section>
+<section id="when-topologies-differ">
+<h3>When topologies differ<a class="headerlink" href="#when-topologies-differ" title="Link to this heading"></a></h3>
+<p>The archive also includes <em>SEC7</em>. The supplied <em>SEC7</em> outgroup and guide
+combination gives a rooted-topology mismatch for the strict CovER
+comparison with <em>NUF2</em>. If you see that error in your own data, compare
+the shared taxa and roots before refitting branch lengths.</p>
+<p>For gene trees inferred without a constraint, the experimental
+<a class="reference internal" href="../../reference/commands/projected_covarying_rates.html"><span class="doc">projected-rate analysis</span></a>
+projects gene-tree distances onto the reference edge basis. Evaluate both
+projection errors alongside the correlation. The experimental
+<a class="reference internal" href="../../reference/commands/episodic_rate_covariation.html"><span class="doc">episodic scan</span></a>
+can then examine localized rate covariation. Use the adjusted p-values
+and document the seed and permutation count for that scan.</p>
 </section>
 </section>
 <section id="expected-artifacts">
 <h2>Expected artifacts<a class="headerlink" href="#expected-artifacts" title="Link to this heading"></a></h2>
-<p>Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.</p>
+<p>IQ-TREE produces two <code class="docutils literal notranslate"><span class="pre">.treefile</span></code> files. PhyKIT writes two rooted trees.
+The CovER command prints a correlation coefficient and a p-value.</p>
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
@@ -308,8 +292,8 @@ and error-reporting guidance.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="01-summarizing-information-content.html" class="btn btn-neutral float-left" title="Tutorial 1: Summarizing information content" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="03-identifying-signatures-of-rapid-radiations.html" class="btn btn-neutral float-right" title="Tutorial 3: Identifying signatures of rapid radiations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html" class="btn btn-neutral float-left" title="Tutorial 2: Evaluating the accuracy of a multiple sequence alignment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="03-identifying-signatures-of-rapid-radiations.html" class="btn btn-neutral float-right" title="Tutorial 4: Identifying signatures of rapid radiations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

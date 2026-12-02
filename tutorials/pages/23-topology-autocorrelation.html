@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>23. Topology autocorrelation &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 23: Topology autocorrelation &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tutorial 1: Summarizing information content" href="01-summarizing-information-content.html" />
+    <link rel="next" title="Command reference" href="../../reference/index.html" />
     <link rel="prev" title="Tutorial 22: Mapping topologies across genomes" href="22-mapping-topologies-across-genomes.html" /> 
 </head>
 
@@ -45,54 +45,60 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">23. Topology autocorrelation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">2. Evaluating the accuracy of a multiple sequence alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">3. Evaluating gene-gene covariation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">7. Gene tree discordance analysis pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">13. Phylogenetic GLM for binary and count data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">21. Customizing phylogenetic plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">23. Topology autocorrelation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">Tutorial 2: Evaluating gene-gene covariation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">Tutorial 10: Phylogenetic GLM for binary and count data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">Tutorial 20: Gene tree discordance analysis pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">Tutorial 21: Customizing phylogenetic plots</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -101,8 +107,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -111,7 +156,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
-      <li class="breadcrumb-item active">23. Topology autocorrelation</li>
+      <li class="breadcrumb-item active">Tutorial 23: Topology autocorrelation</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -120,8 +165,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="topology-autocorrelation">
-<span id="tutorial-23"></span><h1>23. Topology autocorrelation<a class="headerlink" href="#topology-autocorrelation" title="Link to this heading"></a></h1>
+  <section id="tutorial-23-topology-autocorrelation">
+<span id="topology-autocorrelation"></span><span id="tutorial-23"></span><h1>Tutorial 23: Topology autocorrelation<a class="headerlink" href="#tutorial-23-topology-autocorrelation" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
 <p>Compare the spatial organization of identical topology totals, interpret
@@ -129,8 +174,8 @@ excess agreement, and examine pointwise uncertainty across block sizes.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Use a PhyKIT installation containing <code class="docutils literal notranslate"><span class="pre">topology_autocorrelation</span></code>. This command
-is under development on <code class="docutils literal notranslate"><span class="pre">main</span></code> and is not part of the 2.7.0 PyPI release.
+<p>Use PhyKIT 2.8.0 or newer. Confirm the command is available with
+<code class="docutils literal notranslate"><span class="pre">phykit</span> <span class="pre">topology_autocorrelation</span> <span class="pre">--help</span></code>.
 Download <a class="reference download internal" download="" href="../../_downloads/d4f09db4a79a94ce1846f7f7240fe9d4/topology_autocorrelation_tutorial.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">synthetic</span> <span class="pre">example</span> <span class="pre">archive</span></code></a>
 into an empty working directory, then extract it:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzf<span class="w"> </span>topology_autocorrelation_tutorial.tar.gz
@@ -192,7 +237,7 @@ run includes resampling results. JSON contains parameters and diagnostic counts.
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Unknown command: install the development version containing this function.</p></li>
+<li><p>Unknown command: check the active environment for PhyKIT 2.8.0 or newer.</p></li>
 <li><p>Withheld intervals: inspect reasons; a short chromosome or sparse bin cannot
 supply enough spatial blocks. Reducing block size can violate the distance
 safeguard, and increasing it reduces replication. Do not force an interval.</p></li>
@@ -212,7 +257,7 @@ recombination breakpoints, or a number of independent loci.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="22-mapping-topologies-across-genomes.html" class="btn btn-neutral float-left" title="Tutorial 22: Mapping topologies across genomes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="01-summarizing-information-content.html" class="btn btn-neutral float-right" title="Tutorial 1: Summarizing information content" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../reference/index.html" class="btn btn-neutral float-right" title="Command reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

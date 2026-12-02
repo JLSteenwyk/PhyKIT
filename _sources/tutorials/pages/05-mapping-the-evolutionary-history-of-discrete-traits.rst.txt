@@ -1,27 +1,33 @@
 .. _tutorial-05:
 .. _tutorial-mapping-the-evolutionary-history-of-discrete-traits:
 
-Tutorial 5: Mapping the evolutionary history of discrete traits
+.. _tutorial-5-mapping-the-evolutionary-history-of-discrete-traits:
+
+Tutorial 8: Mapping the evolutionary history of discrete traits
 ===============================================================
 
 Objectives
 ----------
 
-- Complete the mapping the evolutionary history of discrete traits workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Simulate histories of a discrete diet trait and interpret the fitted
+transition rates, time spent in each state, and uncertainty across maps.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-05
-   cd phykit-tutorial-05
+   mkdir phykit-tutorial-08
+   cd phykit-tutorial-08
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -52,11 +58,6 @@ questions directly from the command line.
 
 In this tutorial, we will use test data included with PhyKIT: an eight-taxon mammal phylogeny
 and a tab-delimited file assigning each species to a dietary category. |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 |
 
@@ -256,9 +257,9 @@ The R equivalent is ``phytools::make.simmap()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Expect summaries of state occupancy and transitions. The plotting step writes
+``simmap_diet.png``. The JSON example also reports the fitted rate matrix and
+summary statistics.
 
 Troubleshooting
 ---------------

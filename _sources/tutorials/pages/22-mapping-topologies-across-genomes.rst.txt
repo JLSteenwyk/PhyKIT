@@ -13,7 +13,7 @@ classification; they are not empirical evidence about animal relationships.
 Prerequisites and working directory
 -----------------------------------
 
-Install PhyKIT with ``topology_landscape`` support. Download
+Install PhyKIT 2.7.0 or newer for ``topology_landscape``. Download
 :download:`the complete example </data/topology_landscape_tutorial.tar.gz>`
 into a new working directory, then unpack it:
 

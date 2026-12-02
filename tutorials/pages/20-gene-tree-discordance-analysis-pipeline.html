@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial 20: Gene tree discordance analysis pipeline &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 7: Gene tree discordance analysis pipeline &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tutorial 21: Customizing phylogenetic plots" href="21-customizing-phylogenetic-plots.html" />
-    <link rel="prev" title="Tutorial 19: End-to-end comparative methods workflow" href="19-end-to-end-comparative-methods-workflow.html" /> 
+    <link rel="next" title="Tutorial 8: Mapping the evolutionary history of discrete traits" href="05-mapping-the-evolutionary-history-of-discrete-traits.html" />
+    <link rel="prev" title="Tutorial 6: Visualizing conflicting phylogenetic signal with splits networks" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,54 +45,72 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">Tutorial 2: Evaluating gene-gene covariation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">Tutorial 10: Phylogenetic GLM for binary and count data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 20: Gene tree discordance analysis pipeline</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">2. Evaluating the accuracy of a multiple sequence alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">3. Evaluating gene-gene covariation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7. Gene tree discordance analysis pipeline</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#scenario">Scenario</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-files-used-in-this-tutorial">Data files used in this tutorial:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-visualize-gene-tree-conflict-with-a-splits-network">Step 1: Visualize gene tree conflict with a splits network</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-test-for-rate-topology-associations-with-evolutionary-tempo-mapping">Step 2: Test for rate-topology associations with evolutionary tempo mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-test-for-asymmetric-discordance-gene-flow-detection">Step 3: Test for asymmetric discordance (gene flow detection)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-identify-diversification-patterns-with-ltt">Step 4: Identify diversification patterns with LTT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-5-concordance-aware-ancestral-state-reconstruction">Step 5: Concordance-aware ancestral state reconstruction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-6-discordance-aware-comparative-methods">Step 6: Discordance-aware comparative methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#putting-it-all-together">Putting it all together</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">Tutorial 21: Customizing phylogenetic plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">13. Phylogenetic GLM for binary and count data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">21. Customizing phylogenetic plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -101,8 +119,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -111,7 +168,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
-      <li class="breadcrumb-item active">Tutorial 20: Gene tree discordance analysis pipeline</li>
+      <li class="breadcrumb-item active">Tutorial 7: Gene tree discordance analysis pipeline</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -120,25 +177,30 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tutorial-20-gene-tree-discordance-analysis-pipeline">
-<span id="tutorial-gene-tree-discordance-analysis-pipeline"></span><span id="tutorial-20"></span><h1>Tutorial 20: Gene tree discordance analysis pipeline<a class="headerlink" href="#tutorial-20-gene-tree-discordance-analysis-pipeline" title="Link to this heading"></a></h1>
+  <section id="tutorial-7-gene-tree-discordance-analysis-pipeline">
+<span id="tutorial-20-gene-tree-discordance-analysis-pipeline"></span><span id="tutorial-gene-tree-discordance-analysis-pipeline"></span><span id="tutorial-20"></span><h1>Tutorial 7: Gene tree discordance analysis pipeline<a class="headerlink" href="#tutorial-7-gene-tree-discordance-analysis-pipeline" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Complete the gene tree discordance analysis pipeline workflow.</p></li>
-<li><p>Interpret the reported values and generated artifacts in their scientific context.</p></li>
-<li><p>Identify the canonical command references for each analysis step.</p></li>
-</ul>
+<p>Summarize conflicting gene trees, compare support across branches, and examine
+how discordance changes the uncertainty in trait analyses.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-20
-<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-20
+<p>Install <a class="reference internal" href="../../getting_started/index.html"><span class="doc">PhyKIT</span></a> and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-07
+<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-07
 </pre></div>
 </div>
+<p>Download these example files into that directory.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span> <span class="pre">(species</span> <span class="pre">tree)</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/2ad5ce93fa4158c0aa386911f0f004de/gene_trees_simple.nwk"><code class="xref download docutils literal notranslate"><span class="pre">Gene</span> <span class="pre">trees</span> <span class="pre">(10</span> <span class="pre">loci)</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/4c125e6298d309b4e695d6b6d716799b/tutorial_ultrametric.tre"><code class="xref download docutils literal notranslate"><span class="pre">Synthetic</span> <span class="pre">dated</span> <span class="pre">tree</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">LTT</span> <span class="pre">step</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/b9b38de12b46a5f753d0fc77e586cea3/tree_simple_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Continuous</span> <span class="pre">trait</span> <span class="pre">data</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/7d32036238e91ae254c5ef40edf727db/tree_simple_multi_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Multi-trait</span> <span class="pre">data</span></code></a></p></li>
+</ul>
 </section>
 <section id="related-command-references">
 <h2>Related command references<a class="headerlink" href="#related-command-references" title="Link to this heading"></a></h2>
@@ -204,12 +266,7 @@ matrices (<code class="docutils literal notranslate"><span class="pre">pgls</spa
 </section>
 <section id="data-files-used-in-this-tutorial">
 <h3>Data files used in this tutorial:<a class="headerlink" href="#data-files-used-in-this-tutorial" title="Link to this heading"></a></h3>
-<p class="centered">
-<strong>Download test data:
-<a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span> <span class="pre">(species</span> <span class="pre">tree)</span></code></a>;
-<a class="reference download internal" download="" href="../../_downloads/2ad5ce93fa4158c0aa386911f0f004de/gene_trees_simple.nwk"><code class="xref download docutils literal notranslate"><span class="pre">Gene</span> <span class="pre">trees</span> <span class="pre">(10</span> <span class="pre">loci)</span></code></a>;
-<a class="reference download internal" download="" href="../../_downloads/b9b38de12b46a5f753d0fc77e586cea3/tree_simple_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Continuous</span> <span class="pre">trait</span> <span class="pre">data</span></code></a>;
-<a class="reference download internal" download="" href="../../_downloads/7d32036238e91ae254c5ef40edf727db/tree_simple_multi_traits.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Multi-trait</span> <span class="pre">data</span></code></a></strong></p><ul class="simple">
+<ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">tree_simple.tre</span></code> — an eight-taxon mammal species tree in Newick format</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">gene_trees_simple.nwk</span></code> — 10 gene trees (one per line), most concordant
 with the species tree but several with alternative topologies</p></li>
@@ -343,8 +400,9 @@ sea_lion,seal                        9       1       0       1.000      1.0000  
 Summary: 4 branches tested, 0 significant (FDR&lt;0.05)
 </pre></div>
 </div>
-<p>No branches show significant asymmetry in this small dataset, which is
-consistent with the ILS-only scenario. The {bear,raccoon} branch has
+<p>No branches show significant asymmetry in this small dataset. Equal
+frequencies are compatible with incomplete lineage sorting, and a test
+with few discordant gene trees has limited power. The {bear,raccoon} branch has
 the most discordant gene trees (3 total: 1 alt1 + 2 alt2), but the
 difference between 1 and 2 is far from significant (binomial p = 1.0).</p>
 <p>To visualize asymmetry on the phylogeny:</p>
@@ -353,34 +411,29 @@ difference between 1 and 2 is far from significant (binomial p = 1.0).</p>
 </div>
 <a class="reference internal image-reference" href="../../_images/tutorial19_discordance_asymmetry.png"><img alt="PhyKIT tutorial19 discordance asymmetry figure" class="align-center" src="../../_images/tutorial19_discordance_asymmetry.png" style="width: 80%;" />
 </a>
-<p>Branches are colored by asymmetry ratio (blue = symmetric, red =
-asymmetric). All branches are blue here, confirming symmetric
-discordance consistent with ILS. In datasets with introgression,
-branches near hybridization events would appear red with significant
-p-values.</p>
+<p>The color scale represents the asymmetry ratio. Read it alongside the
+number of discordant trees and the adjusted p-value for each branch.
+A large ratio from one or two observations can carry little evidence.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
 </section>
 <section id="step-4-identify-diversification-patterns-with-ltt">
 <h3>Step 4: Identify diversification patterns with LTT<a class="headerlink" href="#step-4-identify-diversification-patterns-with-ltt" title="Link to this heading"></a></h3>
-<p>Before diving into trait analyses, examine the tempo of diversification.
-For a suspected rapid radiation, the lineage-through-time (LTT) plot
-can confirm whether most speciation events were clustered early in the
-clade's history — which would also explain the high gene tree conflict
-observed in Step 1 (short internodes produce more ILS).</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>ltt<span class="w"> </span>-t<span class="w"> </span>&lt;your_rooted_tree.nwk&gt;<span class="w"> </span>--plot-output<span class="w"> </span>ltt_plot.png
+<p>Use the separate synthetic dated tree to practice reading a lineage-through-time
+plot. The mammal reference tree has a multifurcation at the root and is
+unsuitable for this calculation.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>ltt<span class="w"> </span>-t<span class="w"> </span>tutorial_ultrametric.tre<span class="w"> </span>--plot-output<span class="w"> </span>ltt_plot.png
 </pre></div>
 </div>
-<p>Note: the <code class="docutils literal notranslate"><span class="pre">ltt</span></code> command requires a rooted, fully bifurcating tree.
-The sample tree used in this tutorial has a trifurcation at the root,
-so substitute your own rooted tree for this step.</p>
-<p>The gamma statistic tests whether branching events are uniformly
-distributed over time (null: constant-rate pure-birth). A significantly
-negative gamma would confirm a rapid-radiation hypothesis — most
-lineages originated in a short burst, leaving little time for gene tree
-coalescence and producing the discordance observed in the splits
-network.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-1.2298      0.2188
+</pre></div>
+</div>
+<p>The first value is gamma and the second is its two-sided p-value. With
+p = 0.2188, the example leaves the constant-rate pure-birth null plausible.
+Use a rooted, fully bifurcating, ultrametric tree for interpreting gamma
+over time. The synthetic tree illustrates the output and carries no
+information about the origin of discordance in the mammal example.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -464,7 +517,8 @@ the true shared history.</p>
 <span class="w">                  </span><span class="nt">"psd_corrected"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}}</span>
 </pre></div>
 </div>
-<p>Compare these results to the species-tree-only analysis in tutorial 18
+<p>Compare these results with the species-tree-only analysis in the
+<a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html"><span class="doc">comparative methods workflow</span></a>
 (K = 0.5842, R²_phylo = 0.9499). The discordance-aware values are very
 similar here because most gene trees are concordant with the species
 tree. In datasets with more discordance, the differences would be larger.</p>
@@ -531,9 +585,9 @@ the standard analysis was adequate.</p>
 </section>
 <section id="expected-artifacts">
 <h2>Expected artifacts<a class="headerlink" href="#expected-artifacts" title="Link to this heading"></a></h2>
-<p>Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.</p>
+<p>The workflow writes <code class="docutils literal notranslate"><span class="pre">splits_network.png</span></code>, <code class="docutils literal notranslate"><span class="pre">tempo_map.png</span></code>,
+<code class="docutils literal notranslate"><span class="pre">asymmetry.png</span></code>, and <code class="docutils literal notranslate"><span class="pre">asr_discordance.png</span></code>. Compare the summaries and
+uncertainty with and without concordance-aware modeling.</p>
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
@@ -553,8 +607,8 @@ and error-reporting guidance.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="19-end-to-end-comparative-methods-workflow.html" class="btn btn-neutral float-left" title="Tutorial 19: End-to-end comparative methods workflow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="21-customizing-phylogenetic-plots.html" class="btn btn-neutral float-right" title="Tutorial 21: Customizing phylogenetic plots" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html" class="btn btn-neutral float-left" title="Tutorial 6: Visualizing conflicting phylogenetic signal with splits networks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="05-mapping-the-evolutionary-history-of-discrete-traits.html" class="btn btn-neutral float-right" title="Tutorial 8: Mapping the evolutionary history of discrete traits" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

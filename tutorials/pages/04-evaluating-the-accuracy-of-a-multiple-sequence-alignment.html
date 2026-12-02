@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial 4: Evaluating the accuracy of a multiple sequence alignment &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 2: Evaluating the accuracy of a multiple sequence alignment &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Tutorial 5: Mapping the evolutionary history of discrete traits" href="05-mapping-the-evolutionary-history-of-discrete-traits.html" />
-    <link rel="prev" title="Tutorial 3: Identifying signatures of rapid radiations" href="03-identifying-signatures-of-rapid-radiations.html" /> 
+    <link rel="next" title="Tutorial 3: Evaluating gene-gene covariation" href="02-evaluating-gene-gene-covariation.html" />
+    <link rel="prev" title="Tutorial 1: Summarizing information content" href="01-summarizing-information-content.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,54 +45,64 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">Tutorial 2: Evaluating gene-gene covariation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2. Evaluating the accuracy of a multiple sequence alignment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-0-generate-query-alignments">Step 0: Generate query alignments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-score-each-alignment">Step 1: Score each alignment</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">Tutorial 10: Phylogenetic GLM for binary and count data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">Tutorial 20: Gene tree discordance analysis pipeline</a></li>
-<li class="toctree-l3"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">Tutorial 21: Customizing phylogenetic plots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">3. Evaluating gene-gene covariation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">7. Gene tree discordance analysis pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">13. Phylogenetic GLM for binary and count data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="21-customizing-phylogenetic-plots.html">21. Customizing phylogenetic plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -101,8 +111,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -111,7 +160,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">Tutorials</a></li>
-      <li class="breadcrumb-item active">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</li>
+      <li class="breadcrumb-item active">Tutorial 2: Evaluating the accuracy of a multiple sequence alignment</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -120,23 +169,20 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tutorial-4-evaluating-the-accuracy-of-a-multiple-sequence-alignment">
-<span id="tutorial-evaluating-the-accuracy-of-a-multiple-sequence-alignment"></span><span id="tutorial-04"></span><h1>Tutorial 4: Evaluating the accuracy of a multiple sequence alignment<a class="headerlink" href="#tutorial-4-evaluating-the-accuracy-of-a-multiple-sequence-alignment" title="Link to this heading"></a></h1>
+  <section id="tutorial-2-evaluating-the-accuracy-of-a-multiple-sequence-alignment">
+<span id="tutorial-4-evaluating-the-accuracy-of-a-multiple-sequence-alignment"></span><span id="tutorial-evaluating-the-accuracy-of-a-multiple-sequence-alignment"></span><span id="tutorial-04"></span><h1>Tutorial 2: Evaluating the accuracy of a multiple sequence alignment<a class="headerlink" href="#tutorial-2-evaluating-the-accuracy-of-a-multiple-sequence-alignment" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Complete the evaluating the accuracy of a multiple sequence alignment workflow.</p></li>
-<li><p>Interpret the reported values and generated artifacts in their scientific context.</p></li>
-<li><p>Identify the canonical command references for each analysis step.</p></li>
-</ul>
+<p>Align the same protein sequences with three MAFFT strategies and compare each
+result with a BAliBASE reference using sum-of-pairs and column scores.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-04
-<span class="nb">cd</span><span class="w"> </span>phykit-tutorial-04
+<p>Install <a class="reference internal" href="../../getting_started/index.html"><span class="doc">PhyKIT</span></a>. Install <a class="reference external" href="https://mafft.ddbj.nig.ac.jp/alignment/software/">MAFFT</a> to generate the query alignments.
+Download <a class="reference download internal" download="" href="../../_downloads/1fd76132a6e0df73727f2e3628e402bb/msa_accuracy.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">sample</span> <span class="pre">archive</span></code></a> into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzf<span class="w"> </span>msa_accuracy.tar.gz
+<span class="nb">cd</span><span class="w"> </span>msa_accuracy
 </pre></div>
 </div>
 </section>
@@ -159,17 +205,12 @@ pairs or columns require knowing some ground truth of what the correct alignment
 perfectly (or near-perfectly) aligned is required. A reference alignment can be generated using simulations or be obtained from
 publicly available databases such as BAliBASE 4 (<a class="reference external" href="http://www.lbgi.fr/balibase/">http://www.lbgi.fr/balibase/</a>). For this tutorial we will use a reference alignment
 from BAliBASE.</p>
-<p class="centered">
-<strong>Download test data:
-<a class="reference download internal" download="" href="../../_downloads/1fd76132a6e0df73727f2e3628e402bb/msa_accuracy.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">msa_accuracy.tar.gz</span></code></a></strong></p><div class="line-block">
-<div class="line"><br /></div>
-</div>
 <section id="step-0-generate-query-alignments">
 <h3>Step 0: Generate query alignments<a class="headerlink" href="#step-0-generate-query-alignments" title="Link to this heading"></a></h3>
 <p>In the <em>msa_accuracy</em> directory, there are two fasta files: <em>BBA0001_query.faa</em>, an unaligned set of sequences and <em>BBA0001_reference.faa</em>,
-the reference alignment. We will align <em>BBA0001_query.faa</em> using three different strategies implemented in Mafft, v.7.475
+the reference alignment. We will align <em>BBA0001_query.faa</em> using three different strategies implemented in MAFFT
 (<a class="reference external" href="https://mafft.cbrc.jp/alignment/software/">https://mafft.cbrc.jp/alignment/software/</a>), and evaluate the accuracy of each strategy.</p>
-<p>To do so, please ensure Mafft is installed and then execute the following commands:</p>
+<p>To do so, please ensure MAFFT is installed and then execute the following commands:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># first alignment</span>
 mafft<span class="w"> </span>--localpair<span class="w"> </span>BBA0001_query.faa<span class="w"> </span>&gt;<span class="w"> </span>BBA0001_query.localpair.faa
 
@@ -182,7 +223,9 @@ mafft<span class="w"> </span>--globalpair<span class="w"> </span>BBA0001_query.f
 </div>
 <p>To gain some initial insight as to whether the alignments differ, we can look at the length
 of each alignment using the <em>aln_len</em> function</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="w"> </span>*pair.faa<span class="k">)</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>phykit<span class="w"> </span>aln_len<span class="w"> </span><span class="nv">$i</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>alignment<span class="w"> </span><span class="k">in</span><span class="w"> </span>BBA0001_query.*pair.faa<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>phykit<span class="w"> </span>aln_len<span class="w"> </span><span class="s2">"</span><span class="nv">$alignment</span><span class="s2">"</span>
+<span class="k">done</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1560
@@ -200,25 +243,25 @@ using the <em>sum_of_pairs_score</em> and <em>column_score</em> functions.</p>
 <h3>Step 1: Score each alignment<a class="headerlink" href="#step-1-score-each-alignment" title="Link to this heading"></a></h3>
 <p>For both functions, the first argument is the query alignment and the <em>-r/--reference</em> argument specifies the reference alignment.
 We will programmatically score each alignment using the same for loop that was used to calculate alignment length.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"BAliBASE_id_and_aln_strategy\tsop\tcs"</span>
-<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="w"> </span>*pair.faa<span class="k">)</span>
-<span class="k">do</span>
-<span class="w">   </span><span class="nv">sop</span><span class="o">=</span><span class="k">$(</span>phykit<span class="w"> </span>sum_of_pairs_score<span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-r<span class="w"> </span>BBA0001_reference.faa<span class="k">)</span>
-<span class="w">   </span><span class="nv">cs</span><span class="o">=</span><span class="k">$(</span>phykit<span class="w"> </span>column_score<span class="w"> </span><span class="nv">$i</span><span class="w"> </span>-r<span class="w"> </span>BBA0001_reference.faa<span class="k">)</span>
-<span class="w">   </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">\t</span><span class="nv">$sop</span><span class="s2">\t</span><span class="nv">$cs</span><span class="s2">"</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s2">"alignment\tsop\tcs\n"</span>
+<span class="k">for</span><span class="w"> </span>alignment<span class="w"> </span><span class="k">in</span><span class="w"> </span>BBA0001_query.*pair.faa<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">sop</span><span class="o">=</span><span class="k">$(</span>phykit<span class="w"> </span>sum_of_pairs_score<span class="w"> </span><span class="s2">"</span><span class="nv">$alignment</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>BBA0001_reference.faa<span class="k">)</span>
+<span class="w">    </span><span class="nv">cs</span><span class="o">=</span><span class="k">$(</span>phykit<span class="w"> </span>column_score<span class="w"> </span><span class="s2">"</span><span class="nv">$alignment</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>BBA0001_reference.faa<span class="k">)</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"%s\t%s\t%s\n"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$alignment</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$sop</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$cs</span><span class="s2">"</span>
 <span class="k">done</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BAliBASE_id_and_aln_strategy sop     cs
-BBA0001_query.genafpair.faa  0.8964  0.2943
-BBA0001_query.globalpair.faa 0.9025  0.292
-BBA0001_query.localpair.faa  0.8992  0.2959
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>alignment    sop     cs
+BBA0001_query.genafpair.faa  0.2119  0.1237
+BBA0001_query.globalpair.faa 0.2362  0.1441
+BBA0001_query.localpair.faa  0.2314  0.1376
 </pre></div>
 </div>
-<p>Examination of the output reveals that the <em>globalpair</em> strategy has more correctly aligned pairs because it has a higher sum-of-pairs
-score whereas the <em>localpair</em> strategy has more correctly aligned columns. Of note, the column scores are generally low, which
-reflects a potential limitation of column score wherein column score is sensitive to alignment errors.</p>
-<p>In summary, calculating sum-of-pairs score and column score can help assess the accuracy of multiple sequence alignment strategies.</p>
+<p>With MAFFT 7.526, <code class="docutils literal notranslate"><span class="pre">--globalpair</span></code> produces the highest score by both
+measures on this dataset. The scores are reference-relative. Column score
+requires a whole column to agree with the reference, while sum-of-pairs
+credits individual residue pairs. MAFFT version or settings can change
+the alignments and their scores.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -226,9 +269,8 @@ reflects a potential limitation of column score wherein column score is sensitiv
 </section>
 <section id="expected-artifacts">
 <h2>Expected artifacts<a class="headerlink" href="#expected-artifacts" title="Link to this heading"></a></h2>
-<p>Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.</p>
+<p>MAFFT writes three <code class="docutils literal notranslate"><span class="pre">BBA0001_query.*pair.faa</span></code> files. The final table reports
+one sum-of-pairs score and one column score for each query alignment.</p>
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
@@ -248,8 +290,8 @@ and error-reporting guidance.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="03-identifying-signatures-of-rapid-radiations.html" class="btn btn-neutral float-left" title="Tutorial 3: Identifying signatures of rapid radiations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="05-mapping-the-evolutionary-history-of-discrete-traits.html" class="btn btn-neutral float-right" title="Tutorial 5: Mapping the evolutionary history of discrete traits" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="01-summarizing-information-content.html" class="btn btn-neutral float-left" title="Tutorial 1: Summarizing information content" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="02-evaluating-gene-gene-covariation.html" class="btn btn-neutral float-right" title="Tutorial 3: Evaluating gene-gene covariation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

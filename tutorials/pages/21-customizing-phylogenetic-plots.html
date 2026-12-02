@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial 21: Customizing phylogenetic plots &mdash; phykit 2.11.0 documentation</title>
+  <title>Tutorial 21: Customizing phylogenetic plots &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="../../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Input formats and shared conventions" href="../../formats/index.html" />
-    <link rel="prev" title="Tutorial 20: Gene tree discordance analysis pipeline" href="20-gene-tree-discordance-analysis-pipeline.html" /> 
+    <link rel="next" title="Tutorial 22: Mapping topologies across genomes" href="22-mapping-topologies-across-genomes.html" />
+    <link rel="prev" title="Tutorial 20: Visualization commands" href="14-visualization-commands.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,54 +45,74 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Tutorials</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#tutorial-index">Tutorial index</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">Tutorial 22: Mapping topologies across genomes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="01-summarizing-information-content.html">Tutorial 1: Summarizing information content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">Tutorial 2: Evaluating gene-gene covariation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">Tutorial 3: Identifying signatures of rapid radiations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">Tutorial 4: Evaluating the accuracy of a multiple sequence alignment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">Tutorial 5: Mapping the evolutionary history of discrete traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">Tutorial 6: Testing for phylogenetic signal in continuous traits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">Tutorial 7: Phylogenetic ordination for multivariate trait analysis</a></li>
-<li class="toctree-l3"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">Tutorial 8: Visualizing trait evolution with phylomorphospace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">Tutorial 9: Phylogenetic regression (PGLS)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">Tutorial 10: Phylogenetic GLM for binary and count data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="12-spectral-discordance-decomposition.html">Tutorial 12: Spectral discordance decomposition</a></li>
-<li class="toctree-l3"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">Tutorial 13: Testing for rate heterogeneity across phylogenetic regimes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="14-visualization-commands.html">Tutorial 14: Visualization commands</a></li>
-<li class="toctree-l3"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">Tutorial 15: Comparing continuous trait evolution models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">Tutorial 16: Multi-regime OU models (OUwie)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">Tutorial 17: Automatic detection of adaptive shifts on a phylogeny</a></li>
-<li class="toctree-l3"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">Tutorial 19: End-to-end comparative methods workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">Tutorial 20: Gene tree discordance analysis pipeline</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Tutorial 21: Customizing phylogenetic plots</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#objectives">Objectives</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#related-command-references">Related command references</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#workflow">Workflow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-summarizing-information-content.html">1. Summarizing information content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-evaluating-the-accuracy-of-a-multiple-sequence-alignment.html">2. Evaluating the accuracy of a multiple sequence alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-evaluating-gene-gene-covariation.html">3. Evaluating gene-gene covariation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-identifying-signatures-of-rapid-radiations.html">4. Identifying signatures of rapid radiations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12-spectral-discordance-decomposition.html">5. Spectral discordance decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="18-visualizing-conflicting-phylogenetic-signal-with-splits-networks.html">6. Visualizing conflicting phylogenetic signal with splits networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="20-gene-tree-discordance-analysis-pipeline.html">7. Gene tree discordance analysis pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-mapping-the-evolutionary-history-of-discrete-traits.html">8. Mapping the evolutionary history of discrete traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-testing-for-phylogenetic-signal-in-continuous-traits.html">9. Testing for phylogenetic signal in continuous traits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-phylogenetic-ordination-for-multivariate-trait-analysis.html">10. Phylogenetic ordination for multivariate trait analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-visualizing-trait-evolution-with-phylomorphospace.html">11. Visualizing trait evolution with phylomorphospace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-phylogenetic-regression-pgls.html">12. Phylogenetic regression (PGLS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-phylogenetic-glm-for-binary-and-count-data.html">13. Phylogenetic GLM for binary and count data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny.html">14. Reconstructing ancestral trait values and mapping them onto a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13-testing-for-rate-heterogeneity-across-phylogenetic-regimes.html">15. Testing for rate heterogeneity across phylogenetic regimes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="15-comparing-continuous-trait-evolution-models.html">16. Comparing continuous trait evolution models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="16-multi-regime-ou-models-ouwie.html">17. Multi-regime OU models (OUwie)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="17-automatic-detection-of-adaptive-shifts-on-a-phylogeny.html">18. Automatic detection of adaptive shifts on a phylogeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="19-end-to-end-comparative-methods-workflow.html">19. End-to-end comparative methods workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="14-visualization-commands.html">20. Visualization commands</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">21. Customizing phylogenetic plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#objectives">Objectives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites-and-working-directory">Prerequisites and working directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#related-command-references">Related command references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#default-output">Default output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ladderizing-the-tree">Ladderizing the tree</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cladogram-layout">Cladogram layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#circular-layout">Circular layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#circular-cladogram">Circular + cladogram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#annotating-with-values">Annotating with values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-colors">Custom colors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-title">Custom title</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#legend-position">Legend position</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#coloring-clades-with-a-color-file">Coloring clades with a color file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#combining-everything">Combining everything</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#additional-options">Additional options</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-artifacts">Expected artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="22-mapping-topologies-across-genomes.html">22. Mapping topologies across genomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="23-topology-autocorrelation.html">23. Topology autocorrelation</a></li>
 </ul>
 </li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats and shared conventions</a></li>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../other_software/index.html">Other software</a></li>
 </ul>
 
@@ -101,8 +121,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../../index.html">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -124,21 +183,23 @@
 <span id="tutorial-customizing-phylogenetic-plots"></span><span id="tutorial-21"></span><h1>Tutorial 21: Customizing phylogenetic plots<a class="headerlink" href="#tutorial-21-customizing-phylogenetic-plots" title="Link to this heading"></a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Complete the customizing phylogenetic plots workflow.</p></li>
-<li><p>Interpret the reported values and generated artifacts in their scientific context.</p></li>
-<li><p>Identify the canonical command references for each analysis step.</p></li>
-</ul>
+<p>Customize quartet pies so the plotted tree communicates the intended topology,
+labels, concordance proportions, and taxon annotations.</p>
 </section>
 <section id="prerequisites-and-working-directory">
 <h2>Prerequisites and working directory<a class="headerlink" href="#prerequisites-and-working-directory" title="Link to this heading"></a></h2>
-<p>Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.</p>
+<p>Install <a class="reference internal" href="../../getting_started/index.html"><span class="doc">PhyKIT</span></a> and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>phykit-tutorial-21
 <span class="nb">cd</span><span class="w"> </span>phykit-tutorial-21
 </pre></div>
 </div>
+<p>Download these example files into that directory.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/2ad5ce93fa4158c0aa386911f0f004de/gene_trees_simple.nwk"><code class="xref download docutils literal notranslate"><span class="pre">Gene</span> <span class="pre">trees</span></code></a></p></li>
+</ul>
 </section>
 <section id="related-command-references">
 <h2>Related command references<a class="headerlink" href="#related-command-references" title="Link to this heading"></a></h2>
@@ -157,10 +218,7 @@ using <code class="docutils literal notranslate"><span class="pre">quartet_pie</
 and <code class="docutils literal notranslate"><span class="pre">cophylo</span></code>.</p>
 <p>We use the 8-taxon mammal tree and 10 gene trees included in PhyKIT's
 sample data:</p>
-<p class="centered">
-<strong>Download test data:
-<a class="reference download internal" download="" href="../../_downloads/97c38abccff78ac60aee3f25ca0b02f5/tree_simple.tre"><code class="xref download docutils literal notranslate"><span class="pre">Mammal</span> <span class="pre">phylogeny</span></code></a>;
-<a class="reference download internal" download="" href="../../_downloads/2ad5ce93fa4158c0aa386911f0f004de/gene_trees_simple.nwk"><code class="xref download docutils literal notranslate"><span class="pre">Gene</span> <span class="pre">trees</span></code></a></strong></p><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">TREE</span><span class="o">=</span>tree_simple.tre
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">TREE</span><span class="o">=</span>tree_simple.tre
 <span class="nv">GENES</span><span class="o">=</span>gene_trees_simple.nwk
 </pre></div>
 </div>
@@ -171,7 +229,7 @@ sample data:</p>
 <h3>Default output<a class="headerlink" href="#default-output" title="Link to this heading"></a></h3>
 <p>The default <code class="docutils literal notranslate"><span class="pre">quartet_pie</span></code> command produces a phylogram with pie charts
 at internal nodes showing concordance proportions:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_default.png
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_default.png
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_default.png"><img alt="PhyKIT qpie default figure" class="align-center" src="../../_images/qpie_default.png" style="width: 80%;" />
@@ -184,7 +242,7 @@ at internal nodes showing concordance proportions:</p>
 <h3>Ladderizing the tree<a class="headerlink" href="#ladderizing-the-tree" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">--ladderize</span></code> flag sorts the tree by the number of descendant
 tips at each node, producing a cleaner visual layout:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_ladderize.png<span class="w"> </span>--ladderize
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_ladderize.png<span class="w"> </span>--ladderize
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_ladderize.png"><img alt="PhyKIT qpie ladderize figure" class="align-center" src="../../_images/qpie_ladderize.png" style="width: 80%;" />
@@ -195,11 +253,11 @@ tips at each node, producing a cleaner visual layout:</p>
 </section>
 <section id="cladogram-layout">
 <h3>Cladogram layout<a class="headerlink" href="#cladogram-layout" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">--cladogram</span></code> flag draws the tree with equal branch lengths and
-all tips aligned at the right edge. This is useful when branch lengths
+<p>The <code class="docutils literal notranslate"><span class="pre">--cladogram</span></code> flag uses layout distances instead of the input branch
+lengths and aligns the tips at the right edge. This is useful when branch lengths
 are uninformative or when you want to emphasize topology over
 evolutionary distance:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_cladogram.png<span class="w"> </span>--cladogram
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_cladogram.png<span class="w"> </span>--cladogram
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_cladogram.png"><img alt="PhyKIT qpie cladogram figure" class="align-center" src="../../_images/qpie_cladogram.png" style="width: 80%;" />
@@ -213,7 +271,7 @@ evolutionary distance:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--circular</span></code> flag draws the tree as a radial phylogram with
 the root at the center. Branches radiate outward and curved arcs
 connect sister clades at each internal node:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_circular.png<span class="w"> </span>--circular
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_circular.png<span class="w"> </span>--circular
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_circular.png"><img alt="PhyKIT qpie circular figure" class="align-center" src="../../_images/qpie_circular.png" style="width: 80%;" />
@@ -227,7 +285,7 @@ connect sister clades at each internal node:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--circular</span></code> and <code class="docutils literal notranslate"><span class="pre">--cladogram</span></code> flags can be combined. This
 draws a circular cladogram where all tips sit on the outer ring at
 equal distance from the center:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_circular_clado.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_circular_clado.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--circular<span class="w"> </span>--cladogram
 </pre></div>
 </div>
@@ -241,7 +299,7 @@ equal distance from the center:</p>
 <h3>Annotating with values<a class="headerlink" href="#annotating-with-values" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">--annotate</span></code> flag adds numeric values (gCF/gDF1/gDF2) near each
 pie chart:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_annotate.png<span class="w"> </span>--annotate
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_annotate.png<span class="w"> </span>--annotate
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_annotate.png"><img alt="PhyKIT qpie annotate figure" class="align-center" src="../../_images/qpie_annotate.png" style="width: 80%;" />
@@ -255,7 +313,7 @@ pie chart:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--colors</span></code> flag accepts comma-separated colors (hex or named) to
 override the defaults. For <code class="docutils literal notranslate"><span class="pre">quartet_pie</span></code>, the three colors represent
 concordant, discordant alt 1, and discordant alt 2:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_colors.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_colors.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--colors<span class="w"> </span><span class="s2">"#2ca02c,#ff7f0e,#9467bd"</span>
 </pre></div>
 </div>
@@ -269,13 +327,13 @@ concordant, discordant alt 1, and discordant alt 2:</p>
 <h3>Custom title<a class="headerlink" href="#custom-title" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">--title</span></code> flag sets a custom title. Use <code class="docutils literal notranslate"><span class="pre">--no-title</span></code> to remove
 the title entirely:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_title.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_title.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--title<span class="w"> </span><span class="s2">"Mammal Quartet Concordance"</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_custom_title.png"><img alt="PhyKIT qpie custom title figure" class="align-center" src="../../_images/qpie_custom_title.png" style="width: 80%;" />
 </a>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_no_title.png<span class="w"> </span>--no-title
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_no_title.png<span class="w"> </span>--no-title
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_no_title.png"><img alt="PhyKIT qpie no title figure" class="align-center" src="../../_images/qpie_no_title.png" style="width: 80%;" />
@@ -289,7 +347,7 @@ the title entirely:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--legend-position</span></code> flag controls legend placement. Options include
 <code class="docutils literal notranslate"><span class="pre">upper</span> <span class="pre">right</span></code> (default), <code class="docutils literal notranslate"><span class="pre">upper</span> <span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span> <span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span> <span class="pre">right</span></code>,
 <code class="docutils literal notranslate"><span class="pre">center</span> <span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">center</span> <span class="pre">right</span></code>, or <code class="docutils literal notranslate"><span class="pre">none</span></code> to hide the legend:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_legend.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_legend.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--legend-position<span class="w"> </span><span class="s2">"lower right"</span>
 </pre></div>
 </div>
@@ -304,17 +362,9 @@ the title entirely:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--color-file</span></code> flag accepts an iTOL-inspired TSV file for coloring
 tip labels, highlighting clades with transparent background bands, and
 coloring clade branches.</p>
-<p>Create a color annotation file (e.g., <code class="docutils literal notranslate"><span class="pre">colors.tsv</span></code>):</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># node(s)            type     color      label
-bear                 label    #e41a1c
-raccoon              label    #e41a1c
-sea_lion             label    #377eb8
-seal                 label    #377eb8
-bear,raccoon         range    #ffe0e0    Ursids
-sea_lion,seal        range    #e0e0ff    Pinnipeds
-monkey,cat,weasel    range    #e0ffe0    Carnivorans+Primates
-</pre></div>
-</div>
+<p>Download <a class="reference download internal" download="" href="../../_downloads/093363be3752f5a127f1675e023e57bc/colors.tsv"><code class="xref download docutils literal notranslate"><span class="pre">colors.tsv</span></code></a> into the working directory.
+The columns are tab-separated. Each row names a tip or a set of taxa, an
+annotation type, a color, and an optional label.</p>
 <p>The file supports three entry types:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">label</span></code> — color a tip's label text (field 1 = single taxon name)</p></li>
@@ -325,14 +375,14 @@ monkey,cat,weasel    range    #e0ffe0    Carnivorans+Primates
 <p>For <code class="docutils literal notranslate"><span class="pre">range</span></code> and <code class="docutils literal notranslate"><span class="pre">clade</span></code>, you only need to list enough taxa to
 uniquely identify the most recent common ancestor — typically one
 taxon from each side of the clade.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_colored.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_colored.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--color-file<span class="w"> </span>colors.tsv
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../_images/qpie_colorfile.png"><img alt="PhyKIT qpie colorfile figure" class="align-center" src="../../_images/qpie_colorfile.png" style="width: 80%;" />
 </a>
 <p>The color file also works with the circular layout:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_colored_circ.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_colored_circ.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--color-file<span class="w"> </span>colors.tsv<span class="w"> </span>--circular
 </pre></div>
 </div>
@@ -345,7 +395,7 @@ taxon from each side of the clade.</p>
 <section id="combining-everything">
 <h3>Combining everything<a class="headerlink" href="#combining-everything" title="Link to this heading"></a></h3>
 <p>All options can be combined for maximum customization:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="nv">$TREE</span><span class="w"> </span>-g<span class="w"> </span><span class="nv">$GENES</span><span class="w"> </span>-o<span class="w"> </span>qpie_full.png<span class="w"> </span><span class="se">\</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>quartet_pie<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$TREE</span><span class="s2">"</span><span class="w"> </span>-g<span class="w"> </span><span class="s2">"</span><span class="nv">$GENES</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>qpie_full.png<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--circular<span class="w"> </span>--ladderize<span class="w"> </span>--color-file<span class="w"> </span>colors.tsv<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--annotate<span class="w"> </span>--legend-position<span class="w"> </span><span class="s2">"upper left"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--title<span class="w"> </span><span class="s2">"Full Customization"</span>
@@ -378,9 +428,9 @@ specific dimensions or resolutions are required.</p>
 </section>
 <section id="expected-artifacts">
 <h2>Expected artifacts<a class="headerlink" href="#expected-artifacts" title="Link to this heading"></a></h2>
-<p>Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.</p>
+<p>The examples save distinct <code class="docutils literal notranslate"><span class="pre">qpie_*.png</span></code> files. Compare the default plot with
+the circular and annotated versions to see which options change the layout or
+labels.</p>
 </section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
@@ -400,8 +450,8 @@ and error-reporting guidance.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="20-gene-tree-discordance-analysis-pipeline.html" class="btn btn-neutral float-left" title="Tutorial 20: Gene tree discordance analysis pipeline" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../formats/index.html" class="btn btn-neutral float-right" title="Input formats and shared conventions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="14-visualization-commands.html" class="btn btn-neutral float-left" title="Tutorial 20: Visualization commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="22-mapping-topologies-across-genomes.html" class="btn btn-neutral float-right" title="Tutorial 22: Mapping topologies across genomes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

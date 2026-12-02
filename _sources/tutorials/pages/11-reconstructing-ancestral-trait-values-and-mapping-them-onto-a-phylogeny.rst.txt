@@ -1,27 +1,35 @@
 .. _tutorial-11:
 .. _tutorial-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny:
 
-Tutorial 11: Reconstructing ancestral trait values and mapping them onto a phylogeny
+.. _tutorial-11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny:
+
+Tutorial 14: Reconstructing ancestral trait values and mapping them onto a phylogeny
 ====================================================================================
 
 Objectives
 ----------
 
-- Complete the reconstructing ancestral trait values and mapping them onto a phylogeny workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Reconstruct continuous and discrete ancestral traits on the same tree and
+choose the appropriate way to display uncertainty for each trait type.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-11
-   cd phykit-tutorial-11
+   mkdir phykit-tutorial-14
+   cd phykit-tutorial-14
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Trait data </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -52,13 +60,6 @@ PhyKIT's ``ancestral_state_reconstruction`` command (aliases: ``asr``,
 what were the estimated body masses of their ancestors? And given dietary
 categories (carnivore, herbivore, omnivore), what were the most likely diets
 of ancestral species? |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Trait data </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 |
 
@@ -330,9 +331,9 @@ contMap plots, and ``ape::ace(type="discrete")`` for discrete ASR.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The continuous workflows write ``contmap.png`` and ``brain_contmap.png``. The
+discrete workflow writes ``discrete_asr.png`` and reports estimated
+probabilities for each state at the internal nodes.
 
 Troubleshooting
 ---------------

@@ -35,13 +35,11 @@ Install with conda
 Run a first analysis
 --------------------
 
-Create a working directory and download a versioned example alignment.
+Download the :download:`example alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`
+and run the command from the directory containing that file.
 
 .. code-block:: shell
 
-   mkdir phykit-first-analysis
-   cd phykit-first-analysis
-   curl -LO https://jlsteenwyk.github.io/PhyKIT/data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
    phykit alignment_length Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
 
 Expected output:

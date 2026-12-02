@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhyKIT &mdash; phykit 2.11.0 documentation</title>
+  <title>Analyze alignments, trees, and traits &mdash; PhyKIT 2.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ae8b8648" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8d565c51" />
 
   
     <link rel="shortcut icon" href="_static/flavicon.png"/>
@@ -44,17 +44,27 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="getting_started/index.html">Installation and first analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Command reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="formats/index.html">Input formats and shared conventions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="formats/index.html">Input formats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="glossary/index.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage/index.html">All commands on one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="troubleshooting/index.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
 </ul>
 
@@ -63,8 +73,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">phykit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="#">PhyKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -72,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PhyKIT</li>
+      <li class="breadcrumb-item active">Analyze alignments, trees, and traits</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -81,38 +130,45 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <a class="reference external image-reference" href="https://jlsteenwyk.com/PhyKIT"><img alt="PhyKIT logo" class="align-center" src="_images/logo.png" style="width: 55%;" />
-</a>
-<section id="phykit">
-<h1>PhyKIT<a class="headerlink" href="#phykit" title="Link to this heading"></a></h1>
-<p>PhyKIT is a command-line toolkit for processing and analyzing multiple
-sequence alignments, phylogenetic trees, and comparative trait data.</p>
-<section id="start-here">
-<h2>Start here<a class="headerlink" href="#start-here" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="getting_started/index.html"><span class="doc">Installation and first analysis</span></a></p></li>
-<li><p><a class="reference internal" href="reference/index.html"><span class="doc">Choose a command by analytical task</span></a></p></li>
-<li><p><a class="reference internal" href="tutorials/index.html"><span class="doc">Follow a complete workflow</span></a></p></li>
-<li><p><a class="reference internal" href="formats/index.html"><span class="doc">Prepare input files</span></a></p></li>
-<li><p><a class="reference internal" href="troubleshooting/index.html"><span class="doc">Troubleshoot an error</span></a></p></li>
-</ul>
-</section>
+  <section class="docs-home" id="analyze-alignments-trees-and-traits">
+<span id="phykit"></span><h1>Analyze alignments, trees, and traits<a class="headerlink" href="#analyze-alignments-trees-and-traits" title="Link to this heading"></a></h1>
+<div class="docs-intro docutils container">
+<p>Use PhyKIT from the command line to summarize alignments, compare
+evolutionary trees, and model how traits evolve.</p>
+<div class="docs-home-actions docutils container">
+<p><a class="reference internal" href="reference/index.html"><span class="doc">Browse commands</span></a></p>
+</div>
+</div>
 <section id="first-analysis">
 <h2>First analysis<a class="headerlink" href="#first-analysis" title="Link to this heading"></a></h2>
-<p>Install PhyKIT with Python 3.12 or newer, download the example alignment,
-and calculate its length:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">phykit</span>
-<span class="n">curl</span> <span class="o">-</span><span class="n">LO</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">jlsteenwyk</span><span class="o">.</span><span class="n">github</span><span class="o">.</span><span class="n">io</span><span class="o">/</span><span class="n">PhyKIT</span><span class="o">/</span><span class="n">data</span><span class="o">/</span><span class="n">Steenwyk_etal_mBio_2019_EOG091N44MS</span><span class="o">.</span><span class="n">aln</span><span class="o">.</span><span class="n">fa</span>
-<span class="n">phykit</span> <span class="n">alignment_length</span> <span class="n">Steenwyk_etal_mBio_2019_EOG091N44MS</span><span class="o">.</span><span class="n">aln</span><span class="o">.</span><span class="n">fa</span>
+<p>Install PhyKIT with Python 3.12–3.15. Download the
+<a class="reference download internal" download="" href="_downloads/b3b8b32d2254e806d4a91204bf0614ce/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa"><code class="xref download docutils literal notranslate"><span class="pre">example</span> <span class="pre">alignment</span></code></a>
+and run these commands from the directory containing that file.</p>
+<div class="docs-first-command docutils container">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>phykit
+phykit<span class="w"> </span>alignment_length<span class="w"> </span>Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
 </pre></div>
 </div>
-<p>Expected output:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">624</span>
-</pre></div>
 </div>
-<p>The value is the number of aligned sites. Continue with
-<a class="reference internal" href="tutorials/pages/01-summarizing-information-content.html"><span class="doc">Tutorial 1</span></a> to
-measure additional information-content and tree-quality statistics.</p>
+<p>Expected output is <code class="docutils literal notranslate"><span class="pre">624</span></code> aligned sites. See
+<a class="reference internal" href="getting_started/index.html"><span class="doc">the installation guide</span></a> for virtual
+environments and conda.</p>
+</section>
+<section id="start-here">
+<h2>Start here<a class="headerlink" href="#start-here" title="Link to this heading"></a></h2>
+<div class="docs-paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="reference/index.html"><span class="doc">Find a command</span></a></dt><dd><p>Browse commands by analytical task and look up their arguments.</p>
+</dd>
+<dt><a class="reference internal" href="tutorials/index.html"><span class="doc">Follow a workflow</span></a></dt><dd><p>Start with <a class="reference internal" href="tutorials/pages/01-summarizing-information-content.html"><span class="doc">alignment information content</span></a>
+or browse the full set of tutorials.</p>
+</dd>
+<dt><a class="reference internal" href="formats/index.html"><span class="doc">Prepare input files</span></a></dt><dd><p>Check file formats, taxon names, and conventions for missing values.</p>
+</dd>
+<dt><a class="reference internal" href="troubleshooting/index.html"><span class="doc">Troubleshoot an error</span></a></dt><dd><p>Diagnose common problems with installation and input files.</p>
+</dd>
+</dl>
+</div>
 </section>
 <section id="citation">
 <h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
@@ -120,79 +176,12 @@ measure additional information-content and tree-quality statistics.</p>
 processing and analyzing phylogenomic data</em>, Bioinformatics,
 <a class="reference external" href="https://doi.org/10.1093/bioinformatics/btab096">doi:10.1093/bioinformatics/btab096</a>.</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="getting_started/index.html">Installation and first analysis</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="getting_started/index.html#supported-python-versions">Supported Python versions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started/index.html#install-from-pypi">Install from PyPI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started/index.html#install-with-conda">Install with conda</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started/index.html#run-a-first-analysis">Run a first analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started/index.html#find-the-next-command">Find the next command</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Command reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="reference/index.html#choose-by-task">Choose by task</a></li>
-<li class="toctree-l2"><a class="reference internal" href="reference/index.html#all-commands">All commands</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#tutorial-index">Tutorial index</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#legacy-tutorial-anchors">Legacy tutorial anchors</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="formats/index.html">Input formats and shared conventions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#multiple-sequence-alignments">Multiple sequence alignments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#phylogenetic-trees">Phylogenetic trees</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#taxon-names">Taxon names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#single-trait-tables">Single-trait tables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#multi-trait-tables">Multi-trait tables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#discrete-traits-and-grouping-files">Discrete traits and grouping files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#missing-values-and-missing-taxa">Missing values and missing taxa</a></li>
-<li class="toctree-l2"><a class="reference internal" href="formats/index.html#paths-and-list-files">Paths and list files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="glossary/index.html">Glossary</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting/index.html">Troubleshooting</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting/index.html#installation-and-command-discovery">Installation and command discovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting/index.html#input-and-parsing-errors">Input and parsing errors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting/index.html#unexpected-or-empty-results">Unexpected or empty results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting/index.html#reproducibility">Reproducibility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting/index.html#reporting-a-problem">Reporting a problem</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-choose-a-command">How do I choose a command?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-see-the-options-for-my-installed-version">How do I see the options for my installed version?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#can-phykit-produce-machine-readable-output">Can PhyKIT produce machine-readable output?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-are-taxa-being-dropped-or-reported-as-missing">Why are taxa being dropped or reported as missing?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-alignment-and-tree-formats-are-supported">What alignment and tree formats are supported?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-limit-cpu-usage-when-running-many-phykit-commands-in-parallel">How do I limit CPU usage when running many PhyKIT commands in parallel?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-make-an-analysis-reproducible">How do I make an analysis reproducible?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-report-a-bug-or-request-a-feature">How do I report a bug or request a feature?</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#quick-start">Quick start</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#general-usage">General usage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#calling-functions">Calling functions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#function-aliases">Function aliases</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#command-line-interfaces">Command line interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#limiting-threads">Limiting threads</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#command-reference">Command reference</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#legacy-command-anchors">Legacy command anchors</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#the-developers">The Developers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#more-team-members">More Team Members</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-</ul>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
 </div>
 </section>
 </section>

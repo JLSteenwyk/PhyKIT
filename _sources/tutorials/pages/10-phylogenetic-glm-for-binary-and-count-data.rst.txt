@@ -1,27 +1,34 @@
 .. _tutorial-10:
 .. _tutorial-phylogenetic-glm-for-binary-and-count-data:
 
-Tutorial 10: Phylogenetic GLM for binary and count data
+.. _tutorial-10-phylogenetic-glm-for-binary-and-count-data:
+
+Tutorial 13: Phylogenetic GLM for binary and count data
 =======================================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic glm for binary and count data workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit a binomial model for a binary trait and a Poisson model for a count trait.
+Check the response, model family, and fit diagnostics before interpreting
+coefficient estimates.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-10
-   cd phykit-tutorial-10
+   mkdir phykit-tutorial-13
+   cd phykit-tutorial-13
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Binary and count trait data </data/tree_simple_glm_traits.tsv>`
 
 Related command references
 --------------------------
@@ -42,11 +49,6 @@ accounting for phylogenetic relationships?
 
 PhyKIT's ``phylogenetic_glm`` command (aliases: ``phylo_glm``, ``pglm``) supports
 two families: binomial (logistic MPLE) and Poisson (GEE). |br|
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Binary and count trait data </data/tree_simple_glm_traits.tsv>`
 
 |
 
@@ -71,21 +73,24 @@ Test whether body mass predicts a binary trait:
    Formula: binary_trait ~ body_mass
    Family: binomial, Method: logistic_MPLE
 
-   Estimated alpha: 0.0183
+   Estimated alpha: 0.0215
 
    Coefficients:
                            Estimate   Std.Error     z-value     p-value
-   (Intercept)             -10.0000     23.6347     -0.4231    0.672218
-   body_mass                10.0000     22.0222      0.4541    0.649766
+   (Intercept)              -2.2374      2.0639     -1.0841    0.278342
+   body_mass                 2.2432      1.6808      1.3346    0.181992
    ---
    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1
 
-   Log-likelihood: -5.3694    AIC: 16.7387
+   Log-likelihood: -1.8327    AIC: 9.6653
+   Pseudo-R² (McFadden): 0.6131
    Number of observations: 8
 
 The logistic MPLE method jointly estimates regression coefficients and the
-phylogenetic signal parameter alpha. The coefficients hit the btol boundary
-in this example due to quasi-complete separation in the small dataset.
+phylogenetic parameter alpha. In this run, the body-mass coefficient is
+positive with substantial uncertainty (p = 0.182). Treat the fitted values
+as an example of the output from an eight-observation dataset. Optimizer
+results can vary slightly across environments.
 
 Step 2: Fit a Poisson model for count data
 *******************************************
@@ -155,9 +160,9 @@ for Poisson GEE. The R equivalent is ``phylolm::phyloglm()``.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The two fits each use eight observations. The output names the model family
+and reports coefficients with standard errors. The Poisson output also reports
+dispersion.
 
 Troubleshooting
 ---------------

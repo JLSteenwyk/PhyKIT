@@ -1,27 +1,29 @@
 .. _tutorial-03:
 .. _tutorial-identifying-signatures-of-rapid-radiations:
 
-Tutorial 3: Identifying signatures of rapid radiations
+.. _tutorial-3-identifying-signatures-of-rapid-radiations:
+
+Tutorial 4: Identifying signatures of rapid radiations
 ======================================================
 
 Objectives
 ----------
 
-- Complete the identifying signatures of rapid radiations workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Compare support for three alternative relationships between groups of fungi.
+Interpret the chi-square test alongside the number of gene trees it could
+classify.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>`.
+Download :download:`the sample archive </data/polytomy_tutorial.tar.gz>` into an empty working
+directory. Unpack it and run the remaining commands inside the extracted directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-03
-   cd phykit-tutorial-03
+   tar -xzf polytomy_tutorial.tar.gz
+   cd polytomy_tutorial
 
 Related command references
 --------------------------
@@ -38,19 +40,13 @@ Signatures of rapid radiations or diversification events can be identified by pi
 
 PhyKIT uses a gene-based approach to evaluate polytomies. In other words, PhyKIT will determine what topology each gene supports.
 Thereafter, PhyKIT will conduct a chi-squared test to determine if there is equal support among gene trees for the various topologies.
-In the chi-squared test, the null hypothesis is that there is equal support among gene trees for the various topologies and the
-alternative hypothesis is that there is unequal support for the various topologies. Thus, failing to reject the null hypothesis
-would indicate that there is a polytomy whereas rejecting the null hypothesis would indicate there is no polytomy.
-The various topologies examined by PhyKIT are determined by the groups file. Formatting this file will be explained later. 
+The null hypothesis is equal support for the three resolutions. A small
+p-value indicates unequal support. A large p-value leaves equal support
+plausible and can also reflect limited power. The groups file defines the
+comparison.
 
 To demonstrate how to identify polytomies, we will use a subset of 250 gene phylogenies from 
 `Steenwyk et al. 2019 <https://mbio.asm.org/content/10/4/e00925-19>`_. 
-
-.. centered::
-   Download test data:
-   :download:`polytomy_tutorial.tar.gz </data/polytomy_tutorial.tar.gz>`
-
-|
 
 Step 0: Prepare data
 ********************
@@ -134,20 +130,18 @@ Next, conduct a polytomy test using the other group file using the following com
    0-2: 84
    1-2: 80
 
-In contrast to the previous test, the *chi-squared* value is very low and the *p* value is very high indicating a failure to reject the null
-hypothesis. Thus, there is a signature of rapid radiation or diversification event for these groups. Additional details provided by PhyKIT
-reveal 248 genes were used during the polytomy test and that there is nearly equal support for the various topologies. 
-
-Taken together, this tutorial reveals how to identify signatures of rapid radiation or diversification events in phylogenomic data.
+The second test uses 248 gene trees and finds nearly equal support for the
+three resolutions. With p = 0.937521, this comparison is consistent with
+equal frequencies. Investigate alternative explanations, including gene-tree
+uncertainty and limited power, before inferring a rapid radiation.
 
 |
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The first test classifies 240 of 250 gene trees and the second classifies 248.
+The three topology counts add up to the number of trees used in each test.
 
 Troubleshooting
 ---------------
