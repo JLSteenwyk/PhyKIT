@@ -85,6 +85,11 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to PhyKIT are summarized here.</p>
+<p><strong>Unreleased</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread_dna</span></code> no longer prints a <code class="docutils literal notranslate"><span class="pre">BrokenPipeError</span></code> traceback when its
+output is piped to a command that stops reading early, such as <code class="docutils literal notranslate"><span class="pre">head</span></code>.</p></li>
+</ul>
 <p><strong>2.10.1</strong>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">alignment_outlier_taxa</span></code> now computes RCVT from symbol counts, so its
