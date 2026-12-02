@@ -7,21 +7,26 @@ Tutorial 1: Summarizing information content
 Objectives
 ----------
 
-- Complete the summarizing information content workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Measure how many aligned sites, variable sites, and informative sites this
+fungal gene contains. Compare its alignment statistics with the support and
+branch-length statistics from its gene tree.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-01
    cd phykit-tutorial-01
+
+Download these example files into that directory.
+
+- :download:`Multiple sequence alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`
+- :download:`Single-gene phylogeny </data/Steenwyk_etal_mBio_2019_EOG091N44MS.tre>`
 
 Related command references
 --------------------------
@@ -73,11 +78,6 @@ some of the metrics have been modified following newer insights).
 
 In this tutorial, we will use the following test multiple sequence alignment and phylogenetic tree, which came
 from `Steenwyk et al. 2019 <https://mbio.asm.org/content/10/4/e00925-19>`_. |br|
-
-.. centered::
-   Download test data:
-   :download:`Multiple sequence alignment </data/Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa>`;
-   :download:`Single-gene phylogeny </data/Steenwyk_etal_mBio_2019_EOG091N44MS.tre>`
 
 |
 
@@ -294,9 +294,9 @@ col3: percentage of variable sites
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The example alignment contains 624 columns. The alignment and tree commands
+print separate summaries to the terminal. Keep the alignment and tree paired
+when comparing these metrics across genes.
 
 Troubleshooting
 ---------------

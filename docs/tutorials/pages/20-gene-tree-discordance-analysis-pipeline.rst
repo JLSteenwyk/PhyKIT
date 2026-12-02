@@ -1,27 +1,36 @@
 .. _tutorial-20:
 .. _tutorial-gene-tree-discordance-analysis-pipeline:
 
-Tutorial 20: Gene tree discordance analysis pipeline
-====================================================
+.. _tutorial-20-gene-tree-discordance-analysis-pipeline:
+
+Tutorial 7: Gene tree discordance analysis pipeline
+===================================================
 
 Objectives
 ----------
 
-- Complete the gene tree discordance analysis pipeline workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Summarize conflicting gene trees, compare support across branches, and examine
+how discordance changes the uncertainty in trait analyses.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-20
-   cd phykit-tutorial-20
+   mkdir phykit-tutorial-07
+   cd phykit-tutorial-07
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny (species tree) </data/tree_simple.tre>`
+- :download:`Gene trees (10 loci) </data/gene_trees_simple.nwk>`
+- :download:`Synthetic dated tree for the LTT step </data/tutorial_ultrametric.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -87,13 +96,6 @@ We will:
 
 Data files used in this tutorial:
 ************************************
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny (species tree) </data/tree_simple.tre>`;
-   :download:`Gene trees (10 loci) </data/gene_trees_simple.nwk>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 - ``tree_simple.tre`` — an eight-taxon mammal species tree in Newick format
 - ``gene_trees_simple.nwk`` — 10 gene trees (one per line), most concordant
@@ -253,8 +255,9 @@ Expected output:
    ---
    Summary: 4 branches tested, 0 significant (FDR<0.05)
 
-No branches show significant asymmetry in this small dataset, which is
-consistent with the ILS-only scenario. The {bear,raccoon} branch has
+No branches show significant asymmetry in this small dataset. Equal
+frequencies are compatible with incomplete lineage sorting, and a test
+with few discordant gene trees has limited power. The {bear,raccoon} branch has
 the most discordant gene trees (3 total: 1 alt1 + 2 alt2), but the
 difference between 1 and 2 is far from significant (binomial p = 1.0).
 
@@ -269,37 +272,32 @@ To visualize asymmetry on the phylogeny:
    :align: center
    :width: 80%
 
-Branches are colored by asymmetry ratio (blue = symmetric, red =
-asymmetric). All branches are blue here, confirming symmetric
-discordance consistent with ILS. In datasets with introgression,
-branches near hybridization events would appear red with significant
-p-values.
+The color scale represents the asymmetry ratio. Read it alongside the
+number of discordant trees and the adjusted p-value for each branch.
+A large ratio from one or two observations can carry little evidence.
 
 |
 
 Step 4: Identify diversification patterns with LTT
 *****************************************************
 
-Before diving into trait analyses, examine the tempo of diversification.
-For a suspected rapid radiation, the lineage-through-time (LTT) plot
-can confirm whether most speciation events were clustered early in the
-clade's history — which would also explain the high gene tree conflict
-observed in Step 1 (short internodes produce more ILS).
+Use the separate synthetic dated tree to practice reading a lineage-through-time
+plot. The mammal reference tree has a multifurcation at the root and is
+unsuitable for this calculation.
 
 .. code-block:: shell
 
-   phykit ltt -t <your_rooted_tree.nwk> --plot-output ltt_plot.png
+   phykit ltt -t tutorial_ultrametric.tre --plot-output ltt_plot.png
 
-Note: the ``ltt`` command requires a rooted, fully bifurcating tree.
-The sample tree used in this tutorial has a trifurcation at the root,
-so substitute your own rooted tree for this step.
+.. code-block:: text
 
-The gamma statistic tests whether branching events are uniformly
-distributed over time (null: constant-rate pure-birth). A significantly
-negative gamma would confirm a rapid-radiation hypothesis — most
-lineages originated in a short burst, leaving little time for gene tree
-coalescence and producing the discordance observed in the splits
-network.
+   -1.2298	0.2188
+
+The first value is gamma and the second is its two-sided p-value. With
+p = 0.2188, the example leaves the constant-rate pure-birth null plausible.
+Use a rooted, fully bifurcating, ultrametric tree for interpreting gamma
+over time. The synthetic tree illustrates the output and carries no
+information about the origin of discordance in the mammal example.
 
 |
 
@@ -399,7 +397,8 @@ the true shared history.
     "vcv_metadata": {"n_gene_trees": 10, "n_shared_taxa": 8,
                      "psd_corrected": false}}
 
-Compare these results to the species-tree-only analysis in tutorial 18
+Compare these results with the species-tree-only analysis in the
+:doc:`comparative methods workflow <19-end-to-end-comparative-methods-workflow>`
 (K = 0.5842, R²_phylo = 0.9499). The discordance-aware values are very
 similar here because most gene trees are concordant with the species
 tree. In datasets with more discordance, the differences would be larger.
@@ -472,9 +471,9 @@ the standard analysis was adequate.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The workflow writes ``splits_network.png``, ``tempo_map.png``,
+``asymmetry.png``, and ``asr_discordance.png``. Compare the summaries and
+uncertainty with and without concordance-aware modeling.
 
 Troubleshooting
 ---------------

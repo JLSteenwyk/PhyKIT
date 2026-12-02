@@ -1,27 +1,34 @@
 .. _tutorial-07:
 .. _tutorial-phylogenetic-ordination-for-multivariate-trait-analysis:
 
-Tutorial 7: Phylogenetic ordination for multivariate trait analysis
-===================================================================
+.. _tutorial-7-phylogenetic-ordination-for-multivariate-trait-analysis:
+
+Tutorial 10: Phylogenetic ordination for multivariate trait analysis
+====================================================================
 
 Objectives
 ----------
 
-- Complete the phylogenetic ordination for multivariate trait analysis workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Ordinate three traits while accounting for phylogenetic covariance. Compare
+the interpretable axes of phylogenetic PCA with the visual structure of t-SNE
+and UMAP.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-07
-   cd phykit-tutorial-07
+   mkdir phykit-tutorial-10
+   cd phykit-tutorial-10
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -51,11 +58,6 @@ longevity for eight mammal species and want to identify the major axes of morpho
 variation while accounting for phylogenetic relationships. Which traits load most heavily
 on the primary axes? Do any species emerge as outliers after phylogenetic correction?
 Are there nonlinear patterns that PCA might miss?
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Multi-trait data </data/tree_simple_multi_traits.tsv>`
 
 |
 
@@ -278,9 +280,9 @@ The R equivalent is ``phytools::phyl.pca()``
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The PCA run reports eigenvalues, loadings, and scores. The plotting example
+saves ``ppca_plot.png``. t-SNE and UMAP return embeddings for visualization,
+with different output fields from PCA.
 
 Troubleshooting
 ---------------

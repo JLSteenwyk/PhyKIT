@@ -1,27 +1,33 @@
 .. _tutorial-12:
 .. _tutorial-spectral-discordance-decomposition:
 
-Tutorial 12: Spectral discordance decomposition
-===============================================
+.. _tutorial-12-spectral-discordance-decomposition:
+
+Tutorial 5: Spectral discordance decomposition
+==============================================
 
 Objectives
 ----------
 
-- Complete the spectral discordance decomposition workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Summarize how gene trees vary across bipartitions, inspect clusters of gene
+trees, and compare the result with a branch-length-weighted analysis.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-12
-   cd phykit-tutorial-12
+   mkdir phykit-tutorial-05
+   cd phykit-tutorial-05
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 Related command references
 --------------------------
@@ -36,11 +42,6 @@ but this loses the global structure of tree-space variation. Spectral
 discordance decomposition uses PCA on a bipartition presence/absence
 matrix to ordinate gene trees and spectral clustering to identify groups of
 genes that share alternative topologies.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Gene trees </data/gene_trees_simple.nwk>`
 
 |
 
@@ -114,9 +115,9 @@ to control output detail:
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The plotting command writes ``sd_results.json``, ``sd_output_scatter.png``,
+and ``sd_output_eigengap.png``. Check the JSON for cluster assignments and
+bipartition loadings.
 
 Troubleshooting
 ---------------

@@ -1,27 +1,33 @@
 .. _tutorial-15:
 .. _tutorial-comparing-continuous-trait-evolution-models:
 
-Tutorial 15: Comparing continuous trait evolution models
+.. _tutorial-15-comparing-continuous-trait-evolution-models:
+
+Tutorial 16: Comparing continuous trait evolution models
 ========================================================
 
 Objectives
 ----------
 
-- Complete the comparing continuous trait evolution models workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Fit alternative continuous-trait models to the same data and compare their
+relative support using AICc and BIC.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-15
-   cd phykit-tutorial-15
+   mkdir phykit-tutorial-16
+   cd phykit-tutorial-16
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -36,11 +42,6 @@ continuous trait evolution best explains observed trait variation on a
 phylogeny. PhyKIT's ``fit_continuous`` command (aliases: ``fitcontinuous``,
 ``fc``) fits up to 7 models and ranks them by AIC, BIC, and AIC weights,
 analogous to R's ``geiger::fitContinuous()``.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -75,7 +76,7 @@ Expected output:
    Number of tips: 8
 
    Model       Param     Value      Sigma2    z0        LL         AIC      dAIC     AICw     BIC      dBIC     R2
-   White       -         -          0.7667    1.2062    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
+   White       -         -          0.7667    1.2063    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
    EB          a         -0.0785    0.0854    1.4827    -9.595     25.19    0.61     0.224    25.43    0.69     0.889
    Kappa       kappa     0.0100     0.3428    1.3230    -9.722     25.44    0.87     0.197    25.68    0.94     0.553
    OU          alpha     0.7848     1.2035    1.2063    -10.289    26.58    2.00     0.112    26.82    2.08     -0.570
@@ -111,7 +112,7 @@ Step 3: Run with a subset of models
 
 .. code-block:: shell
 
-   phykit fc -t tree.nwk -d traits.tsv --models BM,OU,Lambda
+   phykit fc -t tree_simple.tre -d tree_simple_traits.tsv --models BM,OU,Lambda
 
 |
 
@@ -120,7 +121,7 @@ Step 4: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit fc -t tree.nwk -d traits.tsv --json
+   phykit fc -t tree_simple.tre -d tree_simple_traits.tsv --json
 
 The JSON output includes all model results, the best model by AIC and
 BIC, and the number of tips.
@@ -130,9 +131,9 @@ BIC, and the number of tips.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The model table reports fit and model-selection statistics. Check the
+candidate set, the number of observations, and the information criterion
+before comparing rankings.
 
 Troubleshooting
 ---------------

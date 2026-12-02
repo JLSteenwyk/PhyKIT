@@ -1,27 +1,34 @@
 .. _tutorial-14:
 .. _tutorial-visualization-commands:
 
-Tutorial 14: Visualization commands
+.. _tutorial-14-visualization-commands:
+
+Tutorial 20: Visualization commands
 ===================================
 
 Objectives
 ----------
 
-- Complete the visualization commands workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Choose among a continuous trait map, a discrete state-probability map, a
+phenogram, and a tanglegram.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-14
-   cd phykit-tutorial-14
+   mkdir phykit-tutorial-20
+   cd phykit-tutorial-20
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
+- :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 Related command references
 --------------------------
@@ -37,12 +44,6 @@ Workflow
 PhyKIT provides several phylogenetic visualization commands analogous to
 R's ``phytools`` plotting functions. All produce publication-quality plots
 saved at 300 DPI.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`;
-   :download:`Discrete trait data </data/tree_simple_discrete_traits.tsv>`
 
 **contMap** — continuous trait mapping onto a phylogram:
 
@@ -82,9 +83,9 @@ For methodological details, see
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The four commands write ``contmap.png``, ``densitymap.png``,
+``phenogram.png``, and ``tanglegram.png``. The tanglegram compares the sample
+tree with itself to illustrate the layout.
 
 Troubleshooting
 ---------------

@@ -7,21 +7,26 @@ Tutorial 19: End-to-end comparative methods workflow
 Objectives
 ----------
 
-- Complete the end-to-end comparative methods workflow workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Take a comparative analysis from a signal check through model comparison and
+regression to three complementary visualizations.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
    mkdir phykit-tutorial-19
    cd phykit-tutorial-19
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data (body mass) </data/tree_simple_traits.tsv>`
+- :download:`Multi-trait data (body mass, brain size, longevity) </data/tree_simple_multi_traits.tsv>`
 
 Related command references
 --------------------------
@@ -73,12 +78,6 @@ We will use an eight-taxon mammal tree and body-mass trait data to:
 Data files used in this tutorial:
 ************************************
 
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data (body mass) </data/tree_simple_traits.tsv>`;
-   :download:`Multi-trait data (body mass, brain size, longevity) </data/tree_simple_multi_traits.tsv>`
-
 - ``tree_simple.tre`` — an eight-taxon mammal phylogeny in Newick format
 - ``tree_simple_traits.tsv`` — body mass (log-transformed kg), tab-delimited
   with taxon and value columns (no header, lines starting with ``#`` are comments)
@@ -115,7 +114,8 @@ Here, K = 0.58 and the permutation p-value of 0.474 is non-significant
 with these 8 taxa. R²_phylo = 0.95 indicates that the Brownian-motion
 model has substantially lower fitted variance than the white-noise model.
 It is not an estimate of Pagel's lambda; calculate lambda explicitly with
-``-m lambda`` as shown in Tutorial 6.
+``-m lambda`` as shown in the :doc:`phylogenetic signal tutorial
+<06-testing-for-phylogenetic-signal-in-continuous-traits>`.
 
 *What if signal is weak?* A K near 0 with a non-significant permutation
 test provides little evidence for phylogenetic signal in this analysis.
@@ -160,7 +160,7 @@ Expected output:
    Number of tips: 8
 
    Model       Param     Value      Sigma2    z0        LL         AIC      dAIC     AICw     BIC      dBIC     R2
-   White       -         -          0.7667    1.2062    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
+   White       -         -          0.7667    1.2063    -10.289    24.58    0.00     0.304    24.74    0.00     0.000
    EB          a         -0.0785    0.0854    1.4827    -9.595     25.19    0.61     0.224    25.43    0.69     0.889
    Kappa       kappa     0.0100     0.3428    1.3230    -9.722     25.44    0.87     0.197    25.68    0.94     0.553
    OU          alpha     0.7848     1.2035    1.2063    -10.289    26.58    2.00     0.112    26.82    2.08     -0.570
@@ -335,9 +335,9 @@ own tree, trait data, and biological question.
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Record the signal results, candidate-model rankings, and PGLS coefficient
+summaries. The visualization steps write ``body_mass_contmap.png``,
+``body_mass_phenogram.png``, and ``morphospace.png``.
 
 Troubleshooting
 ---------------

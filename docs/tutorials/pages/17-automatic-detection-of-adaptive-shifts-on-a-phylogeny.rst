@@ -1,27 +1,33 @@
 .. _tutorial-17:
 .. _tutorial-automatic-detection-of-adaptive-shifts-on-a-phylogeny:
 
-Tutorial 17: Automatic detection of adaptive shifts on a phylogeny
+.. _tutorial-17-automatic-detection-of-adaptive-shifts-on-a-phylogeny:
+
+Tutorial 18: Automatic detection of adaptive shifts on a phylogeny
 ==================================================================
 
 Objectives
 ----------
 
-- Complete the automatic detection of adaptive shifts on a phylogeny workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Use OU shift detection to compare candidate regime shifts and examine how the
+choice of information criterion changes the selected model.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-17
-   cd phykit-tutorial-17
+   mkdir phykit-tutorial-18
+   cd phykit-tutorial-18
+
+Download these example files into that directory.
+
+- :download:`Mammal phylogeny </data/tree_simple.tre>`
+- :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 Related command references
 --------------------------
@@ -31,7 +37,7 @@ Related command references
 Workflow
 --------
 
-OUwie (tutorial 15, above) requires specifying regimes *a priori*. But
+:doc:`OUwie <16-multi-regime-ou-models-ouwie>` requires specifying regimes *a priori*. But
 what if you don't know where on the tree the trait optimum changed?
 PhyKIT's ``ou_shift_detection`` command (aliases: ``l1ou``, ``ou_shifts``,
 ``detect_shifts``) answers this question automatically using the
@@ -43,11 +49,6 @@ and want to discover which lineages experienced shifts in their adaptive
 optimum — for example, identifying which lizard clades adapted to
 different body sizes, or which mammal lineages evolved distinct metabolic
 rates. Unlike OUwie, no regime file is needed.
-
-.. centered::
-   Download test data:
-   :download:`Mammal phylogeny </data/tree_simple.tre>`;
-   :download:`Continuous trait data </data/tree_simple_traits.tsv>`
 
 |
 
@@ -142,9 +143,9 @@ Three criteria are available:
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion pBIC   # default, most conservative
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion BIC    # standard BIC
-   phykit l1ou -t tree.nwk -d traits.tsv --criterion AICc   # corrected AIC
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion pBIC   # default, most conservative
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion BIC    # standard BIC
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --criterion AICc   # corrected AIC
 
 - **pBIC** (phylogenetic BIC) accounts for the combinatorial cost of
   choosing which edges shifted and is recommended for most analyses. It
@@ -162,7 +163,7 @@ the analysis:
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --max-shifts 10
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --max-shifts 10
 
 |
 
@@ -171,7 +172,7 @@ Step 6: JSON output for downstream analysis
 
 .. code-block:: shell
 
-   phykit l1ou -t tree.nwk -d traits.tsv --json
+   phykit l1ou -t tree_simple.tre -d tree_simple_traits.tsv --json
 
 The JSON output includes all model parameters, information criterion
 scores, and a list of detected shift edges with their descriptions and
@@ -179,40 +180,20 @@ optima.
 
 |
 
-Biological example: lizard body size evolution
-*************************************************
+Interpret candidate shifts
+***************************
 
-Consider a phylogeny of 100 Anolis lizard species with log-transformed
-body size measurements. Running:
-
-.. code-block:: shell
-
-   phykit l1ou -t lizards.tre -d lizard_body_size.tsv
-
-might reveal 8 adaptive shifts, indicating that 8 lineages independently
-evolved toward different body size optima. The output shows which clades
-shifted and their new optimal values, enabling you to map adaptive
-radiation without specifying regimes in advance.
-
-|
-
-Comparison with R's l1ou
-**************************
-
-PhyKIT's OU shift detection implementation has been validated against
-R's l1ou package (Khabbazian et al. 2016). On a 100-tip Anolis dataset,
-PhyKIT detects the same 8 shifts with matching alpha (0.607) and
-comparable pBIC scores (PhyKIT: 17.6, R: 16.8). The small numerical
-difference arises from optimizer precision, not algorithmic differences.
-
-|
+A selected shift identifies a branch where the fitted model puts a change
+in the trait optimum. Compare candidate results across criteria and check
+whether the shift remains when taxon sampling or the search cap changes.
+Independent ecological evidence helps evaluate an adaptive explanation.
 
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+Expect the selected model, criterion, and a list of detected shifts. For the
+small example, inspect the selected shift count before interpreting the regime
+estimates.
 
 Troubleshooting
 ---------------

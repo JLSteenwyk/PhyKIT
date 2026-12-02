@@ -31,7 +31,7 @@ sys.path.append(os.path.abspath("./_ext"))
 
 # -- Project information -----------------------------------------------------
 
-project = "phykit"
+project = "PhyKIT"
 copyright = "2020-2026 Jacob L. Steenwyk"
 author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 
@@ -100,7 +100,6 @@ html_theme = "sphinx_rtd_theme" if sphinx_rtd_theme is not None else "alabaster"
 # documentation.
 #
 html_theme_options = {
-    "body_max_width": "900px",
     'logo_only': True,
 } if sphinx_rtd_theme is not None else {}
 html_logo = '_static/img/logo.png'

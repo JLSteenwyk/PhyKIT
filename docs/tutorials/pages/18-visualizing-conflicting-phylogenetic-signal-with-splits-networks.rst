@@ -1,27 +1,33 @@
 .. _tutorial-18:
 .. _tutorial-visualizing-conflicting-phylogenetic-signal-with-splits-networks:
 
-Tutorial 18: Visualizing conflicting phylogenetic signal with splits networks
-=============================================================================
+.. _tutorial-18-visualizing-conflicting-phylogenetic-signal-with-splits-networks:
+
+Tutorial 6: Visualizing conflicting phylogenetic signal with splits networks
+============================================================================
 
 Objectives
 ----------
 
-- Complete the visualizing conflicting phylogenetic signal with splits networks workflow.
-- Interpret the reported values and generated artifacts in their scientific context.
-- Identify the canonical command references for each analysis step.
+Build a consensus splits network from multiple gene trees. Compare how the
+support cutoff changes the splits retained and how conflict appears in the
+network.
 
 Prerequisites and working directory
 -----------------------------------
 
-Install the current PhyKIT release and create a dedicated working directory.
-Download the data linked in this tutorial into that directory before running
-the commands. All paths below are relative to this directory.
+Install :doc:`PhyKIT </getting_started/index>` and create a working directory.
+Save the tutorial files there under the listed names, then run the commands
+from that directory.
 
 .. code-block:: shell
 
-   mkdir phykit-tutorial-18
-   cd phykit-tutorial-18
+   mkdir phykit-tutorial-06
+   cd phykit-tutorial-06
+
+Download these example files into that directory.
+
+- :download:`Four example gene trees </data/consensus_network_tutorial.nwk>`
 
 Related command references
 --------------------------
@@ -36,10 +42,6 @@ conflicting tree topologies. PhyKIT's ``consensus_network`` command
 (aliases: ``consnet``, ``splitnet``, ``splits_network``) extracts
 bipartition splits from gene trees, counts their frequency, and
 optionally visualizes them as a circular splits network.
-
-.. centered::
-   Download test data:
-   :download:`Four example gene trees </data/consensus_network_tutorial.nwk>`
 
 |
 
@@ -135,9 +137,9 @@ prune all trees to their intersection before extracting splits:
 Expected artifacts
 ------------------
 
-Each step identifies its expected terminal output or generated files. Confirm
-that those artifacts exist before continuing to the next step; filenames are
-relative to the tutorial working directory unless an absolute path is shown.
+The plotting step writes ``network.png``. Compare the reported split support
+with the requested threshold. The JSON command exposes the split records for
+further analysis.
 
 Troubleshooting
 ---------------

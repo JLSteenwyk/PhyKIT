@@ -56,6 +56,12 @@ no header. Blank lines and lines beginning with ``#`` are ignored::
 Multi-trait tables
 ------------------
 
+Header layout
+^^^^^^^^^^^^^
+
+A PhyKIT multi-trait table begins with a header row that names the taxon
+column and each trait column.
+
 Regression, ordination, and other multi-trait commands use a header. The first
 column contains taxa and subsequent columns contain named traits::
 

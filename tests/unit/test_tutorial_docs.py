@@ -44,11 +44,17 @@ def test_all_tutorial_downloads_resolve_to_versioned_data():
             assert (DOCS / "data" / filename).is_file(), (page.name, filename)
 
 
-def test_legacy_tutorial_fragments_are_present():
-    content = INDEX.read_text()
-    fragments = re.findall(r'<span id="([a-z0-9-]+)"></span>', content)
-    assert len(fragments) == 22
-    assert len(set(fragments)) == 22
+def test_tutorial_index_lists_every_tutorial_in_sequence():
+    entries = re.findall(
+        r"(?m)^   (\d+)\. ([^\n]+) <pages/([^>]+)>$",
+        INDEX.read_text(),
+    )
+    assert sorted(slug for _, _, slug in entries) == sorted(
+        page.stem for page in TUTORIALS.glob("*.rst")
+    )
+    for position, (number, title, slug) in enumerate(entries, start=1):
+        assert int(number) == position
+        assert f"Tutorial {number}: {title}" in (TUTORIALS / f"{slug}.rst").read_text().splitlines()
 
 
 def test_commands_and_expected_output_use_separate_blocks():
