@@ -1,6 +1,6 @@
 # PhyKIT complete documentation corpus
 
-Version: 2.11.0
+Version: 2.12.0
 Generated from canonical documentation and live command parsers.
 
 ## Source: getting_started/index.rst
