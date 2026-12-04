@@ -39,7 +39,7 @@ Brownian motion rate): ``rate = (child_val - parent_val)^2 / branch_length``.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (two-column: taxon<tab>value with no header; or multi-column with header when --trait is used) |br|
+*-d/--trait-data*: tab-delimited trait file (two-column: taxon<tab>value with no header; or multi-column with header when --trait is used) |br|
 *-o/--output*: output plot file path (required) |br|
 *--trait*: column name to use from a multi-column trait file (if omitted, two-column format is expected) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|

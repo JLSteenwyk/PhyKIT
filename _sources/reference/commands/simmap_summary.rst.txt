@@ -67,7 +67,7 @@ dominant state.*
 
 Options: |br|
 *-t/--tree*: phylogenetic tree file (required) |br|
-*-d/--trait_data*: tab-delimited trait file with header row (required) |br|
+*-d/--trait-data*: tab-delimited trait file with header row (required) |br|
 *-c/--trait*: column name for the discrete character trait (required) |br|
 *-m/--model*: substitution model — ``ER`` (equal rates, default), ``SYM`` (symmetric), or ``ARD`` (all rates different) |br|
 *-n/--nsim*: number of stochastic maps to simulate (default: 100) |br|

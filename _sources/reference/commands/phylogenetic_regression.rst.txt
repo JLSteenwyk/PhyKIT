@@ -64,7 +64,7 @@ decimal places for both simple and multiple regression.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *-y/--response*: response (dependent) variable column name |br|
 *-x/--predictors*: one or more predictor column names |br|
 *-m/--method*: method to use: BM or lambda (default: BM) |br|

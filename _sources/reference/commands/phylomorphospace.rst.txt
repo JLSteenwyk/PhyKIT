@@ -57,7 +57,7 @@ are omitted, the first two columns are selected automatically.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *--trait-x*: column name for x-axis trait |br|
 *--trait-y*: column name for y-axis trait |br|
 *--color-by*: color tip points by a trait; specify a column name from the multi-trait file or a separate tab-delimited file (taxon<tab>value) for continuous or discrete coloring |br|

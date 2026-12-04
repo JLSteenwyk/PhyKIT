@@ -42,7 +42,7 @@ The algorithm:
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *--criterion*: model selection criterion: pBIC (default), BIC, or AICc |br|
 *--max-shifts*: maximum number of shifts to consider (default: n/2) |br|
 *--json*: optional argument to print results as JSON

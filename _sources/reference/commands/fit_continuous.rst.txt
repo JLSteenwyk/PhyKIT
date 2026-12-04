@@ -47,7 +47,7 @@ as the reference (R² = 0).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *--models*: comma-separated list of models to fit (default: all 7) |br|
 *-g/--gene-trees*: optional multi-Newick file of gene trees; when provided, uses a discordance-aware VCV (genome-wide average) instead of the species-tree VCV |br|
 *--json*: optional argument to print results as JSON

@@ -42,7 +42,7 @@ Biology (2011), doi: 10.1371/journal.pbio.1000602.
 
 .. code-block:: shell
 
-   phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <path>]
+   phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <path>]
        [--fig-width <float>] [--fig-height <float>] [--dpi <int>] [--no-title] [--title <str>]
        [--legend-position <str>] [--ylabel-fontsize <float>] [--xlabel-fontsize <float>]
        [--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
@@ -50,7 +50,7 @@ Biology (2011), doi: 10.1371/journal.pbio.1000602.
 Options: |br|
 *-a/--alignment*: an alignment file |br|
 *-t/--tree*: a tree file |br|
-*-e/--exclude_gaps*: if a site has a gap, ignore it |br|
+*-e/--exclude-gaps*: if a site has a gap, ignore it |br|
 *-v/--verbose*: print out patristic distances and uncorrected |br|
 distances used to determine saturation |br|
 *--plot*: save a saturation scatter plot with fitted slope through origin |br|

@@ -38,7 +38,7 @@ geiger package.
 
 Options: |br|
 *-t/--tree*: tree file (required) |br|
-*-d/--trait_data*: trait data file in TSV format (required) |br|
+*-d/--trait-data*: trait data file in TSV format (required) |br|
 *-c/--trait*: column name for the discrete trait in the data file (required) |br|
 *--models*: comma-separated list of models to fit (default: ``ER,SYM,ARD``) |br|
 *--json*: optional argument to print results as JSON

@@ -6,6 +6,14 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**Unreleased**:
+
+* All multi-word options now use hyphens: ``--trait-data``,
+  ``--regime-data``, ``--exclude-gaps``, ``--max-gap``, ``--min-occupancy``,
+  ``--max-entropy``, ``--alignment-list``, and ``--clipkit-log-file``. The
+  underscore spellings (for example, ``--trait_data``) are still accepted, so
+  existing commands and scripts keep working.
+
 **2.11.0**:
 
 * ``thread_dna`` no longer prints a ``BrokenPipeError`` traceback when its

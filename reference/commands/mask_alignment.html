@@ -190,7 +190,7 @@
 <h2>Runtime interface<a class="headerlink" href="#runtime-interface" title="Link to this heading"></a></h2>
 <section id="synopsis">
 <h3>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit mask_alignment &lt;alignment&gt; [--max_gap &lt;max_gap&gt;] [--min_occupancy &lt;min_occupancy&gt;] [--max_entropy &lt;max_entropy&gt;] [--json]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit mask_alignment &lt;alignment&gt; [--max-gap &lt;max_gap&gt;] [--min-occupancy &lt;min_occupancy&gt;] [--max-entropy &lt;max_entropy&gt;] [--json]
 </pre></div>
 </div>
 </section>
@@ -221,19 +221,19 @@ source for accepted spellings, required arguments, types, defaults, and choices.
 <td><p>required</p></td>
 <td><p>any</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-g,</span> <span class="pre">--max_gap</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-g,</span> <span class="pre">--max-gap</span></code></p></td>
 <td><p>false</p></td>
 <td><p>float</p></td>
 <td><p>1.0</p></td>
 <td><p>any</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o,</span> <span class="pre">--min_occupancy</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o,</span> <span class="pre">--min-occupancy</span></code></p></td>
 <td><p>false</p></td>
 <td><p>float</p></td>
 <td><p>0.0</p></td>
 <td><p>any</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e,</span> <span class="pre">--max_entropy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e,</span> <span class="pre">--max-entropy</span></code></p></td>
 <td><p>false</p></td>
 <td><p>float</p></td>
 <td><p>none</p></td>
@@ -259,14 +259,14 @@ validation and scientific limitations are described in the guidance below.</p>
 <p>Mask alignment sites based on threshold criteria.</p>
 <p>Sites are retained when they pass all active thresholds:
 maximum gap fraction, minimum occupancy, and maximum site entropy.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>mask_alignment<span class="w"> </span>&lt;alignment&gt;<span class="w"> </span><span class="o">[</span>-g/--max_gap<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o/--min_occupancy<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-e/--max_entropy<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>--json<span class="o">]</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>mask_alignment<span class="w"> </span>&lt;alignment&gt;<span class="w"> </span><span class="o">[</span>-g/--max-gap<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o/--min-occupancy<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-e/--max-entropy<span class="w"> </span>&lt;float&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>--json<span class="o">]</span>
 </pre></div>
 </div>
 <p>Options: <br />
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br />
-<em>-g/--max_gap</em>: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) <br />
-<em>-o/--min_occupancy</em>: minimum required occupancy at a site (default: 0.0) <br />
-<em>-e/--max_entropy</em>: maximum allowed site entropy (default: no filter) <br />
+<em>-g/--max-gap</em>: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) <br />
+<em>-o/--min-occupancy</em>: minimum required occupancy at a site (default: 0.0) <br />
+<em>-e/--max-entropy</em>: maximum allowed site entropy (default: no filter) <br />
 <em>--json</em>: optional argument to print results as JSON</p>
 </section>
 </section>

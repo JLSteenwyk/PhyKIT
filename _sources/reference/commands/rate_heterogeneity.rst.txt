@@ -52,8 +52,8 @@ number of tips per regime.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
-*-r/--regime_data*: tab-delimited regime file (taxon<tab>regime_label) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
+*-r/--regime-data*: tab-delimited regime file (taxon<tab>regime_label) |br|
 *-n/--nsim*: number of parametric bootstrap simulations (default: 0) |br|
 *--seed*: random seed for reproducibility |br|
 *--plot*: output plot file path for phylogram with colored branches |br|

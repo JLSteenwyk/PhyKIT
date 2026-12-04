@@ -62,7 +62,7 @@ specifies which column to use.
 
 Options: |br|
 *-t/--tree*: a phylogenetic tree file |br|
-*-d/--trait_data*: trait data file (two-column or multi-trait with header) |br|
+*-d/--trait-data*: trait data file (two-column or multi-trait with header) |br|
 *-c/--trait*: trait column name (required for multi-trait files) |br|
 *--type*: trait type: ``continuous`` or ``discrete`` (default: ``continuous``) |br|
 *-m/--method*: method to use: ``fast`` or ``ml`` (continuous only; default: ``fast``) |br|
