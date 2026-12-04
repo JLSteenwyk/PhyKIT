@@ -49,7 +49,6 @@ should be provided in the -p/--protein argument.
 Options: |br|
 *-p/--protein*: protein alignment file |br|
 *-n/--nucleotide*: nucleotide sequence file |br|
-*-c/--clipkit-log-file*: ClipKIT output log file. The legacy
-``--clipkit_log_file`` spelling is also accepted. |br|
+*-c/--clipkit-log-file*: ClipKIT output log file |br|
 *-s/--stop*: if used, stop codons will be removed from the output |br|
 *--json*: optional argument to print results as JSON

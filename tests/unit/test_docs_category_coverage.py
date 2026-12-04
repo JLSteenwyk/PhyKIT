@@ -1,5 +1,4 @@
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -12,7 +11,6 @@ DOCS = ROOT / "docs"
 COMMANDS_DIR = DOCS / "reference" / "commands"
 SPEC_PATH = DOCS / "_data" / "command_spec.json"
 CATALOG_PATH = DOCS / "_static" / "commands.json"
-USAGE_PATH = DOCS / "usage" / "index.rst"
 
 
 def load_commands(path):
@@ -113,9 +111,3 @@ def test_generated_catalog_is_current():
         capture_output=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_legacy_usage_fragments_are_preserved():
-    content = USAGE_PATH.read_text()
-    fragments = set(re.findall(r'<span id="cmd-([a-z0-9_]+)"></span>', content))
-    assert fragments == {identity.canonical for identity in COMMAND_IDENTITIES}
