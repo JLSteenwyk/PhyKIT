@@ -13,6 +13,9 @@ Major changes to PhyKIT are summarized here.
   ``--max-entropy``, ``--alignment-list``, and ``--clipkit-log-file``. The
   underscore spellings (for example, ``--trait_data``) are still accepted, so
   existing commands and scripts keep working.
+* ``create_concatenation_matrix`` no longer prints a ``BrokenPipeError``
+  traceback when its output is piped to a command that stops reading early,
+  such as ``head``, and it still writes its output files.
 
 **2.11.0**:
 

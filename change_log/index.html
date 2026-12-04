@@ -141,6 +141,9 @@
 <code class="docutils literal notranslate"><span class="pre">--max-entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">--alignment-list</span></code>, and <code class="docutils literal notranslate"><span class="pre">--clipkit-log-file</span></code>. The
 underscore spellings (for example, <code class="docutils literal notranslate"><span class="pre">--trait_data</span></code>) are still accepted, so
 existing commands and scripts keep working.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">create_concatenation_matrix</span></code> no longer prints a <code class="docutils literal notranslate"><span class="pre">BrokenPipeError</span></code>
+traceback when its output is piped to a command that stops reading early,
+such as <code class="docutils literal notranslate"><span class="pre">head</span></code>, and it still writes its output files.</p></li>
 </ul>
 <p><strong>2.11.0</strong>:</p>
 <ul class="simple">
