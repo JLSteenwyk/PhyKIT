@@ -355,8 +355,8 @@ Add the global ``--threads N`` option to any command, or set the
 
 The limit caps the worker processes PhyKIT starts and the threads used by
 numeric libraries (BLAS/OpenMP via NumPy and SciPy, numba). It also sets
-``OMP_NUM_THREADS`` and related variables, so setting ``OMP_NUM_THREADS`` alone
-is no longer necessary. See :doc:`Usage </usage/index>` for details.
+``OMP_NUM_THREADS`` and related variables, so there is no need to set them
+separately. See :doc:`Usage </usage/index>` for details.
 
 How do I make an analysis reproducible?
 ---------------------------------------
@@ -2840,8 +2840,8 @@ PhyKIT will output three files:
 		[--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
 
 Options: |br|
-*-a/--alignment*: alignment list file. ``--alignment-list`` and the legacy
-``--alignment_list`` spelling are also accepted. The file should contain a single column list of alignment
+*-a/--alignment*: alignment list file (``--alignment-list`` is also accepted).
+The file should contain a single column list of alignment
 sequence files to concatenate into a single matrix. Provide path to files relative to
 working directory or provide absolute path. |br|
 *-p/--prefix*: prefix of output files |br|
@@ -10115,8 +10115,7 @@ should be provided in the -p/--protein argument.
 Options: |br|
 *-p/--protein*: protein alignment file |br|
 *-n/--nucleotide*: nucleotide sequence file |br|
-*-c/--clipkit-log-file*: ClipKIT output log file. The legacy
-``--clipkit_log_file`` spelling is also accepted. |br|
+*-c/--clipkit-log-file*: ClipKIT output log file |br|
 *-s/--stop*: if used, stop codons will be removed from the output |br|
 *--json*: optional argument to print results as JSON
 

@@ -47,8 +47,8 @@ Add the global ``--threads N`` option to any command, or set the
 
 The limit caps the worker processes PhyKIT starts and the threads used by
 numeric libraries (BLAS/OpenMP via NumPy and SciPy, numba). It also sets
-``OMP_NUM_THREADS`` and related variables, so setting ``OMP_NUM_THREADS`` alone
-is no longer necessary. See :doc:`Usage </usage/index>` for details.
+``OMP_NUM_THREADS`` and related variables, so there is no need to set them
+separately. See :doc:`Usage </usage/index>` for details.
 
 How do I make an analysis reproducible?
 ---------------------------------------

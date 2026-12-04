@@ -46,8 +46,8 @@ PhyKIT will output three files:
 		[--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
 
 Options: |br|
-*-a/--alignment*: alignment list file. ``--alignment-list`` and the legacy
-``--alignment_list`` spelling are also accepted. The file should contain a single column list of alignment
+*-a/--alignment*: alignment list file (``--alignment-list`` is also accepted).
+The file should contain a single column list of alignment
 sequence files to concatenate into a single matrix. Provide path to files relative to
 working directory or provide absolute path. |br|
 *-p/--prefix*: prefix of output files |br|
