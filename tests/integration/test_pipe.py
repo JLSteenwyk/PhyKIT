@@ -54,6 +54,26 @@ class TestBrokenPipeError:
         )
 
     @pytest.mark.slow
+    def test_create_concatenation_matrix_writes_outputs_when_stdout_closed_early(
+        self, tmp_path
+    ):
+        # Close the pipe before the start message is printed; the command must
+        # still write its output files and exit without a traceback.
+        prefix = tmp_path / "concatenated"
+        self._close_producer_stdout(
+            [
+                "create_concatenation_matrix",
+                "-a",
+                "./tests/sample_files/alignment_list_for_create_concat_matrix.txt",
+                "-p",
+                str(prefix),
+            ],
+            0,
+        )
+        for suffix in (".fa", ".partition", ".occupancy"):
+            assert (tmp_path / f"concatenated{suffix}").stat().st_size > 0
+
+    @pytest.mark.slow
     @pytest.mark.parametrize(
         ("command", "lines_to_read"),
         [

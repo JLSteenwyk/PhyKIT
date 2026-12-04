@@ -15,6 +15,18 @@ from ...errors import PhykitUserError
 from ...helpers._lazy_numpy import LazyNumpy as _LazyNumpy
 
 
+def _print_progress(text: str) -> None:
+    """Print a progress message; if stdout is closed, keep writing output files."""
+    try:
+        print(text)
+    except BrokenPipeError:
+        # The reader (for example, `head`) has exited. Send any further output to
+        # /dev/null so later prints and the flush at exit do not fail.
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        os.close(devnull)
+
+
 _OCCUPANCY_INVALID_CHARS = {"-", "?", "*", "X", "x", "N", "n"}
 _OCCUPANCY_INVALID_BYTES = b"-?*XxNn"
 _OCCUPANCY_STATE_LOOKUP = None
@@ -499,7 +511,7 @@ class CreateConcatenationMatrix(Alignment):
             Concatenated fasta output: {fasta_output}
             Occupancy report: {file_occupancy}
         """)
-        print(start_message)
+        _print_progress(start_message)
 
     def get_list_of_taxa_and_records(
         self, alignment_path: str
@@ -994,7 +1006,7 @@ class CreateConcatenationMatrix(Alignment):
                         f"{info['effective_occupancy']}"
                         for info in excluded_taxa_info
                     )
-                    print("\n".join(threshold_lines))
+                    _print_progress("\n".join(threshold_lines))
 
         # Write output files
         self.fasta_file_write(fasta_output, concatenated_seqs)
@@ -1030,9 +1042,6 @@ class CreateConcatenationMatrix(Alignment):
                 payload["output_files"]["occupancy_plot"] = plot_output
             print_json(payload)
         else:
-            try:
-                if self.plot_occupancy:
-                    print(f"Occupancy plot output: {plot_output}")
-                print("Complete!\n")
-            except BrokenPipeError:
-                pass
+            if self.plot_occupancy:
+                _print_progress(f"Occupancy plot output: {plot_output}")
+            _print_progress("Complete!\n")
