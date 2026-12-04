@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit independent_contrasts --tree <tree> --trait_data <trait_data> [--json]
+   phykit independent_contrasts --tree <tree> --trait-data <trait_data> [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

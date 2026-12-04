@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit ou_shift_detection --tree <tree> --trait_data <trait_data> [--criterion <criterion>] [--max-shifts <max_shifts>] [--json]
+   phykit ou_shift_detection --tree <tree> --trait-data <trait_data> [--criterion <criterion>] [--max-shifts <max_shifts>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

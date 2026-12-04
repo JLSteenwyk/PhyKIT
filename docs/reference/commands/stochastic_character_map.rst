@@ -64,7 +64,7 @@ nesting) are verified.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file with header row |br|
+*-d/--trait-data*: tab-delimited trait file with header row |br|
 *-c/--trait*: column name for discrete character trait |br|
 *-m/--model*: substitution model: ER, SYM, or ARD (default: ER) |br|
 *-n/--nsim*: number of stochastic mapping simulations (default: 100) |br|

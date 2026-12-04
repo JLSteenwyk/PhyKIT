@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit ouwie --tree <tree> --trait_data <trait_data> --regime_data <regime_data> [--models <models>] [--json]
+   phykit ouwie --tree <tree> --trait-data <trait_data> --regime-data <regime_data> [--models <models>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,12 +25,12 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required
      - any
-   * - ``-r, --regime_data``
+   * - ``-r, --regime-data``
      - true
      - str
      - required

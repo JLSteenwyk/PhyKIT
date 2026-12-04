@@ -104,7 +104,7 @@ lambda+corr) within numerical tolerance (1e-4).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *--method*: ordination method: ``pca``, ``tsne``, or ``umap`` (default: pca) |br|
 *--correction*: phylogenetic correction: ``BM`` or ``lambda`` (default: BM) |br|
 *--mode*: PCA mode: ``cov`` or ``corr`` (default: cov; PCA only) |br|

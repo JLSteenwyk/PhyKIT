@@ -75,7 +75,7 @@ and branch length scales. All metrics show Pearson r > 0.999 with phytools.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon_name<tab>trait_value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon_name<tab>trait_value) |br|
 *-m/--method*: method to use: ``blombergs_k`` or ``lambda`` (default: blombergs_k) |br|
 *-p/--permutations*: number of permutations for Blomberg's K (default: 1000) |br|
 *-g/--gene-trees*: optional multi-Newick file of gene trees; when provided, uses a discordance-aware VCV (genome-wide average) instead of the species-tree VCV |br|

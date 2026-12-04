@@ -20,7 +20,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - Type
      - Default
      - Choices
-   * - ``-a, --alignment, --alignment-list, --alignment_list``
+   * - ``-a, --alignment, --alignment-list``
      - false
      - str
      - none

@@ -48,8 +48,8 @@ per-regime σ² values, the average is used.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
-*-r/--regime_data*: tab-delimited regime file (taxon<tab>regime_label) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
+*-r/--regime-data*: tab-delimited regime file (taxon<tab>regime_label) |br|
 *--models*: comma-separated list of models to fit (default: all 7) |br|
 *--json*: optional argument to print results as JSON
 

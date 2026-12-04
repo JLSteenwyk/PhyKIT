@@ -1126,7 +1126,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=False; default=None; choices=None
 - --type: type=str; required=False; default=continuous; choices=['continuous', 'discrete']
 - -m, --method: type=str; required=False; default=fast; choices=['fast', 'ml']
@@ -1218,7 +1218,7 @@ specifies which column to use.
 
 Options: |br|
 *-t/--tree*: a phylogenetic tree file |br|
-*-d/--trait_data*: trait data file (two-column or multi-trait with header) |br|
+*-d/--trait-data*: trait data file (two-column or multi-trait with header) |br|
 *-c/--trait*: trait column name (required for multi-trait files) |br|
 *--type*: trait type: ``continuous`` or ``discrete`` (default: ``continuous``) |br|
 *-m/--method*: method to use: ``fast`` or ``ml`` (continuous only; default: ``fast``) |br|
@@ -2097,7 +2097,7 @@ Categories: Trait evolution
 
 - -t, --tree: type=str; required=True; default=None; choices=None
 - -g, --gene-trees: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=False; default=None; choices=None
 - -m, --method: type=str; required=False; default=weighted; choices=['weighted', 'distribution']
 - --ci: type=boolean; required=False; default=False; choices=None
@@ -2177,7 +2177,7 @@ Two strategies are available:
 Options: |br|
 *-t/--tree*: species tree file |br|
 *-g/--gene-trees*: file with gene trees (multi-Newick, one per line) |br|
-*-d/--trait_data*: trait data file (two-column or multi-trait with header) |br|
+*-d/--trait-data*: trait data file (two-column or multi-trait with header) |br|
 *-c/--trait*: trait column name (required for multi-trait files) |br|
 *-m/--method*: method to use: ``weighted`` or ``distribution`` (default: ``weighted``) |br|
 *--ci*: include 95% confidence intervals |br|
@@ -2439,7 +2439,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -o, --output: type=str; required=True; default=None; choices=None
 - --fig-width: type=float; required=False; default=None; choices=None
 - --fig-height: type=float; required=False; default=None; choices=None
@@ -2499,7 +2499,7 @@ and mapped onto branches using a color gradient (coolwarm colormap).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *-o/--output*: output plot file path (required) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|
 *--fig-height*: figure height in inches (auto-scaled if omitted) |br|
@@ -2768,7 +2768,7 @@ Categories: Alignment & dataset utilities
 
 ### Runtime arguments
 
-- -a, --alignment, --alignment-list, --alignment_list: type=str; required=False; default=None; choices=None
+- -a, --alignment, --alignment-list: type=str; required=False; default=None; choices=None
 - -p, --prefix: type=str; required=False; default=None; choices=None
 - --threshold: type=float; required=False; default=0; choices=None
 - --plot-occupancy: type=boolean; required=False; default=False; choices=None
@@ -2941,7 +2941,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=True; default=None; choices=None
 - -n, --nsim: type=int; required=False; default=100; choices=None
 - --seed: type=int; required=False; default=None; choices=None
@@ -3005,7 +3005,7 @@ computes the fraction of simulations in each state.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>state) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>state) |br|
 *-c/--trait*: column name of the trait to map |br|
 *-o/--output*: output plot file path (required) |br|
 *-n/--nsim*: number of stochastic mapping simulations (default: 100) |br|
@@ -4142,7 +4142,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - --models: type=str; required=False; default=None; choices=None
 - -g, --gene-trees: type=str; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
@@ -4198,7 +4198,7 @@ as the reference (R² = 0).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *--models*: comma-separated list of models to fit (default: all 7) |br|
 *-g/--gene-trees*: optional multi-Newick file of gene trees; when provided, uses a discordance-aware VCV (genome-wide average) instead of the species-tree VCV |br|
 *--json*: optional argument to print results as JSON
@@ -4232,7 +4232,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=True; default=None; choices=None
 - --models: type=str; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
@@ -4279,7 +4279,7 @@ geiger package.
 
 Options: |br|
 *-t/--tree*: tree file (required) |br|
-*-d/--trait_data*: trait data file in TSV format (required) |br|
+*-d/--trait-data*: trait data file in TSV format (required) |br|
 *-c/--trait*: column name for the discrete trait in the data file (required) |br|
 *--models*: comma-separated list of models to fit (default: ``ER,SYM,ARD``) |br|
 *--json*: optional argument to print results as JSON
@@ -4640,7 +4640,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
 
 ### Canonical guidance
@@ -4684,7 +4684,7 @@ matches R exactly.
 
 Options: |br|
 *-t/--tree*: tree file (required) |br|
-*-d/--trait_data*: trait data file, two columns: taxon<tab>value (required) |br|
+*-d/--trait-data*: trait data file, two columns: taxon<tab>value (required) |br|
 *--json*: optional argument to print results as JSON
 
 **R validation:** Validated against ``ape`` in R
@@ -5194,9 +5194,9 @@ Categories: Alignment & dataset utilities
 ### Runtime arguments
 
 - alignment: type=str; required=True; default=None; choices=None
-- -g, --max_gap: type=float; required=False; default=1.0; choices=None
-- -o, --min_occupancy: type=float; required=False; default=0.0; choices=None
-- -e, --max_entropy: type=float; required=False; default=None; choices=None
+- -g, --max-gap: type=float; required=False; default=1.0; choices=None
+- -o, --min-occupancy: type=float; required=False; default=0.0; choices=None
+- -e, --max-entropy: type=float; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
 
 ### Canonical guidance
@@ -5233,13 +5233,13 @@ maximum gap fraction, minimum occupancy, and maximum site entropy.
 
 .. code-block:: shell
 
-	phykit mask_alignment <alignment> [-g/--max_gap <float>] [-o/--min_occupancy <float>] [-e/--max_entropy <float>] [--json]
+	phykit mask_alignment <alignment> [-g/--max-gap <float>] [-o/--min-occupancy <float>] [-e/--max-entropy <float>] [--json]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
-*-g/--max_gap*: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) |br|
-*-o/--min_occupancy*: minimum required occupancy at a site (default: 0.0) |br|
-*-e/--max_entropy*: maximum allowed site entropy (default: no filter) |br|
+*-g/--max-gap*: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) |br|
+*-o/--min-occupancy*: minimum required occupancy at a site (default: 0.0) |br|
+*-e/--max-entropy*: maximum allowed site entropy (default: no filter) |br|
 *--json*: optional argument to print results as JSON
 
 ## monophyly_check
@@ -5891,7 +5891,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - --criterion: type=str; required=False; default=pBIC; choices=None
 - --max-shifts: type=int; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
@@ -5942,7 +5942,7 @@ The algorithm:
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *--criterion*: model selection criterion: pBIC (default), BIC, or AICc |br|
 *--max-shifts*: maximum number of shifts to consider (default: n/2) |br|
 *--json*: optional argument to print results as JSON
@@ -6013,8 +6013,8 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
-- -r, --regime_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
+- -r, --regime-data: type=str; required=True; default=None; choices=None
 - --models: type=str; required=False; default=None; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
 
@@ -6070,8 +6070,8 @@ per-regime σ² values, the average is used.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
-*-r/--regime_data*: tab-delimited regime file (taxon<tab>regime_label) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
+*-r/--regime-data*: tab-delimited regime file (taxon<tab>regime_label) |br|
 *--models*: comma-separated list of models to fit (default: all 7) |br|
 *--json*: optional argument to print results as JSON
 
@@ -6138,7 +6138,7 @@ Categories: Alignment quality & statistics
 
 - alignment: type=str; required=True; default=None; choices=None
 - -v, --verbose: type=boolean; required=False; default=False; choices=None
-- -e, --exclude_gaps: type=boolean; required=False; default=False; choices=None
+- -e, --exclude-gaps: type=boolean; required=False; default=False; choices=None
 - --plot: type=boolean; required=False; default=False; choices=None
 - --plot-output: type=str; required=False; default=pairwise_identity_heatmap.png; choices=None
 - --fig-width: type=float; required=False; default=None; choices=None
@@ -6207,7 +6207,7 @@ Genome Biology and Evolution (2017), doi: 10.1093/gbe/evx147.
 
 .. code-block:: shell
 
-	phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <file>]
+	phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <file>]
 		[--fig-width <float>] [--fig-height <float>] [--dpi <int>] [--no-title] [--title <str>]
 		[--legend-position <str>] [--ylabel-fontsize <float>] [--xlabel-fontsize <float>]
 		[--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
@@ -6215,7 +6215,7 @@ Genome Biology and Evolution (2017), doi: 10.1093/gbe/evx147.
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
 *-v/--verbose*: optional argument to print identity per pair |br|
-*-e/--exclude_gaps*: if a site has a gap, ignore it |br|
+*-e/--exclude-gaps*: if a site has a gap, ignore it |br|
 *--plot*: save a clustered pairwise-identity heatmap |br|
 *--plot-output*: output path for heatmap (default: pairwise_identity_heatmap.png) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|
@@ -6428,7 +6428,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -o, --output: type=str; required=True; default=None; choices=None
 - --fig-width: type=float; required=False; default=None; choices=None
 - --fig-height: type=float; required=False; default=None; choices=None
@@ -6488,7 +6488,7 @@ Ancestral states are reconstructed via maximum-likelihood.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *-o/--output*: output plot file path (required) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|
 *--fig-height*: figure height in inches (auto-scaled if omitted) |br|
@@ -7147,7 +7147,7 @@ Categories: Phylogenetic comparative methods
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -y, --response: type=str; required=True; default=None; choices=None
 - -x, --predictors: type=str; required=True; default=None; choices=None
 - --family: type=str; required=True; default=None; choices=['binomial', 'poisson']
@@ -7212,7 +7212,7 @@ full vs. intercept-only model log-likelihoods).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *-y/--response*: response (dependent) variable column name |br|
 *-x/--predictors*: one or more predictor column names |br|
 *--family*: distribution family: binomial or poisson |br|
@@ -7235,7 +7235,7 @@ Categories: Phylogenetic comparative methods
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - --method: type=str; required=False; default=pca; choices=['pca', 'tsne', 'umap']
 - --correction: type=str; required=False; default=BM; choices=['BM', 'lambda']
 - --mode: type=str; required=False; default=cov; choices=['cov', 'corr']
@@ -7376,7 +7376,7 @@ lambda+corr) within numerical tolerance (1e-4).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *--method*: ordination method: ``pca``, ``tsne``, or ``umap`` (default: pca) |br|
 *--correction*: phylogenetic correction: ``BM`` or ``lambda`` (default: BM) |br|
 *--mode*: PCA mode: ``cov`` or ``corr`` (default: cov; PCA only) |br|
@@ -7419,7 +7419,7 @@ Categories: Phylogenetic comparative methods
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -y, --response: type=str; required=True; default=None; choices=None
 - -x, --predictors: type=str; required=True; default=None; choices=None
 - -m, --method: type=str; required=False; default=BM; choices=['BM', 'lambda']
@@ -7494,7 +7494,7 @@ decimal places for both simple and multiple regression.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *-y/--response*: response (dependent) variable column name |br|
 *-x/--predictors*: one or more predictor column names |br|
 *-m/--method*: method to use: BM or lambda (default: BM) |br|
@@ -7514,7 +7514,7 @@ Categories: Phylogenetic signal
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -m, --method: type=str; required=False; default=blombergs_k; choices=['blombergs_k', 'lambda']
 - -p, --permutations: type=int; required=False; default=1000; choices=None
 - -g, --gene-trees: type=str; required=False; default=None; choices=None
@@ -7600,7 +7600,7 @@ and branch length scales. All metrics show Pearson r > 0.999 with phytools.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon_name<tab>trait_value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon_name<tab>trait_value) |br|
 *-m/--method*: method to use: ``blombergs_k`` or ``lambda`` (default: blombergs_k) |br|
 *-p/--permutations*: number of permutations for Blomberg's K (default: 1000) |br|
 *-g/--gene-trees*: optional multi-Newick file of gene trees; when provided, uses a discordance-aware VCV (genome-wide average) instead of the species-tree VCV |br|
@@ -7620,7 +7620,7 @@ Categories: Phylogenetic comparative methods
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - --trait-x: type=str; required=False; default=None; choices=None
 - --trait-y: type=str; required=False; default=None; choices=None
 - --color-by: type=str; required=False; default=None; choices=None
@@ -7703,7 +7703,7 @@ are omitted, the first two columns are selected automatically.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *--trait-x*: column name for x-axis trait |br|
 *--trait-y*: column name for y-axis trait |br|
 *--color-by*: color tip points by a trait; specify a column name from the multi-trait file or a separate tab-delimited file (taxon<tab>value) for continuous or discrete coloring |br|
@@ -8473,8 +8473,8 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
-- -r, --regime_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
+- -r, --regime-data: type=str; required=True; default=None; choices=None
 - -n, --nsim: type=int; required=False; default=0; choices=None
 - --seed: type=int; required=False; default=None; choices=None
 - --plot: type=str; required=False; default=None; choices=None
@@ -8551,8 +8551,8 @@ number of tips per regime.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
-*-r/--regime_data*: tab-delimited regime file (taxon<tab>regime_label) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
+*-r/--regime-data*: tab-delimited regime file (taxon<tab>regime_label) |br|
 *-n/--nsim*: number of parametric bootstrap simulations (default: 0) |br|
 *--seed*: random seed for reproducibility |br|
 *--plot*: output plot file path for phylogram with colored branches |br|
@@ -9142,7 +9142,7 @@ Categories: Saturation & model adequacy
 - -a, --alignment: type=str; required=True; default=None; choices=None
 - -t, --tree: type=str; required=True; default=None; choices=None
 - -v, --verbose: type=boolean; required=False; default=False; choices=None
-- -e, --exclude_gaps: type=boolean; required=False; default=False; choices=None
+- -e, --exclude-gaps: type=boolean; required=False; default=False; choices=None
 - --plot: type=boolean; required=False; default=False; choices=None
 - --plot-output: type=str; required=False; default=saturation_plot.png; choices=None
 - --fig-width: type=float; required=False; default=None; choices=None
@@ -9208,7 +9208,7 @@ Biology (2011), doi: 10.1371/journal.pbio.1000602.
 
 .. code-block:: shell
 
-   phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <path>]
+   phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <path>]
        [--fig-width <float>] [--fig-height <float>] [--dpi <int>] [--no-title] [--title <str>]
        [--legend-position <str>] [--ylabel-fontsize <float>] [--xlabel-fontsize <float>]
        [--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
@@ -9216,7 +9216,7 @@ Biology (2011), doi: 10.1371/journal.pbio.1000602.
 Options: |br|
 *-a/--alignment*: an alignment file |br|
 *-t/--tree*: a tree file |br|
-*-e/--exclude_gaps*: if a site has a gap, ignore it |br|
+*-e/--exclude-gaps*: if a site has a gap, ignore it |br|
 *-v/--verbose*: print out patristic distances and uncorrected |br|
 distances used to determine saturation |br|
 *--plot*: save a saturation scatter plot with fitted slope through origin |br|
@@ -9248,7 +9248,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=True; default=None; choices=None
 - -m, --model: type=str; required=False; default=ER; choices=None
 - -n, --nsim: type=int; required=False; default=100; choices=None
@@ -9343,7 +9343,7 @@ dominant state.*
 
 Options: |br|
 *-t/--tree*: phylogenetic tree file (required) |br|
-*-d/--trait_data*: tab-delimited trait file with header row (required) |br|
+*-d/--trait-data*: tab-delimited trait file with header row (required) |br|
 *-c/--trait*: column name for the discrete character trait (required) |br|
 *-m/--model*: substitution model — ``ER`` (equal rates, default), ``SYM`` (symmetric), or ``ARD`` (all rates different) |br|
 *-n/--nsim*: number of stochastic maps to simulate (default: 100) |br|
@@ -9693,7 +9693,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -c, --trait: type=str; required=True; default=None; choices=None
 - -m, --model: type=str; required=False; default=ER; choices=['ER', 'SYM', 'ARD']
 - -n, --nsim: type=int; required=False; default=100; choices=None
@@ -9784,7 +9784,7 @@ nesting) are verified.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file with header row |br|
+*-d/--trait-data*: tab-delimited trait file with header row |br|
 *-c/--trait*: column name for discrete character trait |br|
 *-m/--model*: substitution model: ER, SYM, or ARD (default: ER) |br|
 *-n/--nsim*: number of stochastic mapping simulations (default: 100) |br|
@@ -10058,7 +10058,7 @@ Categories: Alignment & dataset utilities
 
 - -p, --protein: type=str; required=False; default=None; choices=None
 - -n, --nucleotide: type=str; required=False; default=None; choices=None
-- -c, --clipkit-log-file, --clipkit_log_file: type=str; required=False; default=None; choices=None
+- -c, --clipkit-log-file: type=str; required=False; default=None; choices=None
 - -s, --stop: type=str2bool; required=False; default=True; choices=None
 - --json: type=boolean; required=False; default=False; choices=None
 
@@ -11265,7 +11265,7 @@ Categories: Trait evolution
 ### Runtime arguments
 
 - -t, --tree: type=str; required=True; default=None; choices=None
-- -d, --trait_data: type=str; required=True; default=None; choices=None
+- -d, --trait-data: type=str; required=True; default=None; choices=None
 - -o, --output: type=str; required=True; default=None; choices=None
 - --trait: type=str; required=False; default=None; choices=None
 - --fig-width: type=float; required=False; default=None; choices=None
@@ -11328,7 +11328,7 @@ Brownian motion rate): ``rate = (child_val - parent_val)^2 / branch_length``.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (two-column: taxon<tab>value with no header; or multi-column with header when --trait is used) |br|
+*-d/--trait-data*: tab-delimited trait file (two-column: taxon<tab>value with no header; or multi-column with header when --trait is used) |br|
 *-o/--output*: output plot file path (required) |br|
 *--trait*: column name to use from a multi-column trait file (if omitted, two-column format is expected) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|

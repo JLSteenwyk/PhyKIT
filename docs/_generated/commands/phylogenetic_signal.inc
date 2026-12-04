@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit phylogenetic_signal --tree <tree> --trait_data <trait_data> [--method <method>] [--permutations <permutations>] [--gene-trees <gene_trees>] [--multivariate] [--json]
+   phykit phylogenetic_signal --tree <tree> --trait-data <trait_data> [--method <method>] [--permutations <permutations>] [--gene-trees <gene_trees>] [--multivariate] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

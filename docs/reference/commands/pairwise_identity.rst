@@ -45,7 +45,7 @@ Genome Biology and Evolution (2017), doi: 10.1093/gbe/evx147.
 
 .. code-block:: shell
 
-	phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <file>]
+	phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <file>]
 		[--fig-width <float>] [--fig-height <float>] [--dpi <int>] [--no-title] [--title <str>]
 		[--legend-position <str>] [--ylabel-fontsize <float>] [--xlabel-fontsize <float>]
 		[--title-fontsize <float>] [--axis-fontsize <float>] [--colors <str>] [--ladderize] [--cladogram] [--circular] [--color-file <file>] [--json]
@@ -53,7 +53,7 @@ Genome Biology and Evolution (2017), doi: 10.1093/gbe/evx147.
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
 *-v/--verbose*: optional argument to print identity per pair |br|
-*-e/--exclude_gaps*: if a site has a gap, ignore it |br|
+*-e/--exclude-gaps*: if a site has a gap, ignore it |br|
 *--plot*: save a clustered pairwise-identity heatmap |br|
 *--plot-output*: output path for heatmap (default: pairwise_identity_heatmap.png) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|

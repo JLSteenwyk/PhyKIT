@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit phylogenetic_glm --tree <tree> --trait_data <trait_data> --response <response> --predictors <predictors> --family <family> [--method <method>] [--btol <btol>] [--log-alpha-bound <log_alpha_bound>] [--gene-trees <gene_trees>] [--json]
+   phykit phylogenetic_glm --tree <tree> --trait-data <trait_data> --response <response> --predictors <predictors> --family <family> [--method <method>] [--btol <btol>] [--log-alpha-bound <log_alpha_bound>] [--gene-trees <gene_trees>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

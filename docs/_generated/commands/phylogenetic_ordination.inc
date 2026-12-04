@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit phylogenetic_ordination --tree <tree> --trait_data <trait_data> [--method <method>] [--correction <correction>] [--mode <mode>] [--n-components <n_components>] [--perplexity <perplexity>] [--n-neighbors <n_neighbors>] [--min-dist <min_dist>] [--seed <seed>] [--plot] [--plot-tree] [--no-plot-tree] [--color-by <color_by>] [--tree-color-by <tree_color_by>] [--plot-output <plot_output>] [--gene-trees <gene_trees>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
+   phykit phylogenetic_ordination --tree <tree> --trait-data <trait_data> [--method <method>] [--correction <correction>] [--mode <mode>] [--n-components <n_components>] [--perplexity <perplexity>] [--n-neighbors <n_neighbors>] [--min-dist <min_dist>] [--seed <seed>] [--plot] [--plot-tree] [--no-plot-tree] [--color-by <color_by>] [--tree-color-by <tree_color_by>] [--plot-output <plot_output>] [--gene-trees <gene_trees>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

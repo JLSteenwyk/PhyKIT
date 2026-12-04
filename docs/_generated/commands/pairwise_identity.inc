@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit pairwise_identity <alignment> [--verbose] [--exclude_gaps] [--plot] [--plot-output <plot_output>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
+   phykit pairwise_identity <alignment> [--verbose] [--exclude-gaps] [--plot] [--plot-output <plot_output>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -30,7 +30,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - boolean
      - false
      - any
-   * - ``-e, --exclude_gaps``
+   * - ``-e, --exclude-gaps``
      - false
      - boolean
      - false

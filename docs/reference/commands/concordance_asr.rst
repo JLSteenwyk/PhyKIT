@@ -52,7 +52,7 @@ Two strategies are available:
 Options: |br|
 *-t/--tree*: species tree file |br|
 *-g/--gene-trees*: file with gene trees (multi-Newick, one per line) |br|
-*-d/--trait_data*: trait data file (two-column or multi-trait with header) |br|
+*-d/--trait-data*: trait data file (two-column or multi-trait with header) |br|
 *-c/--trait*: trait column name (required for multi-trait files) |br|
 *-m/--method*: method to use: ``weighted`` or ``distribution`` (default: ``weighted``) |br|
 *--ci*: include 95% confidence intervals |br|

@@ -38,7 +38,7 @@ computes the fraction of simulations in each state.
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>state) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>state) |br|
 *-c/--trait*: column name of the trait to map |br|
 *-o/--output*: output plot file path (required) |br|
 *-n/--nsim*: number of stochastic mapping simulations (default: 100) |br|

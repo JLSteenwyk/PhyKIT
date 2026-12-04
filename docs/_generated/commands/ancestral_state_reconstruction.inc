@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit ancestral_state_reconstruction --tree <tree> --trait_data <trait_data> [--trait <trait>] [--type <type>] [--method <method>] [--model <model>] [--ci] [--plot <plot>] [--plot-ci] [--ci-size <ci_size>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
+   phykit ancestral_state_reconstruction --tree <tree> --trait-data <trait_data> [--trait <trait>] [--type <type>] [--method <method>] [--model <model>] [--ci] [--plot <plot>] [--plot-ci] [--ci-size <ci_size>] [--fig-width <fig_width>] [--fig-height <fig_height>] [--dpi <dpi>] [--no-title] [--title <title>] [--legend-position <legend_position>] [--ylabel-fontsize <ylabel_fontsize>] [--xlabel-fontsize <xlabel_fontsize>] [--title-fontsize <title_fontsize>] [--axis-fontsize <axis_fontsize>] [--colors <colors>] [--ladderize] [--cladogram] [--circular] [--color-file <color_file>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

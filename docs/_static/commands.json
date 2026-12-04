@@ -1199,7 +1199,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -3454,7 +3454,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -4346,7 +4346,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -5360,8 +5360,7 @@
           "flags": [
             "-a",
             "--alignment",
-            "--alignment-list",
-            "--alignment_list"
+            "--alignment-list"
           ],
           "positional": false,
           "required": false,
@@ -5808,7 +5807,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -8498,7 +8497,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -8626,7 +8625,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -9681,7 +9680,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -10591,7 +10590,7 @@
           "name": "max_gap",
           "flags": [
             "-g",
-            "--max_gap"
+            "--max-gap"
           ],
           "positional": false,
           "required": false,
@@ -10606,7 +10605,7 @@
           "name": "min_occupancy",
           "flags": [
             "-o",
-            "--min_occupancy"
+            "--min-occupancy"
           ],
           "positional": false,
           "required": false,
@@ -10621,7 +10620,7 @@
           "name": "max_entropy",
           "flags": [
             "-e",
-            "--max_entropy"
+            "--max-entropy"
           ],
           "positional": false,
           "required": false,
@@ -11709,7 +11708,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -11836,7 +11835,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -11851,7 +11850,7 @@
           "name": "regime_data",
           "flags": [
             "-r",
-            "--regime_data"
+            "--regime-data"
           ],
           "positional": false,
           "required": true,
@@ -11976,7 +11975,7 @@
           "name": "exclude_gaps",
           "flags": [
             "-e",
-            "--exclude_gaps"
+            "--exclude-gaps"
           ],
           "positional": false,
           "required": false,
@@ -12602,7 +12601,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -14779,7 +14778,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -14999,7 +14998,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -15531,7 +15530,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -15693,7 +15692,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -15884,7 +15883,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -18004,7 +18003,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -18019,7 +18018,7 @@
           "name": "regime_data",
           "flags": [
             "-r",
-            "--regime_data"
+            "--regime-data"
           ],
           "positional": false,
           "required": true,
@@ -19588,7 +19587,7 @@
           "name": "exclude_gaps",
           "flags": [
             "-e",
-            "--exclude_gaps"
+            "--exclude-gaps"
           ],
           "positional": false,
           "required": false,
@@ -19927,7 +19926,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -20937,7 +20936,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,
@@ -21743,8 +21742,7 @@
           "name": "clipkit_log_file",
           "flags": [
             "-c",
-            "--clipkit-log-file",
-            "--clipkit_log_file"
+            "--clipkit-log-file"
           ],
           "positional": false,
           "required": false,
@@ -24571,7 +24569,7 @@
           "name": "trait_data",
           "flags": [
             "-d",
-            "--trait_data"
+            "--trait-data"
           ],
           "positional": false,
           "required": true,

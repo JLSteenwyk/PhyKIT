@@ -30,11 +30,11 @@ maximum gap fraction, minimum occupancy, and maximum site entropy.
 
 .. code-block:: shell
 
-	phykit mask_alignment <alignment> [-g/--max_gap <float>] [-o/--min_occupancy <float>] [-e/--max_entropy <float>] [--json]
+	phykit mask_alignment <alignment> [-g/--max-gap <float>] [-o/--min-occupancy <float>] [-e/--max-entropy <float>] [--json]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
-*-g/--max_gap*: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) |br|
-*-o/--min_occupancy*: minimum required occupancy at a site (default: 0.0) |br|
-*-e/--max_entropy*: maximum allowed site entropy (default: no filter) |br|
+*-g/--max-gap*: maximum allowed fraction of missing/invalid characters at a site (default: 1.0) |br|
+*-o/--min-occupancy*: minimum required occupancy at a site (default: 0.0) |br|
+*-e/--max-entropy*: maximum allowed site entropy (default: no filter) |br|
 *--json*: optional argument to print results as JSON

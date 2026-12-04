@@ -51,7 +51,7 @@ full vs. intercept-only model log-likelihoods).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited multi-trait file with header row |br|
+*-d/--trait-data*: tab-delimited multi-trait file with header row |br|
 *-y/--response*: response (dependent) variable column name |br|
 *-x/--predictors*: one or more predictor column names |br|
 *--family*: distribution family: binomial or poisson |br|

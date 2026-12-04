@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit phylogenetic_regression --tree <tree> --trait_data <trait_data> --response <response> --predictors <predictors> [--method <method>] [--gene-trees <gene_trees>] [--json]
+   phykit phylogenetic_regression --tree <tree> --trait-data <trait_data> --response <response> --predictors <predictors> [--method <method>] [--gene-trees <gene_trees>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,7 +25,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-d, --trait_data``
+   * - ``-d, --trait-data``
      - true
      - str
      - required

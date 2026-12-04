@@ -37,7 +37,7 @@ and mapped onto branches using a color gradient (coolwarm colormap).
 
 Options: |br|
 *-t/--tree*: a tree file in Newick format |br|
-*-d/--trait_data*: tab-delimited trait file (taxon<tab>value) |br|
+*-d/--trait-data*: tab-delimited trait file (taxon<tab>value) |br|
 *-o/--output*: output plot file path (required) |br|
 *--fig-width*: figure width in inches (auto-scaled if omitted) |br|
 *--fig-height*: figure height in inches (auto-scaled if omitted) |br|

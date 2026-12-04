@@ -37,7 +37,7 @@ matches R exactly.
 
 Options: |br|
 *-t/--tree*: tree file (required) |br|
-*-d/--trait_data*: trait data file, two columns: taxon<tab>value (required) |br|
+*-d/--trait-data*: trait data file, two columns: taxon<tab>value (required) |br|
 *--json*: optional argument to print results as JSON
 
 **R validation:** Validated against ``ape`` in R

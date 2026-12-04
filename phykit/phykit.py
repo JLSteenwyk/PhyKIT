@@ -461,8 +461,38 @@ def _cli_argv(argv=None):
         raise SystemExit(err.code)
 
 
+# Underscore spellings accepted for options that are now hyphenated.
+_UNDERSCORE_OPTION_SPELLINGS = {
+    f"--{name}": f"--{name.replace('_', '-')}"
+    for name in (
+        "alignment_list",
+        "clipkit_log_file",
+        "exclude_gaps",
+        "max_entropy",
+        "max_gap",
+        "min_occupancy",
+        "regime_data",
+        "trait_data",
+    )
+}
+
+
+def _normalize_option_spellings(argv):
+    """Translate accepted underscore option spellings to their hyphenated names."""
+    normalized = []
+    for index, arg in enumerate(argv):
+        if arg == "--":
+            normalized.extend(argv[index:])
+            break
+        name, sep, value = arg.partition("=")
+        if name in _UNDERSCORE_OPTION_SPELLINGS:
+            arg = _UNDERSCORE_OPTION_SPELLINGS[name] + sep + value
+        normalized.append(arg)
+    return normalized
+
+
 def _run_service(parser, argv, service_factory) -> None:
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_normalize_option_spellings(argv))
     _run_service_with_args(args, service_factory)
 
 
@@ -1824,8 +1854,8 @@ class Phykit:
                   pk_mask_alignment, pk_mask_aln, pk_mask
 
                 Usage:
-                phykit mask_alignment <alignment> [-g/--max_gap <float>]
-                  [-o/--min_occupancy <float>] [-e/--max_entropy <float>] [--json]
+                phykit mask_alignment <alignment> [-g/--max-gap <float>]
+                  [-o/--min-occupancy <float>] [-e/--max-entropy <float>] [--json]
 
                 Options
                 =====================================================
@@ -1833,14 +1863,14 @@ class Phykit:
                                             function name should be
                                             an alignment file
 
-                -g/--max_gap                maximum allowed fraction of
+                -g/--max-gap                maximum allowed fraction of
                                             missing/invalid characters
                                             at a site (default: 1.0)
 
-                -o/--min_occupancy          minimum required occupancy
+                -o/--min-occupancy          minimum required occupancy
                                             at a site (default: 0.0)
 
-                -e/--max_entropy            maximum allowed site entropy
+                -e/--max-entropy            maximum allowed site entropy
                                             (default: no filter)
 
                 --json                      optional argument to output
@@ -1849,12 +1879,12 @@ class Phykit:
             ),
         )
         parser.add_argument("alignment", type=str, help=SUPPRESS)
-        parser.add_argument("-g", "--max_gap", type=float, default=1.0, help=SUPPRESS)
+        parser.add_argument("-g", "--max-gap", type=float, default=1.0, help=SUPPRESS)
         parser.add_argument(
-            "-o", "--min_occupancy", type=float, default=0.0, help=SUPPRESS
+            "-o", "--min-occupancy", type=float, default=0.0, help=SUPPRESS
         )
         parser.add_argument(
-            "-e", "--max_entropy", type=float, required=False, help=SUPPRESS
+            "-e", "--max-entropy", type=float, required=False, help=SUPPRESS
         )
         _add_json_argument(parser)
         _run_service(parser, argv, MaskAlignment)
@@ -2019,7 +2049,7 @@ class Phykit:
                   pk_pairwise_identity, pk_pairwise_id, pk_pi
 
                 Usage:
-                phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <file>]
+                phykit pairwise_identity <alignment> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <file>]
                   [--fig-width <float>] [--fig-height <float>]
                   [--dpi <int>] [--no-title] [--title <str>]
                   [--legend-position <str>]
@@ -2037,7 +2067,7 @@ class Phykit:
                 -v/--verbose                optional argument to print
                                             identity per pair
 
-                -e/--exclude_gaps           if a site has a gap, ignore it
+                -e/--exclude-gaps           if a site has a gap, ignore it
 
                 --plot                      optional argument to save a clustered
                                             pairwise-identity heatmap
@@ -2101,7 +2131,7 @@ class Phykit:
             "-v", "--verbose", action="store_true", required=False, help=SUPPRESS
         )
         parser.add_argument(
-            "-e", "--exclude_gaps", action="store_true", required=False, help=SUPPRESS
+            "-e", "--exclude-gaps", action="store_true", required=False, help=SUPPRESS
         )
         parser.add_argument("--plot", action="store_true", required=False, help=SUPPRESS)
         parser.add_argument(
@@ -3392,7 +3422,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   tree file (required)
 
-                -d/--trait_data             trait data file, two columns:
+                -d/--trait-data             trait data file, two columns:
                                             taxon<tab>value (required)
 
                 --json                      optional argument to output
@@ -3404,7 +3434,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         _add_json_argument(parser)
         _run_service(parser, argv, IndependentContrasts)
@@ -3459,7 +3489,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             trait data file (2-column or
+                -d/--trait-data             trait data file (2-column or
                                             multi-trait with header)
 
                 -c/--trait                  trait column name (required
@@ -3543,7 +3573,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-c", "--trait", type=str, required=False, default=None,
@@ -3626,7 +3656,7 @@ class Phykit:
                 -g/--gene-trees             file with gene trees (multi-
                                             Newick, one per line)
 
-                -d/--trait_data             trait data file (2-column or
+                -d/--trait-data             trait data file (2-column or
                                             multi-trait with header)
 
                 -c/--trait                  trait column name (required
@@ -3709,7 +3739,7 @@ class Phykit:
             "-g", "--gene-trees", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-c", "--trait", type=str, required=False, default=None,
@@ -5143,7 +5173,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon_name<tab>trait_value)
 
                 -m/--method                 method to use: blombergs_k
@@ -5169,7 +5199,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-m",
@@ -5393,7 +5423,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited multi-trait file
+                -d/--trait-data             tab-delimited multi-trait file
                                             with header row
 
                 --method                    ordination method: pca, tsne, or
@@ -5497,7 +5527,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "--method",
@@ -5752,7 +5782,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited multi-trait file
+                -d/--trait-data             tab-delimited multi-trait file
                                             with header row
 
                 --trait-x                   column name for x-axis trait
@@ -5822,7 +5852,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "--trait-x",
@@ -5894,7 +5924,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited multi-trait file
+                -d/--trait-data             tab-delimited multi-trait file
                                             with header row
 
                 -y/--response               response (dependent) variable
@@ -5919,7 +5949,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-y", "--response", type=str, required=True, help=SUPPRESS, metavar=""
@@ -5989,7 +6019,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited multi-trait file
+                -d/--trait-data             tab-delimited multi-trait file
                                             with header row
 
                 -y/--response               response (dependent) variable
@@ -6023,7 +6053,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-y", "--response", type=str, required=True, help=SUPPRESS, metavar=""
@@ -6197,7 +6227,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             with header row
 
                 -c/--trait                  column name for discrete
@@ -6270,7 +6300,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-c", "--trait", type=str, required=True, help=SUPPRESS, metavar=""
@@ -6331,7 +6361,7 @@ class Phykit:
                 -t/--tree                   phylogenetic tree file
                                             (required)
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             with header row (required)
 
                 -c/--trait                  column name for the
@@ -6363,7 +6393,7 @@ class Phykit:
             ),
         )
         parser.add_argument("-t", "--tree", type=str, required=True, help=SUPPRESS, metavar="")
-        parser.add_argument("-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar="")
+        parser.add_argument("-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar="")
         parser.add_argument("-c", "--trait", type=str, required=True, help=SUPPRESS, metavar="")
         parser.add_argument("-m", "--model", type=str, required=False, default="ER", help=SUPPRESS, metavar="")
         parser.add_argument("-n", "--nsim", type=int, required=False, default=100, help=SUPPRESS, metavar="")
@@ -6411,7 +6441,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value, no header)
 
                 -o/--output                 output plot file path
@@ -6472,7 +6502,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-o", "--output", type=str, required=True, help=SUPPRESS, metavar=""
@@ -6519,7 +6549,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             with header row
 
                 -c/--trait                  column name for discrete
@@ -6590,7 +6620,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-c", "--trait", type=str, required=True, help=SUPPRESS, metavar=""
@@ -6642,7 +6672,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value)
 
                 -o/--output                 output plot file path
@@ -6703,7 +6733,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-o", "--output", type=str, required=True, help=SUPPRESS, metavar=""
@@ -6862,10 +6892,10 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value)
 
-                -r/--regime_data            tab-delimited regime file
+                -r/--regime-data            tab-delimited regime file
                                             (taxon<tab>regime_label)
 
                 -n/--nsim                   number of parametric
@@ -6932,10 +6962,10 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-r", "--regime_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-r", "--regime-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-n", "--nsim", type=int, required=False, default=0,
@@ -6981,7 +7011,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   tree file (required)
 
-                -d/--trait_data             trait data file in TSV format
+                -d/--trait-data             trait data file in TSV format
                                             (required)
 
                 -c/--trait                  column name for the discrete
@@ -7000,7 +7030,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-c", "--trait", type=str, required=True, help=SUPPRESS, metavar=""
@@ -7046,7 +7076,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value)
 
                 --models                    comma-separated list of models
@@ -7065,7 +7095,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "--models", type=str, required=False, default=None,
@@ -7110,10 +7140,10 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value)
 
-                -r/--regime_data            tab-delimited regime file
+                -r/--regime-data            tab-delimited regime file
                                             (taxon<tab>regime_label)
 
                 --models                    comma-separated list of models
@@ -7128,10 +7158,10 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-r", "--regime_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-r", "--regime-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "--models", type=str, required=False, default=None,
@@ -7166,7 +7196,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (taxon<tab>value)
 
                 --criterion                 model selection criterion:
@@ -7184,7 +7214,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "--criterion", type=str, required=False, default="pBIC",
@@ -9538,7 +9568,7 @@ class Phykit:
                   pk_saturation, pk_sat
 
                 Usage:
-                phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude_gaps] [--plot] [--plot-output <path>]
+                phykit saturation -a <alignment> -t <tree> [-v/--verbose] [-e/--exclude-gaps] [--plot] [--plot-output <path>]
                   [--fig-width <float>] [--fig-height <float>]
                   [--dpi <int>] [--no-title] [--title <str>]
                   [--legend-position <str>]
@@ -9553,7 +9583,7 @@ class Phykit:
                 
                 -t/--tree                   a tree file
 
-                -e/--exclude_gaps           if a site has a gap, ignore it
+                -e/--exclude-gaps           if a site has a gap, ignore it
 
                 -v/--verbose                print out patristic distances
                                             and uncorrected distances used
@@ -9626,7 +9656,7 @@ class Phykit:
             "-v", "--verbose", action="store_true", required=False, help=SUPPRESS
         )
         parser.add_argument(
-            "-e", "--exclude_gaps", action="store_true", required=False, help=SUPPRESS
+            "-e", "--exclude-gaps", action="store_true", required=False, help=SUPPRESS
         )
         parser.add_argument("--plot", action="store_true", required=False, help=SUPPRESS)
         parser.add_argument(
@@ -10205,7 +10235,7 @@ class Phykit:
                 =====================================================
                 -t/--tree                   a tree file
 
-                -d/--trait_data             tab-delimited trait file
+                -d/--trait-data             tab-delimited trait file
                                             (two-column: taxon<tab>value,
                                             no header; or multi-column
                                             with header when --trait is
@@ -10274,7 +10304,7 @@ class Phykit:
             "-t", "--tree", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
-            "-d", "--trait_data", type=str, required=True, help=SUPPRESS, metavar=""
+            "-d", "--trait-data", type=str, required=True, help=SUPPRESS, metavar=""
         )
         parser.add_argument(
             "-o", "--output", type=str, required=True, help=SUPPRESS, metavar=""
@@ -10632,7 +10662,6 @@ class Phykit:
             "-a",
             "--alignment",
             "--alignment-list",
-            "--alignment_list",
             dest="alignment_list",
             type=str,
             help=SUPPRESS,
@@ -10703,7 +10732,6 @@ class Phykit:
         parser.add_argument(
             "-c",
             "--clipkit-log-file",
-            "--clipkit_log_file",
             type=str,
             required=False,
             help=SUPPRESS,

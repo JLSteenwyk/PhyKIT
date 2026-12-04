@@ -30,7 +30,7 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - none
      - any
-   * - ``-c, --clipkit-log-file, --clipkit_log_file``
+   * - ``-c, --clipkit-log-file``
      - false
      - str
      - none

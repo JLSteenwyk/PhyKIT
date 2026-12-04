@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit mask_alignment <alignment> [--max_gap <max_gap>] [--min_occupancy <min_occupancy>] [--max_entropy <max_entropy>] [--json]
+   phykit mask_alignment <alignment> [--max-gap <max_gap>] [--min-occupancy <min_occupancy>] [--max-entropy <max_entropy>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,17 +25,17 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
-   * - ``-g, --max_gap``
+   * - ``-g, --max-gap``
      - false
      - float
      - 1.0
      - any
-   * - ``-o, --min_occupancy``
+   * - ``-o, --min-occupancy``
      - false
      - float
      - 0.0
      - any
-   * - ``-e, --max_entropy``
+   * - ``-e, --max-entropy``
      - false
      - float
      - none
