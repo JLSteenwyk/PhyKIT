@@ -25,7 +25,7 @@ jobs:
         make test
     - name: Upload unit test coverage to Codecov
       if: ${{ matrix.python-version == '3.12' }}
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: ./unit.coverage.xml
@@ -35,7 +35,7 @@ jobs:
         fail_ci_if_error: false
     - name: Upload integration test coverage to Codecov
       if: ${{ matrix.python-version == '3.12' }}
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: ./integration.coverage.xml
