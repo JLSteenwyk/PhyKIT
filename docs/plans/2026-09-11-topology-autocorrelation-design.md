@@ -3,7 +3,7 @@
 Status: implementation and scoped calibration complete; original prespecification
 and candidate revisions are retained below. No version bump or release is part
 of this work. Final numerical results are in
-`benchmarks/topology_autocorrelation_validation.md`.
+`validation/topology_autocorrelation/topology_autocorrelation_validation.md`.
 
 ## Estimand
 
@@ -132,7 +132,7 @@ through incremental commits to main; do not release a new package version.
 ## Calibration revision 1: symmetric marks
 
 The initial 200-dataset experiment (seed 20260911, 499 replicates, seven
-scenarios) is preserved in benchmarks/topology_autocorrelation_calibration_left_marks.json.
+scenarios) is preserved in validation/topology_autocorrelation/topology_autocorrelation_calibration_left_marks.json.
 The stationary imbalanced scenario had coverage 1.00 for dominant-topology
 joint excess in the second bin at both block sizes, outside the prespecified
 0.90-0.99 interval. We do not relax the acceptance limits.

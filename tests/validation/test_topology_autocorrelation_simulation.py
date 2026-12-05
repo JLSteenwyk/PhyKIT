@@ -11,7 +11,7 @@ from phykit.helpers.topology_autocorrelation import analyze, read_classified
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("autocorrelation_calibration",
-                                            ROOT / "benchmarks/calibrate_topology_autocorrelation.py")
+                                            ROOT / "validation/topology_autocorrelation/calibrate_topology_autocorrelation.py")
 CALIBRATION = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CALIBRATION)
 

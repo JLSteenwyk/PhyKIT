@@ -13,7 +13,7 @@ estimator is implemented.
 Run the stationary calibration from the repository root:
 
 ```shell
-venv/bin/python benchmarks/calibrate_topology_autocorrelation.py --datasets 1000 --seed 20261203 --scenarios iid_regular iid_irregular_missing iid_imbalanced clustered_regular clustered_irregular_missing --output benchmarks/topology_autocorrelation_calibration.json
+venv/bin/python validation/topology_autocorrelation/calibrate_topology_autocorrelation.py --datasets 1000 --seed 20261203 --scenarios iid_regular iid_irregular_missing iid_imbalanced clustered_regular clustered_irregular_missing --output validation/topology_autocorrelation/topology_autocorrelation_calibration.json
 ```
 
 Each scenario has two chromosomes (6,000 and 4,000 genes), distance edges
@@ -90,7 +90,7 @@ Coverage in those scenarios is not treated as stationary-model calibration.
 Run:
 
 ```shell
-venv/bin/python benchmarks/benchmark_topology_autocorrelation.py --output benchmarks/topology_autocorrelation_performance.json
+venv/bin/python validation/topology_autocorrelation/benchmark_topology_autocorrelation.py --output validation/topology_autocorrelation/topology_autocorrelation_performance.json
 ```
 
 Measured with Python 3.11.14 and NumPy 2.4.2 on macOS. Ten distance bins,
