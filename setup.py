@@ -25,7 +25,7 @@ REQUIRES = [
     "matplotlib>=3.7.0",
     "numpy>=1.24.0",
     "scipy>=1.11.3",
-    "scikit-learn>=1.4.2",
+    "scikit-learn>=1.4.2,<1.10",
     "umap-learn>=0.5.0",
     "tqdm>=4.65.0"
 ]
@@ -39,7 +39,13 @@ for command, handler in sorted(PUBLIC_COMMAND_TO_HANDLER.items()):
 
 setup(
     name="phykit",
-    description="",
+    description="PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution.",
+    keywords=["phylogenetics", "phylogenomics", "multiple sequence alignment", "phylogenetic trees", "comparative methods"],
+    project_urls={
+        "Documentation": "https://jlsteenwyk.com/PhyKIT/",
+        "Issues": "https://github.com/JLSteenwyk/PhyKIT/issues",
+        "Publication": "https://doi.org/10.1093/bioinformatics/btab096",
+    },
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Jacob L. Steenwyk",

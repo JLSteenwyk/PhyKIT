@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use PhyKIT, please cite the paper below."
+title: PhyKIT
+type: software
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+  - family-names: Buida
+    given-names: Thomas J.
+    name-suffix: III
+repository-code: "https://github.com/JLSteenwyk/PhyKIT"
+url: "https://jlsteenwyk.com/PhyKIT/"
+license: MIT
+abstract: "PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution."
+keywords:
+  - phylogenetics
+  - phylogenomics
+  - multiple sequence alignment
+  - phylogenetic trees
+  - comparative methods
+preferred-citation:
+  type: article
+  title: "PhyKIT: a broadly applicable UNIX shell toolkit for processing and analyzing phylogenomic data"
+  authors:
+    - family-names: Steenwyk
+      given-names: Jacob L.
+    - family-names: Buida
+      given-names: Thomas J.
+      name-suffix: III
+    - family-names: LaBella
+      given-names: Abigail L.
+    - family-names: Li
+      given-names: Yuanning
+    - family-names: Shen
+      given-names: Xing-Xing
+    - family-names: Rokas
+      given-names: Antonis
+  journal: Bioinformatics
+  year: 2021
+  doi: "10.1093/bioinformatics/btab096"
