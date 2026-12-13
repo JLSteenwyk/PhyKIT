@@ -207,7 +207,7 @@ Profile-guided performance and scalability release:
 * Added broad regression coverage for optimized paths, including text, JSON,
   file, and figure output compatibility across Python 3.10 through 3.13.
 * Added a reusable representative-command profiler and recorded before/after
-  measurements for the optimized functions in ``benchmarks/performance.md``.
+  measurements for the optimized functions.
 
 **2.1.94**:
 Robustness and performance fixes for tree- and trait-based analyses:

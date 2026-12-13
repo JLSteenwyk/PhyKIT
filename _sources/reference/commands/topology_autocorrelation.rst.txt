@@ -143,7 +143,7 @@ Some undercoverage remains: these are approximate intervals, not exact coverage
 guarantees. Independent labels with spatially changing frequencies produced
 positive excess in separate assumption-violation simulations. Reproducible
 results and earlier failed candidates are retained in
-``benchmarks/topology_autocorrelation_validation.md`` and associated JSON files.
+``validation/topology_autocorrelation/topology_autocorrelation_validation.md`` and associated JSON files.
 
 Outputs and limitations
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -181,7 +181,7 @@ Examples and related methods
 See :doc:`/tutorials/pages/23-topology-autocorrelation` for two datasets with
 identical topology totals but different spatial structure, and a simulated
 example for block-size sensitivity. The method specification and reproducible
-calibration scripts are in ``docs/plans`` and ``benchmarks`` in the repository.
+calibration scripts are in ``docs/plans`` and ``validation/topology_autocorrelation`` in the repository.
 
 Spatial clustering of gene-tree support was studied by
 `Pollard et al. (2006), PLoS Genetics, doi:10.1371/journal.pgen.0020173
