@@ -95,6 +95,79 @@ html_baseurl = "https://jlsteenwyk.com/PhyKIT/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "tutorials/pages/01-summarizing-information-content": (
+            "PhyKIT alignment and tree statistics describe different aspects of the information available for phylogenetic inference."
+        ),
+        "tutorials/pages/02-evaluating-gene-gene-covariation": (
+            "The PhyKIT guide to gene–gene covariation covers associations between evolutionary rates across gene families."
+        ),
+        "tutorials/pages/03-identifying-signatures-of-rapid-radiations": (
+            "This PhyKIT tutorial discusses signatures of rapid radiation and the interpretation of unresolved relationships in a tree."
+        ),
+        "tutorials/pages/04-evaluating-the-accuracy-of-a-multiple-sequence-alignment": (
+            "PhyKIT alignment accuracy measures include sum-of-pairs and column scores. This tutorial explains both using a reference alignment."
+        ),
+        "tutorials/pages/05-mapping-the-evolutionary-history-of-discrete-traits": (
+            "The PhyKIT discrete trait tutorial illustrates changes in character states over the history of a phylogeny."
+        ),
+        "tutorials/pages/06-testing-for-phylogenetic-signal-in-continuous-traits": (
+            "The PhyKIT guide to continuous traits explains phylogenetic signal and its relationship to shared ancestry."
+        ),
+        "tutorials/pages/07-phylogenetic-ordination-for-multivariate-trait-analysis": (
+            "Phylogenetic ordination in PhyKIT summarizes variation across multiple traits while accounting for evolutionary relationships."
+        ),
+        "tutorials/pages/08-visualizing-trait-evolution-with-phylomorphospace": (
+            "The PhyKIT phylomorphospace tutorial connects trait observations to evolutionary relationships in a single plot."
+        ),
+        "tutorials/pages/09-phylogenetic-regression-pgls": (
+            "The PhyKIT tutorial on phylogenetic generalized least squares (PGLS) discusses regression with related species."
+        ),
+        "tutorials/pages/10-phylogenetic-glm-for-binary-and-count-data": (
+            "Phylogenetic generalized linear models in PhyKIT cover binary outcomes and count data."
+        ),
+        "tutorials/pages/11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny": (
+            "The ancestral trait tutorial in PhyKIT illustrates estimates at internal nodes and their presentation on a tree."
+        ),
+        "tutorials/pages/12-spectral-discordance-decomposition": (
+            "PhyKIT spectral discordance decomposition summarizes differences in phylogenetic signal across genes."
+        ),
+        "tutorials/pages/13-testing-for-rate-heterogeneity-across-phylogenetic-regimes": (
+            "The PhyKIT rate heterogeneity tutorial discusses variation in evolutionary rates across phylogenetic regimes."
+        ),
+        "tutorials/pages/14-visualization-commands": (
+            "An overview of PhyKIT visualization commands and the types of phylogenetic figures they produce."
+        ),
+        "tutorials/pages/15-comparing-continuous-trait-evolution-models": (
+            "The PhyKIT continuous trait tutorial compares models of trait evolution and explains their biological interpretations."
+        ),
+        "tutorials/pages/16-multi-regime-ou-models-ouwie": (
+            "PhyKIT documentation on multi-regime Ornstein–Uhlenbeck models and the OUwie approach to trait evolution."
+        ),
+        "tutorials/pages/17-automatic-detection-of-adaptive-shifts-on-a-phylogeny": (
+            "The PhyKIT adaptive shifts tutorial covers changes in trait optima across branches of a phylogeny."
+        ),
+        "tutorials/pages/18-visualizing-conflicting-phylogenetic-signal-with-splits-networks": (
+            "The PhyKIT splits network tutorial illustrates conflicting phylogenetic signal and alternatives to a single branching tree."
+        ),
+        "tutorials/pages/19-end-to-end-comparative-methods-workflow": (
+            "This PhyKIT tutorial connects phylogenetic comparative methods in a worked example of trait analysis."
+        ),
+        "tutorials/pages/20-gene-tree-discordance-analysis-pipeline": (
+            "The PhyKIT guide to gene tree discordance covers agreement and conflict among gene trees."
+        ),
+        "tutorials/pages/21-customizing-phylogenetic-plots": (
+            "PhyKIT figure customization covers the visual presentation of phylogenetic plots."
+        ),
+        "tutorials/pages/22-mapping-topologies-across-genomes": (
+            "The PhyKIT topology mapping tutorial illustrates how tree relationships vary across genomic locations."
+        ),
+        "tutorials/pages/23-topology-autocorrelation": (
+            "PhyKIT topology autocorrelation describes how agreement between trees varies with genomic distance."
+        ),
+        "other_software/index": "Compare PhyKIT, BioKIT, and ClipKIT by their coverage of tree comparisons, trait evolution, sequence statistics, and alignment trimming.",
+        "about/index": "Project history, developers, and research background for PhyKIT.",
+        "usage/index": "Complete PhyKIT command reference on one page, including command aliases and links to individual reference pages.",
+        "troubleshooting/index": "PhyKIT troubleshooting guide for installation problems, file formats, and mismatched taxon names.",
         "reference/index": "Browse the PhyKIT command reference by analytical task, with links to examples, citations, and output descriptions.",
         "tutorials/index": "PhyKIT tutorials cover multiple sequence alignments, phylogenetic trees, and comparative analysis of traits.",
         "formats/index": "File formats and naming conventions for alignments, trees, and trait data in PhyKIT.",
@@ -118,6 +191,7 @@ html_context["page_summaries"].update({
 html_context["software"] = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": html_baseurl + "#software",
     "name": project,
     "version": release,
     "description": html_context["summary"],
@@ -255,6 +329,9 @@ epub_exclude_files = ["search.html"]
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
+    # Publish the same citation record used by GitHub.
+    citation = Path(app.srcdir).parent / "CITATION.cff"
+    (Path(app.outdir) / "CITATION.cff").write_bytes(citation.read_bytes())
     (Path(app.outdir) / "software.jsonld").write_text(
         json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
     )
