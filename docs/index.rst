@@ -53,9 +53,13 @@ Start here
 Citation
 --------
 
-If you use PhyKIT, cite *PhyKIT: a broadly applicable UNIX shell toolkit for
+If you use PhyKIT, cite Steenwyk et al. (2021), *PhyKIT: a broadly applicable UNIX shell toolkit for
 processing and analyzing phylogenomic data*, Bioinformatics,
 `doi:10.1093/bioinformatics/btab096 <https://doi.org/10.1093/bioinformatics/btab096>`_.
+
+The documentation covers PhyKIT |release|. Report the version you used.
+`Download citation metadata (CFF) <https://jlsteenwyk.com/PhyKIT/CITATION.cff>`__
+or :doc:`compare related tools and their papers <other_software/index>`.
 
 .. toctree::
    :caption: Get started
@@ -86,4 +90,4 @@ processing and analyzing phylogenomic data*, Bioinformatics,
 
    about/index
    Release notes <change_log/index>
-   other_software/index
+   Compare tools <other_software/index>

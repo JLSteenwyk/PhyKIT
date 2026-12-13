@@ -62,6 +62,8 @@ PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple seque
 
 Steenwyk et al. (2021). [PhyKIT: a broadly applicable UNIX shell toolkit for processing and analyzing phylogenomic data](https://doi.org/10.1093/bioinformatics/btab096). *Bioinformatics*.
 
+[Download citation](https://jlsteenwyk.com/PhyKIT/CITATION.cff) · [Compare related tools and papers](https://jlsteenwyk.com/PhyKIT/other_software/)
+
 ## Quick Start
 
 ```shell

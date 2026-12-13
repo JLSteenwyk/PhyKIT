@@ -10,6 +10,9 @@ Documentation version: 2.12.0
 - [Source code and releases](https://github.com/JLSteenwyk/PhyKIT)
 - [Steenwyk et al. (2021), Bioinformatics](https://doi.org/10.1093/bioinformatics/btab096)
 
+- [Citation metadata for PhyKIT](https://jlsteenwyk.com/PhyKIT/CITATION.cff)
+- [How PhyKIT compares with related tools](https://jlsteenwyk.com/PhyKIT/other_software/)
+
 ## Start
 
 - [Installation and first analysis](https://jlsteenwyk.com/PhyKIT/getting_started/index.html)
