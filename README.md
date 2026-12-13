@@ -1,6 +1,10 @@
+# PhyKIT — Phylogenomic analysis of alignments, trees, and traits
+
+PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution.
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/phykit">
-    <img src="https://raw.githubusercontent.com/JLSteenwyk/PhyKIT/main/docs/_static/img/phykit_logo.png" alt="Logo" width="400">
+    <img src="https://raw.githubusercontent.com/JLSteenwyk/PhyKIT/main/docs/_static/img/phykit_logo.png" alt="PhyKIT logo" width="400">
   </a>
   <p align="center">
     <a href="https://jlsteenwyk.com/PhyKIT/">Docs</a>
@@ -48,17 +52,17 @@
     </p>
 </p>
 
-PhyKIT is a UNIX shell toolkit for processing and analyzing phylogenomic data.<br /><br />
-If you found PhyKIT useful, please cite *PhyKIT: a broadly applicable UNIX shell toolkit for processing and analyzing phylogenomic data*. Bioinformatics. doi: [10.1093/bioinformatics/btab096](https://academic.oup.com/bioinformatics/advance-article-abstract/doi/10.1093/bioinformatics/btab096/6131675).
-<br /><br />
+[Installation](https://jlsteenwyk.com/PhyKIT/getting_started/) · [Command reference](https://jlsteenwyk.com/PhyKIT/reference/) · [Tutorials](https://jlsteenwyk.com/PhyKIT/tutorials/) · [File formats](https://jlsteenwyk.com/PhyKIT/formats/)
 
----
+## Resources for agents
 
-This documentation covers downloading and installing PhyKIT. Details about each function as well as tutorials for using PhyKIT are available in the <a href="https://jlsteenwyk.com/PhyKIT/">online documentation</a>.
+[Agent guide](https://github.com/JLSteenwyk/PhyKIT/blob/main/AGENTS.md) · [Documentation index](https://github.com/JLSteenwyk/PhyKIT/blob/main/docs/llms.txt) · [JSON command catalog](https://jlsteenwyk.com/PhyKIT/_static/commands.json)
 
-<br />
+## How to cite PhyKIT
 
-**Quick Start**
+Steenwyk et al. (2021). [PhyKIT: a broadly applicable UNIX shell toolkit for processing and analyzing phylogenomic data](https://doi.org/10.1093/bioinformatics/btab096). *Bioinformatics*.
+
+## Quick Start
 
 ```shell
 # install

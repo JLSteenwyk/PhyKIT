@@ -6,8 +6,11 @@
 # full list see the documentation:
 # http://www.sphinx-doc.org/en/master/config
 
+import json
 import os
 import sys
+from pathlib import Path
+from xml.etree import ElementTree
 
 from collections import OrderedDict
 
@@ -87,7 +90,46 @@ pygments_style = None
 
 
 # -- Options for HTML output -------------------------------------------------
-# Favicon
+# Search and sharing metadata
+html_baseurl = "https://jlsteenwyk.com/PhyKIT/"
+html_title = project + " documentation"
+html_context = {
+    "page_summaries": {
+        "reference/index": "Browse the PhyKIT command reference by analytical task, with links to examples, citations, and output descriptions.",
+        "tutorials/index": "PhyKIT tutorials cover multiple sequence alignments, phylogenetic trees, and comparative analysis of traits.",
+        "formats/index": "File formats and naming conventions for alignments, trees, and trait data in PhyKIT.",
+        "glossary/index": "Definitions of phylogenetics and phylogenomics terms used in the PhyKIT documentation.",
+        "getting_started/index": "PhyKIT installation guide with supported Python versions, package sources, and a worked example.",
+        "change_log/index": "PhyKIT release history with version-specific changes, new features, and bug fixes.",
+        "frequently_asked_questions/index": "Answers to frequently asked questions about PhyKIT, including installation and supported inputs.",
+    },
+    "site_url": html_baseurl,
+    "home_title": "PhyKIT — Phylogenomic analysis of alignments, trees, and traits",
+    "summary": "PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution.",
+    "repository": "https://github.com/JLSteenwyk/PhyKIT",
+    "publication": "https://doi.org/10.1093/bioinformatics/btab096",
+}
+# Reuse the generated catalog so page descriptions follow command summaries.
+catalog = Path(__file__).parent / "_static" / "commands.json"
+html_context["page_summaries"].update({
+    f"reference/commands/{item['canonical']}": f"PhyKIT {item['canonical']} — {item['summary']}"
+    for item in json.loads(catalog.read_text(encoding="utf-8"))["commands"]
+})
+html_context["software"] = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": project,
+    "version": release,
+    "description": html_context["summary"],
+    "url": html_baseurl + "index.html",
+    "codeRepository": html_context["repository"],
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "citation": html_context["publication"],
+    "sameAs": "https://pypi.org/project/phykit/",
+    "subjectOf": {"@type": "DigitalDocument", "url": html_baseurl + "llms.txt"},
+}
+
 html_favicon = "_static/img/flavicon.png"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -210,5 +252,22 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def write_discovery_files(app, exception):
+    if exception or app.builder.name != "html":
+        return
+    (Path(app.outdir) / "software.jsonld").write_text(
+        json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
+    )
+    urls = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for doc in sorted(app.env.found_docs):
+        uri = app.builder.get_target_uri(doc)
+        entry = ElementTree.SubElement(urls, "url")
+        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+    ElementTree.ElementTree(urls).write(
+        Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
+
+
 def setup(app):
+    app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")

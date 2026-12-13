@@ -273,7 +273,7 @@ def llms_index(commands: list[dict[str, Any]]) -> str:
         category_lines.append(f"### {category}")
         for command in sorted(members, key=lambda item: item["canonical"]):
             category_lines.append(
-                f"- [{command['canonical']}](https://jlsteenwyk.github.io/PhyKIT/"
+                f"- [{command['canonical']}](https://jlsteenwyk.com/PhyKIT/"
                 f"reference/commands/{command['canonical']}.html): {command['summary']}"
             )
     return "\n".join(
@@ -284,18 +284,26 @@ def llms_index(commands: list[dict[str, Any]]) -> str:
             "",
             f"Documentation version: {__version__}",
             "",
+            "## Project and citation",
+            "",
+            "- [Official documentation](https://jlsteenwyk.com/PhyKIT/)",
+            "- [Source code and releases](https://github.com/JLSteenwyk/PhyKIT)",
+            "- [Steenwyk et al. (2021), Bioinformatics](https://doi.org/10.1093/bioinformatics/btab096)",
+            "",
             "## Start",
             "",
-            "- [Installation and first analysis](https://jlsteenwyk.github.io/PhyKIT/getting_started/index.html)",
-            "- [Input formats and shared conventions](https://jlsteenwyk.github.io/PhyKIT/formats/index.html)",
-            "- [Tutorials](https://jlsteenwyk.github.io/PhyKIT/tutorials/index.html)",
-            "- [Troubleshooting](https://jlsteenwyk.github.io/PhyKIT/troubleshooting/index.html)",
-            "- [Glossary](https://jlsteenwyk.github.io/PhyKIT/glossary/index.html)",
+            "- [Installation and first analysis](https://jlsteenwyk.com/PhyKIT/getting_started/index.html)",
+            "- [Input formats and shared conventions](https://jlsteenwyk.com/PhyKIT/formats/index.html)",
+            "- [Tutorials](https://jlsteenwyk.com/PhyKIT/tutorials/index.html)",
+            "- [Troubleshooting](https://jlsteenwyk.com/PhyKIT/troubleshooting/index.html)",
+            "- [Glossary](https://jlsteenwyk.com/PhyKIT/glossary/index.html)",
             "",
             "## Machine-readable resources",
             "",
-            "- [Command catalog](https://jlsteenwyk.github.io/PhyKIT/_static/commands.json): canonical names, aliases, arguments, defaults, choices, and documentation URLs",
-            "- [Complete documentation corpus](https://jlsteenwyk.github.io/PhyKIT/llms-full.txt): deterministic text corpus for retrieval and offline use",
+            "- [Agent guide](https://github.com/JLSteenwyk/PhyKIT/blob/main/AGENTS.md)",
+            "- [Versioned software metadata](https://jlsteenwyk.com/PhyKIT/software.jsonld)",
+            "- [Command catalog](https://jlsteenwyk.com/PhyKIT/_static/commands.json): canonical names, aliases, arguments, defaults, choices, and documentation URLs",
+            "- [Complete documentation corpus](https://jlsteenwyk.com/PhyKIT/llms-full.txt): deterministic text corpus for retrieval and offline use",
             "",
             "## Commands by analytical task",
             "",
