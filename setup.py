@@ -25,7 +25,7 @@ REQUIRES = [
     "matplotlib>=3.7.0",
     "numpy>=1.24.0",
     "scipy>=1.11.3",
-    "scikit-learn>=1.4.2,<1.10",
+    "scikit-learn>=1.4.2",
     "umap-learn>=0.5.0",
     "tqdm>=4.65.0"
 ]

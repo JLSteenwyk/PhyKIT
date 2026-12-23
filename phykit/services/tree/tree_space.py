@@ -599,9 +599,24 @@ class TreeSpace(Tree):
             from sklearn.manifold import MDS
 
             reducer = MDS(
-                n_components=2, dissimilarity="precomputed", random_state=seed
+                n_components=2, random_state=seed, **self._mds_options(MDS)
             )
             return reducer.fit_transform(dist_matrix)
+
+    @staticmethod
+    def _mds_options(mds_class) -> dict:
+        """Arguments for MDS on a distance matrix with this scikit-learn.
+
+        scikit-learn 1.8 renamed ``dissimilarity`` to ``metric``, and 1.10
+        removed the old name and stopped starting from a random layout by
+        default. Asking for the random start keeps plots as they were in 1.9.
+        """
+        import inspect
+
+        if "metric_mds" in inspect.signature(mds_class).parameters:
+            return {"metric": "precomputed", "init": "random"}
+        # 4 is the default in these versions; 1.7 warns unless it is given.
+        return {"dissimilarity": "precomputed", "n_init": 4}
 
     # ------------------------------------------------------------------
     # Spectral clustering with eigengap auto-K

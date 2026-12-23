@@ -850,6 +850,58 @@ class TestDimensionalityReduction:
         coords = svc._reduce_dimensions(dist, "mds", 42)
         assert coords.shape == (10, 2)
 
+    def test_mds_matches_random_start_smacof_without_warnings(
+        self, default_args
+    ):
+        import inspect
+        import warnings
+
+        from sklearn.manifold import MDS, smacof
+
+        rng = np.random.default_rng(0)
+        upper = np.triu(rng.integers(1, 12, size=(12, 12)) * 2.0, 1)
+        dist = upper + upper.T
+        renamed = "metric_mds" in inspect.signature(MDS).parameters
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", FutureWarning)
+            if renamed and inspect.signature(MDS).parameters["n_init"].default != 1:
+                # scikit-learn 1.8 warns about its own changing n_init default.
+                warnings.filterwarnings("ignore", message=".*n_init.*")
+            coords = TreeSpace(default_args)._reduce_dimensions(dist, "mds", 42)
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            n_init = MDS().n_init if renamed else 4
+            expected, _ = smacof(
+                dist,
+                n_components=2,
+                n_init=4 if n_init == "warn" else n_init,
+                random_state=42,
+                eps=MDS().eps,
+                normalized_stress="auto",
+            )
+        np.testing.assert_allclose(coords, expected)
+
+    def test_mds_options_for_old_and_new_scikit_learn(self):
+        class OldMDS:
+            def __init__(self, n_components=2, *, metric=True, n_init=4,
+                         random_state=None, dissimilarity="euclidean"):
+                pass
+
+        class NewMDS:
+            def __init__(self, n_components=2, *, metric_mds=True, n_init=1,
+                         init="classical_mds", random_state=None,
+                         metric="euclidean"):
+                pass
+
+        old = TreeSpace._mds_options(OldMDS)
+        new = TreeSpace._mds_options(NewMDS)
+        assert old == {"dissimilarity": "precomputed", "n_init": 4}
+        assert new == {"metric": "precomputed", "init": "random"}
+        OldMDS(**old)
+        NewMDS(**new)
+
     def test_tsne_output_shape(self, default_args):
         svc = TreeSpace(default_args)
         trees = svc._parse_trees_from_source(GENE_TREES)
