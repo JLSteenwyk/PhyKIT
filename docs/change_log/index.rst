@@ -6,7 +6,7 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
-**Unreleased**:
+**2.13.0**:
 
 * Add ``locus_metrics`` (alias: ``score_loci``) to score many loci with one
   command. It reports taxon occupancy, length, informative and variable sites,
