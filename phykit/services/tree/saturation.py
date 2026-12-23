@@ -193,9 +193,24 @@ class Saturation(Tree):
             standard_combo_order=True,
         )
 
-        # calculate slope while fitting the y-intercept to zero.
-        # This follows Jeffroy et al. (fig 2):
-        # https://www.cell.com/trends/genetics/fulltext/S0168-9525(06)00051-5
+        x, y, slope = self.fit_slope_through_origin(
+            patristic_distances, uncorrected_distances
+        )
+
+        if self.plot:
+            self._plot_saturation_scatter(x, y, slope)
+
+        self.print_res(
+            self.verbose, combos, uncorrected_distances, patristic_distances, slope
+        )
+
+    @staticmethod
+    def fit_slope_through_origin(patristic_distances, uncorrected_distances):
+        """Return the finite distance pairs and their slope.
+
+        The y-intercept is fixed at zero, following Jeffroy et al. (fig 2):
+        https://www.cell.com/trends/genetics/fulltext/S0168-9525(06)00051-5
+        """
         x = np.asarray(patristic_distances, dtype=float)
         y = np.asarray(uncorrected_distances, dtype=float)
         finite_mask = np.isfinite(x) & np.isfinite(y)
@@ -204,13 +219,7 @@ class Saturation(Tree):
 
         denom = float(np.dot(x, x))
         slope = float(np.dot(x, y) / denom) if denom != 0.0 else 0.0
-
-        if self.plot:
-            self._plot_saturation_scatter(x, y, slope)
-
-        self.print_res(
-            self.verbose, combos, uncorrected_distances, patristic_distances, slope
-        )
+        return x, y, slope
 
     def process_args(self, args) -> dict[str, str]:
         from ...helpers.plot_config import PlotConfig

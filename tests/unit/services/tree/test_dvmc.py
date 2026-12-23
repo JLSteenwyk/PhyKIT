@@ -32,6 +32,23 @@ def args():
     return Namespace(**kwargs)
 
 
+CLOCK_LIKE_TREES = [
+    "((a:0.1,b:0.1):0.2,(c:0.15,d:0.15):0.15);",
+    "((a:0.1,b:0.1):0.23,(c:0.2,d:0.2):0.13,(e:0.3,f:0.3):0.03);",
+]
+
+
+@pytest.mark.parametrize("newick", CLOCK_LIKE_TREES)
+def test_clock_like_tree_is_zero_despite_rounding(newick, tmp_path, capsys):
+    path = tmp_path / "clock.tre"
+    path.write_text(newick)
+    service = DVMC(Namespace(tree=str(path)))
+
+    service.run()
+    assert float(capsys.readouterr().out) == 0.0
+    assert round(service.determine_dvmc(Phylo.read(path, "newick")), 4) == 0.0
+
+
 class TestDVMC(object):
     def test_init_sets_tree_file_path(self, args):
         d = DVMC(args)

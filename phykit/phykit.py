@@ -609,6 +609,10 @@ class Phykit:
                     - extract query fasta entry from multi-fasta file
                 gc_content (alias: gc)
                     - calculate GC content of a fasta entries or entries thereof
+                locus_metrics (alias: score_loci)
+                    - score many loci at once and filter them by
+                      information content, composition, clock-likeness,
+                      taxon occupancy, and other metrics
                 mask_alignment (alias: mask_aln; mask)
                     - mask alignment sites based on thresholds
                 plot_alignment_qc (alias: plot_qc; paqc)
@@ -1834,6 +1838,105 @@ class Phykit:
         )
         _add_json_argument(parser)
         _run_service(parser, argv, GCContent)
+
+    @staticmethod
+    def locus_metrics(argv):
+        parser = _new_parser(
+            description=_dedent(
+                f"""\
+                {help_header}
+
+                Score every locus in a dataset with one command and,
+                optionally, report which loci pass chosen cutoffs.
+
+                Provide a list of alignments, a list of gene trees, or
+                both. Each alignment is paired with the tree on the
+                same line of the other list. The result is a table with
+                one row per locus. Values match the single-file commands
+                (e.g., phykit dvmc) and are NA when undefined.
+
+                Aliases:
+                  locus_metrics, score_loci
+                Command line interfaces:
+                  pk_locus_metrics, pk_score_loci
+
+                Usage:
+                phykit locus_metrics -a <alignment_list> -t <tree_list>
+                  [-m/--metrics <list>]
+                  [--min <metric> <value>] [--max <metric> <value>]
+                  [-e/--exclude-gaps] [-o/--output-prefix <prefix>] [--json]
+
+                Example:
+                phykit locus_metrics -a alignments.txt -t trees.txt
+                  --min occupancy 0.7 --min pis 100
+                  --max rcv 0.35 --max dvmc p75 -o loci
+
+                Options
+                =====================================================
+                -a/--alignment-list         file listing alignment paths,
+                                            one per line. Paths are
+                                            relative to the working
+                                            directory or absolute.
+
+                -t/--tree-list              file listing gene-tree paths,
+                                            one per line, in the same
+                                            order as the alignments
+
+                -m/--metrics                comma-separated metrics to
+                                            report (default: all that
+                                            the inputs allow)
+
+                --min                       keep loci whose metric is at
+                                            least this value. Repeatable.
+                                            Use pN for the Nth percentile
+                                            across loci (e.g., p25).
+
+                --max                       keep loci whose metric is at
+                                            most this value. Repeatable.
+                                            Accepts pN, as in --min.
+
+                -e/--exclude-gaps           ignore gapped sites in
+                                            pairwise_identity and the
+                                            saturation metrics
+
+                -o/--output-prefix          write <prefix>.tsv and, with
+                                            --min or --max,
+                                            <prefix>.kept_alignments.txt
+                                            and <prefix>.kept_trees.txt
+                                            (default: print the table)
+
+                --json                      output results as JSON
+
+                Metrics (alias)
+                =====================================================
+                From either input:
+                  number_of_taxa (taxa), occupancy (occ)
+                From alignments:
+                  alignment_length (al),
+                  alignment_length_no_gaps (alng),
+                  parsimony_informative_sites (pis),
+                  percent_parsimony_informative_sites (percent_pis),
+                  variable_sites (vs),
+                  percent_variable_sites (percent_vs),
+                  gc_content (gc), rcv, pairwise_identity (pi)
+                From trees:
+                  evolutionary_rate (evo_rate), treeness (tness), dvmc,
+                  lb_score_sd, mean_support (support)
+                From both:
+                  treeness_over_rcv (toverr), saturation_slope (sat),
+                  saturation_distance_from_one
+                """
+            ),
+        )
+        parser.add_argument("-a", "--alignment-list", type=str, default=None, help=SUPPRESS, metavar="")
+        parser.add_argument("-t", "--tree-list", type=str, default=None, help=SUPPRESS, metavar="")
+        parser.add_argument("-m", "--metrics", type=str, default=None, help=SUPPRESS, metavar="")
+        parser.add_argument("--min", nargs=2, action="append", default=None, help=SUPPRESS, metavar=("METRIC", "VALUE"))
+        parser.add_argument("--max", nargs=2, action="append", default=None, help=SUPPRESS, metavar=("METRIC", "VALUE"))
+        parser.add_argument("-e", "--exclude-gaps", action="store_true", help=SUPPRESS)
+        parser.add_argument("-o", "--output-prefix", type=str, default=None, help=SUPPRESS, metavar="")
+        _add_json_argument(parser)
+        _run_service(parser, argv, LocusMetrics)
 
     @staticmethod
     def mask_alignment(argv):
@@ -10799,6 +10902,10 @@ def faidx(argv=None):
 
 def gc_content(argv=None):
     Phykit.gc_content(_cli_argv())
+
+
+def locus_metrics(argv=None):
+    Phykit.locus_metrics(_cli_argv())
 
 
 def mask_alignment(argv=None):

@@ -37,6 +37,8 @@ ALIAS_TO_HANDLER: dict[str, str] = {
     "get_entry": "faidx",
     "ge": "faidx",
     "gc": "gc_content",
+    "locus_metrics": "locus_metrics",
+    "score_loci": "locus_metrics",
     "mask_aln": "mask_alignment",
     "mask": "mask_alignment",
     "plot_qc": "plot_alignment_qc",

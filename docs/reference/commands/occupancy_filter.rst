@@ -33,6 +33,9 @@ taxa in your dataset are present in at least N genes before concatenation
 or downstream analysis. For FASTA files, sequences of removed taxa are
 dropped. For tree files, tips of removed taxa are pruned.
 
+To remove loci that contain too few taxa instead, use ``--min occupancy`` in
+:doc:`locus_metrics`.
+
 **Example:** Given 10 alignment files and ``-t 0.5`` (the default), only
 taxa present in at least 5 of the 10 alignments will be retained. New
 filtered alignment files are written with the removed taxa excluded.

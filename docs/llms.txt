@@ -35,6 +35,7 @@ Documentation version: 2.12.0
 - [alignment_subsample](https://jlsteenwyk.com/PhyKIT/reference/commands/alignment_subsample.html): Randomly subsample genes, partitions, or sites
 - [create_concatenation_matrix](https://jlsteenwyk.com/PhyKIT/reference/commands/create_concatenation_matrix.html): Concatenate multiple alignments into a supermatrix
 - [faidx](https://jlsteenwyk.com/PhyKIT/reference/commands/faidx.html): Extract entries from FASTA files
+- [locus_metrics](https://jlsteenwyk.com/PhyKIT/reference/commands/locus_metrics.html): Score every locus in a dataset at once and filter loci by information content, composition, clock-likeness, occupancy, and other metrics
 - [mask_alignment](https://jlsteenwyk.com/PhyKIT/reference/commands/mask_alignment.html): Mask sites in an alignment
 - [occupancy_filter](https://jlsteenwyk.com/PhyKIT/reference/commands/occupancy_filter.html): Filter alignments or trees by cross-file taxon occupancy (works with both FASTA and Newick)
 - [rename_fasta_entries](https://jlsteenwyk.com/PhyKIT/reference/commands/rename_fasta_entries.html): Rename entries in a FASTA file

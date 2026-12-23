@@ -11,6 +11,13 @@ def print_json(*args, **kwargs):
     return _print_json(*args, **kwargs)
 
 
+def _sample_standard_deviation(total: float, total_sq: float, count: int) -> float:
+    mean = total / count
+    # When all distances are equal, rounding can leave this slightly below zero.
+    squared_diff_sum = max(total_sq - count * (mean * mean), 0.0)
+    return math.sqrt(squared_diff_sum / (count - 1))
+
+
 class DVMC(Tree):
     def __init__(self, args) -> None:
         parsed = self.process_args(args)
@@ -27,9 +34,7 @@ class DVMC(Tree):
             dvmc = self.determine_dvmc(tree)
         else:
             count, total, total_sq = summary
-            avg_dist = total / count
-            squared_diff_sum = total_sq - count * (avg_dist * avg_dist)
-            dvmc = math.sqrt(squared_diff_sum / (count - 1))
+            dvmc = _sample_standard_deviation(total, total_sq, count)
         if self.json_output:
             print_json(dict(dvmc=round(dvmc, 4)))
             return
@@ -59,11 +64,8 @@ class DVMC(Tree):
         for distance in distances:
             total += distance
             total_sq += distance * distance
-        avg_dist = total / num_spp
 
-        squared_diff_sum = total_sq - num_spp * (avg_dist * avg_dist)
-
-        return math.sqrt(squared_diff_sum / (num_spp - 1))
+        return _sample_standard_deviation(total, total_sq, num_spp)
 
     @staticmethod
     def _determine_dvmc_standard_tree(tree):
@@ -101,6 +103,4 @@ class DVMC(Tree):
         if count < 2:
             return None
 
-        avg_dist = total / count
-        squared_diff_sum = total_sq - count * (avg_dist * avg_dist)
-        return math.sqrt(squared_diff_sum / (count - 1))
+        return _sample_standard_deviation(total, total_sq, count)
