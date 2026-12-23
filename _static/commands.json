@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "phykit_version": "2.12.0",
+  "phykit_version": "2.13.0",
   "generated_from": [
     "phykit/cli_registry.py",
     "live argparse parsers",
@@ -10103,6 +10103,221 @@
         "stderr": "Diagnostics and warnings; invalid command syntax exits with status 2.",
         "file_options": [
           "--output"
+        ],
+        "json": {
+          "available": true,
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": [
+              "object",
+              "array"
+            ],
+            "description": "Command-specific fields are documented on the canonical page and in checked examples."
+          },
+          "examples": []
+        }
+      }
+    },
+    {
+      "canonical": "locus_metrics",
+      "handler": "locus_metrics",
+      "aliases": [
+        "score_loci"
+      ],
+      "entry_points": [
+        "pk_locus_metrics",
+        "pk_score_loci"
+      ],
+      "title": "Locus metrics",
+      "summary": "Score every locus in a dataset at once and filter loci by information content, composition, clock-likeness, occupancy, and other metrics",
+      "categories": [
+        "Alignment & dataset utilities"
+      ],
+      "page": "reference/commands/locus_metrics.rst",
+      "documentation": {
+        "purpose": "Calculate per-locus alignment and gene-tree metrics for a whole dataset and report which loci pass chosen cutoffs.",
+        "use_cases": [
+          "Filter or subsample loci before concatenation or summary-method inference",
+          "Compare information content, composition, clock-likeness, support, saturation, and taxon occupancy across loci",
+          "Test how sensitive an analysis is to locus-filtering cutoffs"
+        ],
+        "input_formats": [
+          "Text file of alignment paths, one per line, in any alignment format PhyKIT reads",
+          "Text file of Newick gene-tree paths, one per line, in the same order as the alignments"
+        ],
+        "outputs": [
+          "TSV with one row per locus, printed or written to <prefix>.tsv",
+          "Lists of the alignments and trees of loci that passed",
+          "Optional JSON with the same rows, cutoffs, and counts"
+        ],
+        "errors": [
+          "Alignment and tree lists that differ in length or appear to be in different orders",
+          "Missing or unreadable files, all reported together",
+          "Tree tips that are absent from the paired alignment",
+          "Metrics that need an input that was not supplied",
+          "An output path that would overwrite an input list"
+        ],
+        "limitations": [
+          "Taxon names must match across files for occupancy to be meaningful",
+          "Pairing by line cannot be checked when alignment and tree file names are unrelated",
+          "DVMC depends on where each gene tree is rooted",
+          "Nucleotide alignments with ambiguity codes such as R or Y are read as protein"
+        ],
+        "scientific_interpretation": "Cutoffs are dataset-specific. Percentile cutoffs and repeated runs show how much a result depends on the choice.",
+        "validation": [
+          "Integration tests compare every column with the matching single-file command"
+        ],
+        "citations": [
+          "Steenwyk et al. 2021, Bioinformatics, doi:10.1093/bioinformatics/btab096"
+        ],
+        "examples": [
+          "phykit locus_metrics -a alignments.txt -t trees.txt --min occupancy 0.7 --min pis 100 --max rcv 0.35 --max dvmc p75 -o loci"
+        ],
+        "related_commands": [
+          "create_concatenation_matrix",
+          "occupancy_filter",
+          "parsimony_informative_sites",
+          "relative_composition_variability",
+          "treeness",
+          "degree_of_violation_of_a_molecular_clock",
+          "long_branch_score",
+          "saturation"
+        ],
+        "related_tutorials": [
+          "tutorials/pages/01-summarizing-information-content.rst"
+        ]
+      },
+      "arguments": [
+        {
+          "name": "alignment_list",
+          "flags": [
+            "-a",
+            "--alignment-list"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "str",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": "",
+          "action": "_StoreAction"
+        },
+        {
+          "name": "tree_list",
+          "flags": [
+            "-t",
+            "--tree-list"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "str",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": "",
+          "action": "_StoreAction"
+        },
+        {
+          "name": "metrics",
+          "flags": [
+            "-m",
+            "--metrics"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "str",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": "",
+          "action": "_StoreAction"
+        },
+        {
+          "name": "min",
+          "flags": [
+            "--min"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": 2,
+          "default": null,
+          "choices": null,
+          "metavar": [
+            "METRIC",
+            "VALUE"
+          ],
+          "action": "_AppendAction"
+        },
+        {
+          "name": "max",
+          "flags": [
+            "--max"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": 2,
+          "default": null,
+          "choices": null,
+          "metavar": [
+            "METRIC",
+            "VALUE"
+          ],
+          "action": "_AppendAction"
+        },
+        {
+          "name": "exclude_gaps",
+          "flags": [
+            "-e",
+            "--exclude-gaps"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        },
+        {
+          "name": "output_prefix",
+          "flags": [
+            "-o",
+            "--output-prefix"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "str",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "metavar": "",
+          "action": "_StoreAction"
+        },
+        {
+          "name": "json",
+          "flags": [
+            "--json"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        }
+      ],
+      "documentation_url": "reference/commands/locus_metrics.html",
+      "output_contract": {
+        "stdout": "Structured JSON with --json; otherwise command-specific text or data.",
+        "stderr": "Diagnostics and warnings; invalid command syntax exits with status 2.",
+        "file_options": [
+          "--output-prefix"
         ],
         "json": {
           "available": true,

@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/change_log/index.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=84389e84"></script>
+      <script src="../_static/documentation_options.js?v=f5edd4dd"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -171,6 +171,17 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to PhyKIT are summarized here.</p>
+<p><strong>2.13.0</strong>:</p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">locus_metrics</span></code> (alias: <code class="docutils literal notranslate"><span class="pre">score_loci</span></code>) to score many loci with one
+command. It reports taxon occupancy, length, informative and variable sites,
+composition, treeness, DVMC, long-branch score, support, and saturation in one
+table. <code class="docutils literal notranslate"><span class="pre">--min</span></code> and <code class="docutils literal notranslate"><span class="pre">--max</span></code> filter loci by value or percentile and write
+lists of the loci that pass, ready for <code class="docutils literal notranslate"><span class="pre">create_concatenation_matrix</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">degree_of_violation_of_a_molecular_clock</span></code> no longer fails with <code class="docutils literal notranslate"><span class="pre">math</span>
+<span class="pre">domain</span> <span class="pre">error</span></code> on some trees whose tips are all equally distant from the root.
+It now reports 0.</p></li>
+</ul>
 <p><strong>2.12.0</strong>:</p>
 <ul class="simple">
 <li><p>All multi-word options now use hyphens: <code class="docutils literal notranslate"><span class="pre">--trait-data</span></code>,

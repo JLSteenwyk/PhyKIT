@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/reference/commands/occupancy_filter.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=84389e84"></script>
+      <script src="../../_static/documentation_options.js?v=f5edd4dd"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -97,6 +97,7 @@
 <li class="toctree-l4"><a class="reference internal" href="alignment_subsample.html">Alignment subsampling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="create_concatenation_matrix.html">Create concatenation matrix</a></li>
 <li class="toctree-l4"><a class="reference internal" href="faidx.html">Faidx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="locus_metrics.html">Locus metrics</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mask_alignment.html">Mask alignment</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Occupancy filter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="rename_fasta_entries.html">Rename FASTA entries</a></li>
@@ -307,6 +308,8 @@ copies of each input file.</p>
 taxa in your dataset are present in at least N genes before concatenation
 or downstream analysis. For FASTA files, sequences of removed taxa are
 dropped. For tree files, tips of removed taxa are pruned.</p>
+<p>To remove loci that contain too few taxa instead, use <code class="docutils literal notranslate"><span class="pre">--min</span> <span class="pre">occupancy</span></code> in
+<a class="reference internal" href="locus_metrics.html"><span class="doc">Locus metrics</span></a>.</p>
 <p><strong>Example:</strong> Given 10 alignment files and <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">0.5</span></code> (the default), only
 taxa present in at least 5 of the 10 alignments will be retained. New
 filtered alignment files are written with the removed taxa excluded.</p>

@@ -6,6 +6,17 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**2.13.0**:
+
+* Add ``locus_metrics`` (alias: ``score_loci``) to score many loci with one
+  command. It reports taxon occupancy, length, informative and variable sites,
+  composition, treeness, DVMC, long-branch score, support, and saturation in one
+  table. ``--min`` and ``--max`` filter loci by value or percentile and write
+  lists of the loci that pass, ready for ``create_concatenation_matrix``.
+* ``degree_of_violation_of_a_molecular_clock`` no longer fails with ``math
+  domain error`` on some trees whose tips are all equally distant from the root.
+  It now reports 0.
+
 **2.12.0**:
 
 * All multi-word options now use hyphens: ``--trait-data``,
