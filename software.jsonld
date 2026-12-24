@@ -5,7 +5,7 @@
   "name": "PhyKIT",
   "version": "2.13.0",
   "description": "PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution.",
-  "url": "https://jlsteenwyk.com/PhyKIT/index.html",
+  "url": "https://jlsteenwyk.com/PhyKIT/",
   "codeRepository": "https://github.com/JLSteenwyk/PhyKIT",
   "programmingLanguage": "Python",
   "license": "https://opensource.org/licenses/MIT",

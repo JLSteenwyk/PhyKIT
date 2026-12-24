@@ -15,11 +15,11 @@ Documentation version: 2.13.0
 
 ## Start
 
-- [Installation and first analysis](https://jlsteenwyk.com/PhyKIT/getting_started/index.html)
-- [Input formats and shared conventions](https://jlsteenwyk.com/PhyKIT/formats/index.html)
-- [Tutorials](https://jlsteenwyk.com/PhyKIT/tutorials/index.html)
-- [Troubleshooting](https://jlsteenwyk.com/PhyKIT/troubleshooting/index.html)
-- [Glossary](https://jlsteenwyk.com/PhyKIT/glossary/index.html)
+- [Installation and first analysis](https://jlsteenwyk.com/PhyKIT/getting_started/)
+- [Input formats and shared conventions](https://jlsteenwyk.com/PhyKIT/formats/)
+- [Tutorials](https://jlsteenwyk.com/PhyKIT/tutorials/)
+- [Troubleshooting](https://jlsteenwyk.com/PhyKIT/troubleshooting/)
+- [Glossary](https://jlsteenwyk.com/PhyKIT/glossary/)
 
 ## Machine-readable resources
 
