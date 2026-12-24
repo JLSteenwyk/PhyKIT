@@ -165,7 +165,7 @@ html_context = {
             "PhyKIT topology autocorrelation describes how agreement between trees varies with genomic distance."
         ),
         "other_software/index": "Compare PhyKIT, BioKIT, and ClipKIT by their coverage of tree comparisons, trait evolution, sequence statistics, and alignment trimming.",
-        "about/index": "Project history, developers, and research background for PhyKIT.",
+        "about/index": "Learn why PhyKIT brings alignment, tree and trait analyses into one toolkit, and meet the developers behind the project.",
         "usage/index": "Complete PhyKIT command reference on one page, including command aliases and links to individual reference pages.",
         "troubleshooting/index": "PhyKIT troubleshooting guide for installation problems, file formats, and mismatched taxon names.",
         "reference/index": "Browse the PhyKIT command reference by analytical task, with links to examples, citations, and output descriptions.",
@@ -177,15 +177,32 @@ html_context = {
         "frequently_asked_questions/index": "Answers to frequently asked questions about PhyKIT, including installation and supported inputs.",
     },
     "site_url": html_baseurl,
+    # Pages whose heading alone would make a vague or very long search title.
+    "search_titles": {
+        "reference/commands/fit_continuous": "Continuous trait models (fitContinuous) — PhyKIT command",
+        "tutorials/pages/13-testing-for-rate-heterogeneity-across-phylogenetic-regimes": "Evolutionary rate heterogeneity across regimes — PhyKIT tutorial",
+        "tutorials/pages/18-visualizing-conflicting-phylogenetic-signal-with-splits-networks": "Splits networks for conflicting signal — PhyKIT tutorial",
+        "about/index": "About PhyKIT — Project history and developers",
+        "usage/index": "Every PhyKIT command on one page",
+        "tutorials/pages/11-reconstructing-ancestral-trait-values-and-mapping-them-onto-a-phylogeny": "Ancestral trait reconstruction and mapping — PhyKIT tutorial",
+    },
     "home_title": "PhyKIT — Phylogenomic analysis of alignments, trees, and traits",
     "summary": "PhyKIT is a command-line toolkit for phylogenomics. It summarizes multiple sequence alignments, compares phylogenetic trees, and models trait evolution.",
     "repository": "https://github.com/JLSteenwyk/PhyKIT",
     "publication": "https://doi.org/10.1093/bioinformatics/btab096",
 }
-# Reuse the generated catalog so page descriptions follow command summaries.
+def command_summary(item):
+    """Describe a command page, using the summary from the generated catalog."""
+    text = f"PhyKIT {item['canonical']} — {item['summary'].rstrip('.')}."
+    for extra in (" See arguments, defaults, output and examples.", " See options and examples."):
+        if len(text + extra) <= 160:
+            return text + extra
+    return text
+
+
 catalog = Path(__file__).parent / "_static" / "commands.json"
 html_context["page_summaries"].update({
-    f"reference/commands/{item['canonical']}": f"PhyKIT {item['canonical']} — {item['summary']}"
+    f"reference/commands/{item['canonical']}": command_summary(item)
     for item in json.loads(catalog.read_text(encoding="utf-8"))["commands"]
 })
 html_context["software"] = {
@@ -195,7 +212,7 @@ html_context["software"] = {
     "name": project,
     "version": release,
     "description": html_context["summary"],
-    "url": html_baseurl + "index.html",
+    "url": html_baseurl,
     "codeRepository": html_context["repository"],
     "programmingLanguage": "Python",
     "license": "https://opensource.org/licenses/MIT",
@@ -326,6 +343,18 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def public_url(app, uri):
+    """Return the address other sites link to, which leaves out index.html."""
+    if uri == "index.html" or uri.endswith("/index.html"):
+        uri = uri.removesuffix("index.html")
+    return app.config.html_baseurl + uri
+
+
+def use_public_url(app, pagename, templatename, context, doctree):
+    if pagename in app.env.found_docs:
+        context["pageurl"] = public_url(app, app.builder.get_target_uri(pagename))
+
+
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
@@ -339,13 +368,14 @@ def write_discovery_files(app, exception):
     for doc in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(doc)
         entry = ElementTree.SubElement(urls, "url")
-        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+        ElementTree.SubElement(entry, "loc").text = public_url(app, uri)
     ElementTree.ElementTree(urls).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
 
 
 def setup(app):
+    app.connect("html-page-context", use_public_url)
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
     # Only the hosted docs should load the shared GA4 configuration.

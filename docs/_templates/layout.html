@@ -1,11 +1,20 @@
 {% extends "!layout.html" %}
 
-{% block htmltitle %}
-{% if pagename == master_doc %}
-<title>{{ home_title|e }}</title>
-{% else %}
-{{ super() }}
+{# Say what kind of page it is, so a command and a category never share a title. #}
+{% set page_label = title|default("")|striptags %}
+{% set page_kind = project %}
+{% if pagename.startswith("reference/categories/") %}
+{% set page_label = page_label ~ " commands" %}
+{% elif pagename.startswith("reference/commands/") %}
+{% set page_kind = project ~ " command" %}
+{% elif pagename.startswith("tutorials/pages/") %}
+{% set page_kind = project ~ " tutorial" %}
+{% if page_label.startswith("Tutorial ") %}{% set page_label = page_label.split(": ", 1)[1] %}{% endif %}
 {% endif %}
+{% set page_title = home_title if pagename == master_doc else search_titles.get(pagename, page_label ~ " — " ~ page_kind) %}
+
+{% block htmltitle %}
+<title>{{ page_title|e }}</title>
 {% endblock %}
 
 {% block extrahead %}
@@ -16,7 +25,7 @@
 {% else %}
 {% set home = pagename == master_doc %}
 {% set label = title|striptags %}
-{% set heading = home_title if home else label ~ " — " ~ project %}
+{% set heading = page_title %}
 {% set description = summary if home else page_summaries.get(pagename) %}
 {% if pagename.startswith("reference/categories/") %}
 {% set description = "Browse PhyKIT commands for " ~ label|lower ~ ", with links to the reference page for each command." %}
