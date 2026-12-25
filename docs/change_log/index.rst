@@ -11,6 +11,8 @@ Major changes to PhyKIT are summarized here.
 * ``tree_space`` works with scikit-learn 1.10, so PhyKIT no longer requires an
   earlier version. Its default MDS plot also no longer prints scikit-learn
   ``FutureWarning`` messages with version 1.9.
+* ``pairwise_identity --exclude-gaps`` is faster on large alignments that
+  contain gaps, with identical results.
 
 **2.13.0**:
 

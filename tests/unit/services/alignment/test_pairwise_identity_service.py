@@ -146,6 +146,30 @@ def test_clean_nucleotide_identity_counts_preserve_fallback_guards(monkeypatch):
     )
 
 
+@pytest.mark.parametrize("exact_limit", [1 << 24, 0])
+@pytest.mark.parametrize(
+    "symbols, gaps, is_protein",
+    [(b"ACGTN-?", b"-?*XN", False), (b"ACDEFGHIKLMNPQRSTVWYX-*", b"-?*X", True)],
+)
+def test_nongap_identity_counts_match_direct_comparisons(
+    monkeypatch, exact_limit, symbols, gaps, is_protein
+):
+    monkeypatch.setattr(
+        pairwise_identity_module, "_FLOAT32_EXACT_INTEGER_MAX", exact_limit
+    )
+    rng = np.random.default_rng(7)
+    matrix = rng.choice(np.frombuffer(symbols, dtype=np.uint8), size=(12, 300))
+
+    observed = pairwise_identity_module._nongap_identity_counts(
+        matrix, PairwiseIdentity._get_gap_lookup(is_protein)
+    )
+
+    nongap = ~np.isin(matrix, np.frombuffer(gaps, dtype=np.uint8))
+    matches = (matrix[:, None, :] == matrix[None, :, :]) & nongap[:, None, :]
+    np.testing.assert_array_equal(observed, matches.sum(axis=2))
+    assert observed.dtype == (np.float32 if exact_limit else np.int32)
+
+
 def test_small_value_summary_matches_shared_helper():
     from phykit.helpers.stats_summary import calculate_summary_statistics_from_arr
 

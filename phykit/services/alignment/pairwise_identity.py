@@ -245,6 +245,20 @@ def _clean_nucleotide_identity_counts(
     return identity_counts
 
 
+def _nongap_identity_counts(sequence_matrix, gap_lookup):
+    num_records, aln_len = sequence_matrix.shape
+    # NumPy only uses BLAS for floating-point products. Counts never exceed the
+    # alignment length, so float32 is exact up to this limit.
+    dtype = np.float32 if aln_len <= _FLOAT32_EXACT_INTEGER_MAX else np.int32
+    identity_counts = np.zeros((num_records, num_records), dtype=dtype)
+    for symbol in np.unique(sequence_matrix):
+        if gap_lookup[symbol]:
+            continue
+        symbol_mask = (sequence_matrix == symbol).astype(dtype, copy=False)
+        identity_counts += symbol_mask @ symbol_mask.T
+    return identity_counts
+
+
 def _identity_values_from_count_matrix(identity_counts, aln_len: int):
     num_records = identity_counts.shape[0]
     values = np.empty(num_records * (num_records - 1) // 2, dtype=np.float64)
@@ -740,15 +754,7 @@ class PairwiseIdentity(Alignment):
             gap_bytes = b"-?*X" if is_protein else b"-?*XN"
             if any(code in joined_bytes for code in gap_bytes):
                 gap_lookup = self._get_gap_lookup(is_protein)
-                identity_counts = np.zeros((num_records, num_records), dtype=np.int32)
-                for symbol in np.unique(sequence_matrix):
-                    if gap_lookup[symbol]:
-                        continue
-                    symbol_mask = (sequence_matrix == symbol).astype(
-                        np.int32,
-                        copy=False,
-                    )
-                    identity_counts += symbol_mask @ symbol_mask.T
+                identity_counts = _nongap_identity_counts(sequence_matrix, gap_lookup)
             else:
                 exclude_gaps = False
         else:
@@ -847,15 +853,7 @@ class PairwiseIdentity(Alignment):
             gap_bytes = b"-?*X" if is_protein else b"-?*XN"
             if any(code in joined_bytes for code in gap_bytes):
                 gap_lookup = self._get_gap_lookup(is_protein)
-                identity_counts = np.zeros((num_records, num_records), dtype=np.int32)
-                for symbol in np.unique(sequence_matrix):
-                    if gap_lookup[symbol]:
-                        continue
-                    symbol_mask = (sequence_matrix == symbol).astype(
-                        np.int32,
-                        copy=False,
-                    )
-                    identity_counts += symbol_mask @ symbol_mask.T
+                identity_counts = _nongap_identity_counts(sequence_matrix, gap_lookup)
                 condensed_counts = squareform(identity_counts, checks=False)
                 if aln_len > 0:
                     identities = (
