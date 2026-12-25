@@ -12521,6 +12521,39 @@
           "action": "_StoreAction"
         },
         {
+          "name": "verbose",
+          "flags": [
+            "-v",
+            "--verbose"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        },
+        {
+          "name": "sequence_type",
+          "flags": [
+            "--sequence-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "auto",
+          "choices": [
+            "auto",
+            "dna",
+            "protein"
+          ],
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
           "name": "json",
           "flags": [
             "--json"
@@ -25820,6 +25853,39 @@
           "nargs": null,
           "default": null,
           "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "verbose",
+          "flags": [
+            "-v",
+            "--verbose"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        },
+        {
+          "name": "sequence_type",
+          "flags": [
+            "--sequence-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "auto",
+          "choices": [
+            "auto",
+            "dna",
+            "protein"
+          ],
           "metavar": null,
           "action": "_StoreAction"
         },

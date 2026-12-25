@@ -27,7 +27,7 @@ class TestGCContent:
 import sys
 import phykit.services.alignment.gc_content as module
 assert hasattr(module.np, "__getattr__")
-assert callable(module.get_alignment_and_format)
+assert callable(module.get_sequences_and_type)
 assert "typing" not in sys.modules
 assert "numpy" not in sys.modules
 assert "Bio.Align" not in sys.modules
@@ -481,7 +481,7 @@ assert "phykit.helpers.files" not in sys.modules
     def test_run_json_summary(self, mocker):
         args = Namespace(fasta="/some/path/to/file.fa", verbose=False, json=True)
         records = _alignment([SeqRecord(Seq("ACGT"), id="a")])
-        mocker.patch("phykit.services.alignment.gc_content.get_alignment_and_format", return_value=(records, "fasta", False))
+        mocker.patch("phykit.services.alignment.gc_content.get_sequences_and_type", return_value=(records, False))
         mocked_json = mocker.patch("phykit.services.alignment.gc_content.print_json")
         service = GCContent(args)
         service.run()
@@ -491,7 +491,7 @@ assert "phykit.helpers.files" not in sys.modules
     def test_run_json_verbose(self, mocker):
         args = Namespace(fasta="/some/path/to/file.fa", verbose=True, json=True)
         records = _alignment([SeqRecord(Seq("G-C"), id="a")])
-        mocker.patch("phykit.services.alignment.gc_content.get_alignment_and_format", return_value=(records, "fasta", False))
+        mocker.patch("phykit.services.alignment.gc_content.get_sequences_and_type", return_value=(records, False))
         mocked_json = mocker.patch("phykit.services.alignment.gc_content.print_json")
         service = GCContent(args)
         service.run()
@@ -503,7 +503,7 @@ assert "phykit.helpers.files" not in sys.modules
     def test_run_exits_for_protein_alignment(self, mocker):
         args = Namespace(fasta="/some/path/to/file.fa", verbose=False, json=False)
         records = _alignment([SeqRecord(Seq("MSTV"), id="a")])
-        mocker.patch("phykit.services.alignment.gc_content.get_alignment_and_format", return_value=(records, "fasta", True))
+        mocker.patch("phykit.services.alignment.gc_content.get_sequences_and_type", return_value=(records, True))
         mocked_print = mocker.patch("builtins.print")
         service = GCContent(args)
         with pytest.raises(SystemExit) as excinfo:
@@ -625,8 +625,8 @@ assert "phykit.helpers.files" not in sys.modules
         )
         service = GCContent(args)
         mocker.patch(
-            "phykit.services.alignment.gc_content.get_alignment_and_format",
-            return_value=(records, "fasta", False),
+            "phykit.services.alignment.gc_content.get_sequences_and_type",
+            return_value=(records, False),
         )
         verbose = mocker.patch.object(service, "calculate_gc_per_sequence")
         summary = mocker.patch.object(service, "calculate_gc_total")

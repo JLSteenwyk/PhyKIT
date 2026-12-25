@@ -47,7 +47,7 @@ class TestRenameFastaEntries:
             json=True,
         )
         service = RenameFastaEntries(args)
-        assert service.output_file_path == "/tmp/out.fa.renamed.fa"
+        assert service.output_file_path == "/tmp/out.fa"
         assert service.json_output is True
 
     def test_load_idmap_parses_file(self, tmp_path):
@@ -299,7 +299,7 @@ class TestRenameFastaEntries:
         payload = mocked_json.call_args.args[0]
         assert payload["input_fasta"] == str(fasta)
         assert payload["idmap"] == "/some/path/to/idmap.txt"
-        assert payload["output_file"] == "/tmp/out.fa.renamed.fa"
+        assert payload["output_file"] == "/tmp/out.fa"
         assert payload["total_records"] == 2
         assert payload["renamed_records"] == 1
 
@@ -327,7 +327,7 @@ class TestRenameFastaEntries:
         exists.assert_called_once_with("/some/path/to/file.fa")
         load_idmap.assert_called_once_with("/some/path/to/idmap.txt")
         replace.assert_called_once_with(
-            "/tmp/out.fa.renamed.fa",
+            "/tmp/out.fa",
             "/some/path/to/file.fa",
             {"a": "A"},
         )

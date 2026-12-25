@@ -539,7 +539,8 @@ doi: 10.1093/gbe/evw179.
 		phykit aln_len <alignment> [--json]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
 *--json*: optional argument to print results as JSON
 
 ## alignment_length_no_gaps
@@ -1028,7 +1029,8 @@ G = W |br|
 H = C |br|
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
 *-c/--code*: argument to specify the recoding scheme to use |br|
 *--json*: optional argument to print results as JSON
 
@@ -4333,7 +4335,10 @@ Guidance, interpretation, and examples
    :width: 75%
 
 
-Calculate GC content of a fasta file.
+Calculate GC content of a fasta file. Sequences do not need to be aligned.
+
+GC content is the fraction of called bases (A, C, G, T, and U) that are G or C.
+Gaps, N, and ambiguity codes are not counted.
 
 GC content is negatively correlated with phylogenetic signal.
 
@@ -4348,7 +4353,8 @@ doi: 10.1093/gbe/evw179.
 		phykit gc_content <fasta> [-v/--verbose] [--json]
 
 Options: |br|
-*<fasta>*: first argument after function name should be a fasta file |br|
+*<fasta>*: first argument after function name should be a fasta file. Use ``-`` for
+standard input |br|
 *-v/--verbose*: optional argument to print the GC content of each fasta
 entry |br|
 *--json*: optional argument to print results as JSON
@@ -6436,6 +6442,8 @@ Categories: Alignment quality & statistics
 ### Runtime arguments
 
 - alignment: type=str; required=True; default=None; choices=None
+- -v, --verbose: type=boolean; required=False; default=False; choices=None
+- --sequence-type: type=string; required=False; default=auto; choices=['auto', 'dna', 'protein']
 - --json: type=boolean; required=False; default=False; choices=None
 
 ### Canonical guidance
@@ -6484,10 +6492,15 @@ doi: 10.1093/gbe/evw179 and Steenwyk et al., PLOS Biology
 
 .. code-block:: shell
 
-		phykit parsimony_informative_sites <alignment> [--json]
+		phykit parsimony_informative_sites <alignment> [-v/--verbose] [--sequence-type <auto|dna|protein>] [--json]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
+*-v/--verbose*: optional argument to print the zero-based index and
+classification of each site instead of the summary |br|
+*--sequence-type*: ``auto`` (default), ``dna``, or ``protein``. N is missing data
+in DNA and asparagine in protein alignments |br|
 *--json*: optional argument to print results as JSON
 
 ## parsimony_score
@@ -9131,8 +9144,12 @@ an alignment file.
 	phykit rename_fasta_entries <fasta> -i/--idmap <idmap> [-o/--output <output_file>] [--json]
 
 Options: |br|
-*<fasta>*: first argument after function name should be a FASTA file |br|
-*-i/--idmap*: identifier map of current FASTA names (col1) and desired FASTA names (col2) |br|
+*<fasta>*: first argument after function name should be a FASTA file. Use ``-`` for
+standard input |br|
+*-i/--idmap*: identifier map of current FASTA names (col1) and desired FASTA names (col2).
+Blank lines and lines that start with ``#`` are skipped |br|
+*-o/--output*: optional name of the output file. The default is the input name with
+``.renamed.fa`` added |br|
 *--json*: optional argument to print results as JSON
 
 ## rename_tree_tips
@@ -11856,6 +11873,8 @@ Categories: Alignment quality & statistics
 ### Runtime arguments
 
 - alignment: type=str; required=True; default=None; choices=None
+- -v, --verbose: type=boolean; required=False; default=False; choices=None
+- --sequence-type: type=string; required=False; default=auto; choices=['auto', 'dna', 'protein']
 - --json: type=boolean; required=False; default=False; choices=None
 
 ### Canonical guidance
@@ -11902,10 +11921,15 @@ doi: 10.1093/gbe/evw179.
 
 .. code-block:: shell
 
-   phykit variable_sites <alignment> [--json]
+   phykit variable_sites <alignment> [-v/--verbose] [--sequence-type <auto|dna|protein>] [--json]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
+*-v/--verbose*: optional argument to print the zero-based index and
+classification of each site instead of the summary |br|
+*--sequence-type*: ``auto`` (default), ``dna``, or ``protein``. N is missing data
+in DNA and asparagine in protein alignments |br|
 *--json*: optional argument to print results as JSON
 
 ## version

@@ -33,7 +33,7 @@ class AlignmentLength(Alignment):
 
     def process_args(self, args) -> dict[str, str]:
         return dict(
-            alignment_file_path=args.alignment,
+            alignment_file_path=self.input_path(args.alignment),
             json_output=getattr(args, "json", False),
         )
 

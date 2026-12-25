@@ -266,6 +266,15 @@ class Alignment(BaseService):
         return float(indiv_rcv_values.sum())
 
     @staticmethod
+    def input_path(file_path: str) -> str:
+        if file_path != "-":
+            return file_path
+
+        from ...helpers.files import input_path
+
+        return input_path(file_path)
+
+    @staticmethod
     def get_gap_chars(is_protein: bool = False) -> list[str]:
         if is_protein:
             return ["-", "?", "*", "X", "x"]

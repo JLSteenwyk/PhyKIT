@@ -909,7 +909,8 @@ class Phykit:
                 =====================================================
                 <alignment>                 first argument after 
                                             function name should be
-                                            an alignment file
+                                            an alignment file.
+                                            Use - for standard input
 
                 --json                      optional argument to output
                                             results as JSON
@@ -1119,9 +1120,11 @@ class Phykit:
                 =====================================================
                 <fasta>                     first argument after 
                                             function name should be
-                                            a fasta file
+                                            a fasta file.
+                                            Use - for standard input
 
-                -c/--code                   recoding scheme to use
+                -c/--code                   recoding scheme to use, or the
+                                            path to a custom scheme
 
                 --json                      optional argument to output
                                             results as JSON
@@ -1798,7 +1801,11 @@ class Phykit:
                 f"""\
                 {help_header}
                 
-                Calculate GC content of a fasta file.
+                Calculate GC content of a fasta file. Sequences do not
+                need to be aligned.
+
+                GC content is the fraction of called bases (A, C, G, T,
+                and U) that are G or C.
 
                 GC content is negatively correlated with phylogenetic signal.
 
@@ -1821,7 +1828,8 @@ class Phykit:
                 =====================================================
                 <fasta>                     first argument after 
                                             function name should be
-                                            a fasta file 
+                                            a fasta file.
+                                            Use - for standard input
             
                 -v/--verbose                optional argument to print
                                             the GC content of each fasta
@@ -2484,13 +2492,25 @@ class Phykit:
                   pk_parsimony_informative_sites, pk_pis
 
                 Usage:
-                phykit parsimony_informative_sites <alignment> [--json]
+                phykit parsimony_informative_sites <alignment> [-v/--verbose]
+                  [--sequence-type <auto|dna|protein>] [--json]
 
                 Options
                 =====================================================
                 <alignment>                 first argument after 
                                             function name should be
-                                            an alignment file
+                                            an alignment file.
+                                            Use - for standard input
+
+                -v/--verbose                optional argument to print
+                                            the zero-based index and
+                                            classification of each site
+                                            instead of the summary
+
+                --sequence-type             auto (default) detects the
+                                            alphabet. N is missing data
+                                            in DNA and asparagine in
+                                            protein alignments.
 
                 --json                      optional argument to output
                                             results as JSON
@@ -2498,6 +2518,15 @@ class Phykit:
             ),
         )
         parser.add_argument("alignment", type=str, help=SUPPRESS)
+        parser.add_argument(
+            "-v", "--verbose", action="store_true", required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "--sequence-type",
+            choices=["auto", "dna", "protein"],
+            default="auto",
+            help=SUPPRESS,
+        )
         _add_json_argument(parser)
         _run_service(parser, argv, ParsimonyInformative)
 
@@ -2695,11 +2724,14 @@ class Phykit:
                 =====================================================
                 <fasta>                     first argument after 
                                             function name should be
-                                            a fasta file
+                                            a fasta file.
+                                            Use - for standard input
 
                 -i/--idmap                  identifier map of current FASTA
                                             names (col1) and desired FASTA
-                                            names (col2)
+                                            names (col2). Blank lines and
+                                            lines that start with # are
+                                            skipped
 
                 -o/--output                 optional argument to write
                                             the renamed fasta file to.
@@ -2807,13 +2839,25 @@ class Phykit:
                   pk_variable_sites, pk_vs
 
                 Usage:
-                phykit variable_sites <alignment> [--json]
+                phykit variable_sites <alignment> [-v/--verbose]
+                  [--sequence-type <auto|dna|protein>] [--json]
 
                 Options
                 =====================================================
                 <alignment>                 first argument after 
                                             function name should be
-                                            an alignment file
+                                            an alignment file.
+                                            Use - for standard input
+
+                -v/--verbose                optional argument to print
+                                            the zero-based index and
+                                            classification of each site
+                                            instead of the summary
+
+                --sequence-type             auto (default) detects the
+                                            alphabet. N is missing data
+                                            in DNA and asparagine in
+                                            protein alignments.
 
                 --json                      optional argument to output
                                             results as JSON
@@ -2821,6 +2865,15 @@ class Phykit:
             ),
         )
         parser.add_argument("alignment", type=str, help=SUPPRESS)
+        parser.add_argument(
+            "-v", "--verbose", action="store_true", required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "--sequence-type",
+            choices=["auto", "dna", "protein"],
+            default="auto",
+            help=SUPPRESS,
+        )
         _add_json_argument(parser)
         _run_service(parser, argv, VariableSites)
 

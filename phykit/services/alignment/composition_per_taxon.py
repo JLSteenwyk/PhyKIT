@@ -17,8 +17,6 @@ _IDENTICAL_ROW_TILE_MIN_COUNT = 1_000
 _ASCII_OFFSET_BINCOUNT_MAX_ROWS = 16_384
 _COMPOSITION_SCALAR_MAX_CELLS = 8192
 _DNA_ALPHABET_BYTES = b"ACGTU"
-_NUCLEOTIDE_BYTES = b"ACGTUacgtu-Nn?*"
-_NUCLEOTIDE_CHARS = {"A", "C", "G", "T", "U", "-", "N", "?", "*"}
 
 
 class _IdenticalCompositionOutputRows(list):
@@ -146,21 +144,13 @@ def _clean_simple_fasta_sequence(sequence_parts):
     return sequence
 
 
-def _sequence_has_protein_symbols(sequence: str) -> bool:
-    try:
-        return bool(sequence.encode("ascii").translate(None, _NUCLEOTIDE_BYTES))
-    except UnicodeEncodeError:
-        return bool(set(sequence.upper()) - _NUCLEOTIDE_CHARS)
-
-
 def _read_small_simple_fasta_records(path: str):
     raw_records = []
     expected_length = None
     total_cells = 0
-    is_protein = False
 
     def append_record(record_id, sequence_parts):
-        nonlocal expected_length, total_cells, is_protein
+        nonlocal expected_length, total_cells
         sequence = _clean_simple_fasta_sequence(sequence_parts)
         sequence_length = len(sequence)
         if expected_length is None:
@@ -170,8 +160,6 @@ def _read_small_simple_fasta_records(path: str):
         total_cells += sequence_length
         if total_cells > _COMPOSITION_SCALAR_MAX_CELLS:
             return False
-        if not is_protein and _sequence_has_protein_symbols(sequence):
-            is_protein = True
         raw_records.append((record_id, sequence))
         return True
 
@@ -202,7 +190,9 @@ def _read_small_simple_fasta_records(path: str):
 
     if not raw_records:
         return None
-    return raw_records, is_protein
+    from ...helpers.files import sequences_are_protein
+
+    return raw_records, sequences_are_protein([sequence for _, sequence in raw_records])
 
 
 class CompositionPerTaxon(Alignment):

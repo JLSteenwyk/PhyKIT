@@ -831,16 +831,10 @@ assert "Bio.SeqIO.FastaIO" not in sys.modules
         assert rows[0][1] == [0.0]
         assert rows[1][1] == [1.0]
 
-    def test_parser_helpers_clean_wrapped_and_unicode_sequences(self):
+    def test_parser_helpers_clean_wrapped_sequences(self):
         assert composition_per_taxon_module._clean_simple_fasta_sequence(
             ["ac ", "g\r"]
         ) == "acg"
-        assert composition_per_taxon_module._sequence_has_protein_symbols(
-            "ACGTN-?*"
-        ) is False
-        assert composition_per_taxon_module._sequence_has_protein_symbols(
-            "ACΩT"
-        ) is True
 
     @pytest.mark.parametrize(
         "contents",

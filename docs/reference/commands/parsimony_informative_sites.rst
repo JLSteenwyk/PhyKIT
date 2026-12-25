@@ -42,8 +42,13 @@ doi: 10.1093/gbe/evw179 and Steenwyk et al., PLOS Biology
 
 .. code-block:: shell
 
-		phykit parsimony_informative_sites <alignment> [--json]
+		phykit parsimony_informative_sites <alignment> [-v/--verbose] [--sequence-type <auto|dna|protein>] [--json]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
+*-v/--verbose*: optional argument to print the zero-based index and
+classification of each site instead of the summary |br|
+*--sequence-type*: ``auto`` (default), ``dna``, or ``protein``. N is missing data
+in DNA and asparagine in protein alignments |br|
 *--json*: optional argument to print results as JSON
