@@ -4,7 +4,7 @@
 Guanine-cytosine (GC) content
 =============================
 
-GC content of an alignment
+GC content of aligned or unaligned sequences
 
 Command identity
 ----------------

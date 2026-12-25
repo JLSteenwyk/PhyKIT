@@ -104,6 +104,31 @@ identifier::
 Use unique identifiers. Gap characters are normally ``-``; the handling of
 ambiguous characters depends on the statistic being calculated.
 
+DNA and protein alignments
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PhyKIT detects the sequence type from the letters in the file. The distinction
+matters most for N, which is missing data in DNA and asparagine in proteins.
+
+Ambiguity codes such as R and Y are also amino acid letters. An alignment that
+contains only nucleotide letters and ambiguity codes is read as DNA when at least
+three quarters of its letters, not counting N, are A, C, G, T, or U. An alignment
+of only R and Y, with or without N, is also read as DNA. For ``variable_sites``
+and ``parsimony_informative_sites``, ``--sequence-type dna`` or
+``--sequence-type protein`` overrides the detection.
+
+Unaligned sequences and standard input
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``gc_content``, ``faidx``, and ``rename_fasta_entries`` accept FASTA files whose
+sequences differ in length.
+
+``alignment_length``, ``alignment_recoding``, ``gc_content``,
+``parsimony_informative_sites``, ``rename_fasta_entries``, and ``variable_sites``
+read standard input when the file name is ``-``::
+
+   cat genome.fa | phykit gc_content -
+
 Phylogenetic trees
 ------------------
 
@@ -4291,7 +4316,7 @@ Options: |br|
 
 ## gc_content
 
-Summary: GC content of an alignment
+Summary: GC content of aligned or unaligned sequences
 Handler: gc_content
 Aliases: gc
 Categories: Alignment quality & statistics
@@ -4310,7 +4335,7 @@ Categories: Alignment quality & statistics
 Guanine-cytosine (GC) content
 =============================
 
-GC content of an alignment
+GC content of aligned or unaligned sequences
 
 Command identity
 ----------------

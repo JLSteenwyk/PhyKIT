@@ -8710,15 +8710,15 @@
         "pk_gc"
       ],
       "title": "Guanine-cytosine (GC) content",
-      "summary": "GC content of an alignment",
+      "summary": "GC content of aligned or unaligned sequences",
       "categories": [
         "Alignment quality & statistics"
       ],
       "page": "reference/commands/gc_content.rst",
       "documentation": {
-        "purpose": "GC content of an alignment",
+        "purpose": "GC content of aligned or unaligned sequences",
         "use_cases": [
-          "GC content of an alignment"
+          "GC content of aligned or unaligned sequences"
         ],
         "input_formats": [],
         "outputs": [],
