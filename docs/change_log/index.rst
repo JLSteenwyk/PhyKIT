@@ -6,7 +6,7 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
-**Unreleased**:
+**2.14.0**:
 
 * ``tree_space`` works with scikit-learn 1.10, so PhyKIT no longer requires an
   earlier version. Its default MDS plot also no longer prints scikit-learn
