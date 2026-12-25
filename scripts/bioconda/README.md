@@ -2,7 +2,8 @@
 
 The `Sync Bioconda release` workflow prepares a Bioconda recipe PR after a
 stable GitHub release is published. It does not publish to PyPI, merge upstream
-PRs, or upload Conda packages. Bioconda controls review and publication.
+PRs, or upload Conda packages. The `Publish to PyPI` workflow uploads the
+package from the same GitHub release. Bioconda controls review and publication.
 
 ## One-Time Setup
 
@@ -31,10 +32,9 @@ PRs, or upload Conda packages. Bioconda controls review and publication.
 
 ## Release and Rerun
 
-Publish the package to PyPI using the existing release procedure, then publish
-the corresponding stable GitHub release with tag `X.Y.Z` or `vX.Y.Z`. Either
-publication order works if both PyPI artifacts become available within the
-retry window (30 attempts, 30 seconds between attempts, plus network time).
+Publish a stable GitHub release with tag `X.Y.Z` or `vX.Y.Z`. That starts both
+the PyPI upload and this workflow. This works if both PyPI artifacts become
+available within the retry window (30 attempts, 30 seconds between attempts, plus network time).
 Drafts do not trigger publication and prereleases are skipped. Version inputs
 containing prerelease, development, or local-version suffixes are rejected.
 

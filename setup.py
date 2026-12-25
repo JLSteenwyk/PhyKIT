@@ -63,9 +63,6 @@ setup(
 )
 
 ## push new version to pypi
-# rm -rf dist
-# python3 -m build
-# python3 -m twine check dist/*
-# python3 -m twine upload dist/* -r pypi
+# publish a GitHub release; .github/workflows/publish-pypi.yml uploads the files
 # then push to anaconda
 #
