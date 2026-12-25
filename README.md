@@ -137,5 +137,10 @@ phykit -h
 
 ## Release Maintenance
 
+Publishing a stable GitHub release whose tag matches `phykit/version.py` starts
+[Publish to PyPI](.github/workflows/publish-pypi.yml). It builds and checks the
+wheel and source archive, uploads them to PyPI with trusted publishing (no stored
+token), and attaches the same files to the release.
+
 See the [Bioconda automation guide](scripts/bioconda/README.md) for release-triggered
 recipe synchronization, credential setup, dry runs, and failure recovery.
