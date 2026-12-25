@@ -1,3 +1,4 @@
+import io
 import time
 import subprocess
 import sys
@@ -14,6 +15,7 @@ from phykit.helpers.files import (
     FileFormat,
     _get_file_hash,
     get_alignment_and_format,
+    input_path,
     is_protein_alignment,
     read_single_column_file_to_list,
 )
@@ -236,9 +238,36 @@ assert "Bio.Align" not in sys.modules
 
         assert is_protein_alignment(alignment) is False
 
-        protein_alignment = alignment + [SimpleNamespace(seq="acgtM")]
+        protein_alignment = alignment + [SimpleNamespace(seq="acgtL")]
 
         assert is_protein_alignment(protein_alignment) is True
+
+    @pytest.mark.parametrize(
+        "sequences, is_protein",
+        [
+            (["ACGTRYN-", "acgtacgt"], False),
+            (["ACGTWSKMBDHVACGTACGTACGTACGTACGTX"], False),
+            (["RRYYN-RY", "ryryryry"], False),
+            (["ACGTACGTACGTACGTL"], True),
+            (["MKNADGW", "MKNSDGW"], True),
+            (["ACD", "AXD"], True),
+            (["XXXX", "XX-X"], True),
+            (["NNNN", "----"], False),
+        ],
+    )
+    def test_is_protein_alignment_with_ambiguity_codes(self, sequences, is_protein):
+        alignment = [SimpleNamespace(seq=sequence) for sequence in sequences]
+
+        assert is_protein_alignment(alignment) is is_protein
+
+    def test_input_path_saves_standard_input(self, monkeypatch):
+        stdin = SimpleNamespace(buffer=io.BytesIO(b">a\nACGT\n"))
+        monkeypatch.setattr("sys.stdin", stdin)
+
+        saved = Path(input_path("-"))
+
+        assert saved.read_bytes() == b">a\nACGT\n"
+        assert input_path("file.fa") == "file.fa"
 
     def test_is_protein_alignment_unicode_fallback(self):
         alignment = [SimpleNamespace(seq="ACGT\u03a9")]

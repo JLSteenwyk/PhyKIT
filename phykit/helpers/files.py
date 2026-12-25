@@ -7,10 +7,8 @@ import os
 from ..errors import PhykitUserError
 
 
-_NUCLEOTIDE_CHARS = {
-    "A", "C", "G", "T", "U", "-", "N", "?", "*"
-}
 _NUCLEOTIDE_BYTES = b"ACGTUacgtu-Nn?*"
+_AMBIGUITY_BYTES = b"RYSWKMBDHVXryswkmbdhvx"
 
 
 class FileFormat(Enum):
@@ -101,27 +99,18 @@ def _clean_fasta_sequence(sequence_parts: list[str]) -> str:
     return sequence
 
 
-def _read_fasta_alignment(file_path: str) -> _FastaAlignment:
-    records = []
-    expected_length = None
-
+def _iter_fasta_records(file_path: str):
     with open(file_path) as handle:
         record_id = None
         description = None
         sequence_parts = []
 
         for line in handle:
-            if not line:
-                continue
             if line[0] == ">":
                 if record_id is not None:
-                    sequence = _clean_fasta_sequence(sequence_parts)
-                    sequence_length = len(sequence)
-                    if expected_length is None:
-                        expected_length = sequence_length
-                    elif sequence_length != expected_length:
-                        raise ValueError("Sequences must all be the same length")
-                    records.append(_FastaRecord(record_id, description, sequence))
+                    yield _FastaRecord(
+                        record_id, description, _clean_fasta_sequence(sequence_parts)
+                    )
                 description = line[1:].strip()
                 record_id = description.split(None, 1)[0] if description else ""
                 sequence_parts = []
@@ -129,13 +118,22 @@ def _read_fasta_alignment(file_path: str) -> _FastaAlignment:
                 sequence_parts.append(line.rstrip())
 
         if record_id is not None:
-            sequence = _clean_fasta_sequence(sequence_parts)
-            sequence_length = len(sequence)
-            if expected_length is None:
-                expected_length = sequence_length
-            elif sequence_length != expected_length:
-                raise ValueError("Sequences must all be the same length")
-            records.append(_FastaRecord(record_id, description, sequence))
+            yield _FastaRecord(
+                record_id, description, _clean_fasta_sequence(sequence_parts)
+            )
+
+
+def _read_fasta_alignment(file_path: str) -> _FastaAlignment:
+    records = []
+    expected_length = None
+
+    for record in _iter_fasta_records(file_path):
+        sequence_length = len(record.seq)
+        if expected_length is None:
+            expected_length = sequence_length
+        elif sequence_length != expected_length:
+            raise ValueError("Sequences must all be the same length")
+        records.append(record)
 
     if expected_length is None:
         raise ValueError("No records found in handle")
@@ -213,20 +211,77 @@ def get_alignment_and_format(
     )
 
 
-def is_protein_alignment(alignment: "MultipleSeqAlignment") -> bool:
-    for record in alignment:
-        sequence = str(record.seq)
-        try:
-            has_non_nucleotide = bool(
-                sequence.encode("ascii").translate(None, _NUCLEOTIDE_BYTES)
-            )
-        except UnicodeEncodeError:
-            seq_set = set(sequence.upper())
-            has_non_nucleotide = bool(seq_set - _NUCLEOTIDE_CHARS)
-        if has_non_nucleotide:
-            return True
+def get_sequences_and_type(file_path: str) -> tuple[list, bool]:
+    """Read sequences that do not need to be aligned.
 
-    return False
+    FASTA records may differ in length. Other formats are read as alignments.
+    """
+    if os.path.isfile(file_path) and _detect_format_by_content(file_path) == "fasta":
+        records = list(_iter_fasta_records(file_path))
+        return records, is_protein_alignment(records)
+
+    alignment, _, is_protein = get_alignment_and_format(file_path)
+    return alignment, is_protein
+
+
+def input_path(file_path: str) -> str:
+    """Return a readable path, saving standard input to a file when given ``-``.
+
+    Format detection reads its input more than once, which a pipe cannot do.
+    """
+    if file_path != "-":
+        return file_path
+
+    import atexit
+    import shutil
+    import sys
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(prefix="phykit-stdin-", delete=False) as saved:
+        atexit.register(os.unlink, saved.name)
+        shutil.copyfileobj(sys.stdin.buffer, saved)
+    return saved.name
+
+
+def is_protein_alignment(alignment: "MultipleSeqAlignment") -> bool:
+    return sequences_are_protein([str(record.seq) for record in alignment])
+
+
+def sequences_are_protein(sequences: list[str]) -> bool:
+    """Classify sequences together, allowing for nucleotide ambiguity codes.
+
+    The IUPAC ambiguity codes are also amino acid letters. Sequences that
+    contain them are nucleotide when at least three quarters of these letters
+    are unambiguous bases, or when they use only R and Y, as in RY-recoded
+    alignments. Short peptides made of the shared letters fall below that.
+    """
+    has_other = False
+    for sequence in sequences:
+        try:
+            other = sequence.encode("ascii").translate(None, _NUCLEOTIDE_BYTES)
+        except UnicodeEncodeError:
+            return True
+        if other:
+            has_other = True
+            if other.translate(None, _AMBIGUITY_BYTES):
+                return True
+    if not has_other:
+        return False
+
+    def count(letters):
+        return sum(
+            sequence.count(letter)
+            for sequence in sequences
+            for letter in letters + letters.lower()
+        )
+
+    bases = count("ACGTU")
+    purines_and_pyrimidines = count("RY")
+    other_codes = count("SWKMBDHV")
+    if bases and bases >= 3 * (purines_and_pyrimidines + other_codes):
+        return False
+    only_r_and_y = purines_and_pyrimidines and not bases and not other_codes
+    return not only_r_and_y
 
 
 def read_single_column_file_to_list(single_col_file_path: str) -> list:

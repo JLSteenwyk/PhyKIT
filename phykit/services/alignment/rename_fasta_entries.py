@@ -32,6 +32,10 @@ class RenameFastaEntries(Alignment):
             print("FASTA file path corresponds to no such file. Please check the path.")
             sys.exit(2)
 
+        if os.path.realpath(self.fasta) == os.path.realpath(self.output_file_path):
+            print("Output file must differ from the input FASTA file.")
+            sys.exit(2)
+
         idmap = self.load_idmap(self.idmap)
         renamed_count, total_records = self.replace_ids_in_file_and_write(
             self.output_file_path,
@@ -51,9 +55,10 @@ class RenameFastaEntries(Alignment):
             )
 
     def process_args(self, args) -> dict[str, str]:
-        output_file_path = f"{args.output or args.fasta}.renamed.fa"
+        default_output = "renamed.fa" if args.fasta == "-" else f"{args.fasta}.renamed.fa"
+        output_file_path = args.output or default_output
         return dict(
-            fasta=args.fasta,
+            fasta=self.input_path(args.fasta),
             idmap=args.idmap,
             output_file_path=output_file_path,
             json_output=getattr(args, "json", False),
@@ -65,6 +70,8 @@ class RenameFastaEntries(Alignment):
                 idmap = {}
                 split = str.split
                 for line in f:
+                    if not line.strip() or line.lstrip().startswith("#"):
+                        continue
                     key, val = split(line)
                     idmap[key] = val
                 return idmap

@@ -6,13 +6,34 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
-**Unreleased**:
+**2.14.0**:
 
 * ``tree_space`` works with scikit-learn 1.10, so PhyKIT no longer requires an
   earlier version. Its default MDS plot also no longer prints scikit-learn
   ``FutureWarning`` messages with version 1.9.
 * ``pairwise_identity --exclude-gaps`` is faster on large alignments that
   contain gaps, with identical results.
+* DNA alignments that contain ambiguity codes such as R or Y are now read as DNA.
+  Previously, one ambiguity code made PhyKIT treat the alignment as protein, so N
+  counted as a character state instead of missing data. **Results change for DNA
+  alignments that contain both ambiguity codes and N** in commands that treat N
+  differently for DNA and protein, such as ``variable_sites``,
+  ``parsimony_informative_sites``, ``alignment_entropy``, ``rcv``, and
+  ``pairwise_identity --exclude-gaps``. ``gc_content`` and ``codon_dnds`` no
+  longer reject these alignments.
+* ``gc_content`` accepts unaligned FASTA files, such as genomes and coding
+  sequences.
+* ``variable_sites`` and ``parsimony_informative_sites`` have a ``--verbose``
+  option that classifies each site and a ``--sequence-type`` option.
+* ``alignment_length``, ``alignment_recoding``, ``gc_content``,
+  ``parsimony_informative_sites``, ``rename_fasta_entries``, and
+  ``variable_sites`` read standard input when the file is ``-``.
+* The built-in ``alignment_recoding`` schemes work when PhyKIT is installed with
+  pip. Their table files were missing from the installed package. Custom tables
+  can now be given by a relative path.
+* ``rename_fasta_entries --output`` writes to the name it is given. **Previously it
+  added .renamed.fa to that name.** Blank lines and comments in the
+  identifier map are skipped.
 
 **2.13.0**:
 

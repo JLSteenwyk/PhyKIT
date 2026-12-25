@@ -129,6 +129,7 @@ G = W |br|
 H = C |br|
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
 *-c/--code*: argument to specify the recoding scheme to use |br|
 *--json*: optional argument to print results as JSON

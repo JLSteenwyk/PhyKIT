@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from ._site_classes import classify_sites, print_site_classes, site_class_rows
 from .base import Alignment
 from ...helpers._lazy_numpy import LazyNumpy as _LazyNumpy
 
@@ -115,30 +116,47 @@ def _count_parsimony_informative_sites_scalar(
 class ParsimonyInformative(Alignment):
     def __init__(self, args) -> None:
         parsed = self.process_args(args)
-        super().__init__(alignment_file_path=parsed["alignment_file_path"])
+        super().__init__(
+            alignment_file_path=parsed["alignment_file_path"],
+            verbose=parsed["verbose"],
+        )
+        self.sequence_type = parsed["sequence_type"]
         self.json_output = parsed["json_output"]
 
     def run(self):
         alignment, _, is_protein = self.get_alignment_and_format()
+        if self.sequence_type != "auto":
+            is_protein = self.sequence_type == "protein"
+
+        labels = None
+        if self.verbose:
+            labels = classify_sites(alignment, self.get_gap_chars(is_protein))
+            if not self.json_output:
+                print_site_classes(labels)
+                return
+
         pi_sites, aln_len, pi_sites_per = self.calculate_parsimony_informative_sites(
             alignment, is_protein
         )
 
         if self.json_output:
-            print_json(
-                dict(
-                    parsimony_informative_sites=pi_sites,
-                    alignment_length=aln_len,
-                    percent_parsimony_informative_sites=round(pi_sites_per, 4),
-                )
+            payload = dict(
+                parsimony_informative_sites=pi_sites,
+                alignment_length=aln_len,
+                percent_parsimony_informative_sites=round(pi_sites_per, 4),
             )
+            if labels is not None:
+                payload["sites"] = site_class_rows(labels)
+            print_json(payload)
             return
 
         print(f"{pi_sites}\t{aln_len}\t{round(pi_sites_per, 4)}")
 
     def process_args(self, args) -> dict[str, str]:
         return dict(
-            alignment_file_path=args.alignment,
+            alignment_file_path=self.input_path(args.alignment),
+            verbose=getattr(args, "verbose", False),
+            sequence_type=getattr(args, "sequence_type", "auto"),
             json_output=getattr(args, "json", False),
         )
 

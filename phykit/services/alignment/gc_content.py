@@ -13,21 +13,22 @@ def print_json(*args, **kwargs):
     return _print_json(*args, **kwargs)
 
 
-def get_alignment_and_format(*args, **kwargs):
-    from ...helpers.files import get_alignment_and_format as _get_alignment_and_format
+def get_sequences_and_type(*args, **kwargs):
+    from ...helpers.files import get_sequences_and_type as _get_sequences_and_type
 
-    return _get_alignment_and_format(*args, **kwargs)
+    return _get_sequences_and_type(*args, **kwargs)
 
 
 np = _LazyNumpy()
 _DNA_VALID_LOOKUP = None
 _PROTEIN_VALID_LOOKUP = None
 _GC_LOOKUP = None
-_DNA_INVALID_BYTES = b"-?*XNxn"
+# GC content is a fraction of the called bases, so ambiguity codes do not count.
+_DNA_INVALID_BYTES = b"-?*XNRYSWKMBDHVxnryswkmbdhv"
 _PROTEIN_INVALID_BYTES = b"-?*Xx"
-_DNA_INVALID_CHARS = "-?*XN"
+_DNA_INVALID_CHARS = "-?*XNRYSWKMBDHV"
 _PROTEIN_INVALID_CHARS = "-?*X"
-_DNA_INVALID_COUNT_CHARS = "-?*XNxn"
+_DNA_INVALID_COUNT_CHARS = _DNA_INVALID_BYTES.decode("ascii")
 _PROTEIN_INVALID_COUNT_CHARS = "-?*Xx"
 _INVALID_SCAN_BYTES = 4096
 _GC_TOTAL_SCALAR_MAX_BYTES = 8192
@@ -46,7 +47,7 @@ def _get_valid_lookup(is_protein: bool):
 
     if _DNA_VALID_LOOKUP is None:
         lookup = np.ones(256, dtype=np.bool_)
-        lookup[np.frombuffer("-?*XNxn".encode("ascii"), dtype=np.uint8)] = False
+        lookup[np.frombuffer(_DNA_INVALID_BYTES, dtype=np.uint8)] = False
         _DNA_VALID_LOOKUP = lookup
     return _DNA_VALID_LOOKUP
 
@@ -281,7 +282,7 @@ class GCContent(Alignment):
         self.json_output = parsed["json_output"]
 
     def run(self):
-        records, _, is_protein = get_alignment_and_format(self.fasta)
+        records, is_protein = get_sequences_and_type(self.fasta)
 
         if is_protein:
             print("GC content can't be calculated for protein sequences")
@@ -318,7 +319,7 @@ class GCContent(Alignment):
 
     def process_args(self, args) -> dict[str, str]:
         return dict(
-            fasta=args.fasta,
+            fasta=self.input_path(args.fasta),
             verbose=args.verbose,
             json_output=getattr(args, "json", False),
         )

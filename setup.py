@@ -58,7 +58,7 @@ setup(
         "console_scripts": _console_scripts,
     },
     version=__version__,
-    include_package_data=True,
+    package_data={"phykit": ["recoding_tables/*.txt"]},
     install_requires=REQUIRES,
 )
 

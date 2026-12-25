@@ -3,7 +3,7 @@ Synopsis
 
 .. code-block:: text
 
-   phykit variable_sites <alignment> [--json]
+   phykit variable_sites <alignment> [--verbose] [--sequence-type <sequence_type>] [--json]
 
 Arguments
 ^^^^^^^^^
@@ -25,6 +25,16 @@ source for accepted spellings, required arguments, types, defaults, and choices.
      - str
      - required
      - any
+   * - ``-v, --verbose``
+     - false
+     - boolean
+     - false
+     - any
+   * - ``--sequence-type``
+     - false
+     - string
+     - auto
+     - auto, dna, protein
    * - ``--json``
      - false
      - boolean

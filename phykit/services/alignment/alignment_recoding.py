@@ -124,10 +124,12 @@ class AlignmentRecoding(Alignment):
             "Dayhoff-15": "../../recoding_tables/Dayhoff-15.txt",
             "Dayhoff-18": "../../recoding_tables/Dayhoff-18.txt",
         }
-        pathing = recoding_paths.get(recoding, str(recoding))
+        pathing = str(recoding)
+        if recoding in recoding_paths:
+            pathing = path.join(here, recoding_paths[recoding])
 
         try:
-            with open(path.join(here, pathing)) as code:
+            with open(pathing) as code:
                 for line in code:
                     parts = line.split(None, 2)
                     recoding_table[parts[1].upper()] = parts[0].upper()
@@ -139,7 +141,7 @@ class AlignmentRecoding(Alignment):
 
     def process_args(self, args):
         return dict(
-            alignment_file_path=args.alignment,
+            alignment_file_path=self.input_path(args.alignment),
             code=args.code,
             json_output=getattr(args, "json", False),
         )

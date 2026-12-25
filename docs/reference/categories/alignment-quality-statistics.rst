@@ -11,7 +11,7 @@ Alignment quality & statistics
 - :doc:`Composition per taxon <../commands/composition_per_taxon>` - Nucleotide or amino acid composition per taxon
 - :doc:`Compositional bias per site <../commands/compositional_bias_per_site>` - Detect compositional bias across sites
 - :doc:`Evolutionary Rate per Site <../commands/evolutionary_rate_per_site>` - Site-specific evolutionary rate estimation
-- :doc:`Guanine-cytosine (GC) content <../commands/gc_content>` - GC content of an alignment
+- :doc:`Guanine-cytosine (GC) content <../commands/gc_content>` - GC content of aligned or unaligned sequences
 - :doc:`Identity matrix <../commands/identity_matrix>` - Pairwise sequence identity heatmap
 - :doc:`Occupancy per taxon <../commands/occupancy_per_taxon>` - Taxon occupancy in alignment columns
 - :doc:`Pairwise identity <../commands/pairwise_identity>` - Pairwise sequence identity in an alignment
