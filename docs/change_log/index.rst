@@ -28,7 +28,9 @@ Major changes to PhyKIT are summarized here.
 * ``alignment_length``, ``alignment_recoding``, ``gc_content``,
   ``parsimony_informative_sites``, ``rename_fasta_entries``, and
   ``variable_sites`` read standard input when the file is ``-``.
-* ``alignment_recoding`` finds custom recoding tables given by a relative path.
+* The built-in ``alignment_recoding`` schemes work when PhyKIT is installed with
+  pip. Their table files were missing from the installed package. Custom tables
+  can now be given by a relative path.
 * ``rename_fasta_entries --output`` writes to the name it is given. **Previously it
   added .renamed.fa to that name.** Blank lines and comments in the
   identifier map are skipped.
