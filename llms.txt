@@ -2,7 +2,7 @@
 
 > Command-line tools for processing and analyzing multiple sequence alignments, phylogenetic trees, and comparative trait data.
 
-Documentation version: 2.13.0
+Documentation version: 2.14.0
 
 ## Project and citation
 
@@ -52,7 +52,7 @@ Documentation version: 2.13.0
 - [composition_per_taxon](https://jlsteenwyk.com/PhyKIT/reference/commands/composition_per_taxon.html): Nucleotide or amino acid composition per taxon
 - [compositional_bias_per_site](https://jlsteenwyk.com/PhyKIT/reference/commands/compositional_bias_per_site.html): Detect compositional bias across sites
 - [evolutionary_rate_per_site](https://jlsteenwyk.com/PhyKIT/reference/commands/evolutionary_rate_per_site.html): Site-specific evolutionary rate estimation
-- [gc_content](https://jlsteenwyk.com/PhyKIT/reference/commands/gc_content.html): GC content of an alignment
+- [gc_content](https://jlsteenwyk.com/PhyKIT/reference/commands/gc_content.html): GC content of aligned or unaligned sequences
 - [identity_matrix](https://jlsteenwyk.com/PhyKIT/reference/commands/identity_matrix.html): Pairwise sequence identity heatmap
 - [occupancy_per_taxon](https://jlsteenwyk.com/PhyKIT/reference/commands/occupancy_per_taxon.html): Taxon occupancy in alignment columns
 - [pairwise_identity](https://jlsteenwyk.com/PhyKIT/reference/commands/pairwise_identity.html): Pairwise sequence identity in an alignment

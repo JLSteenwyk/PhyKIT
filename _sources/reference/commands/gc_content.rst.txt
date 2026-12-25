@@ -4,7 +4,7 @@
 Guanine-cytosine (GC) content
 =============================
 
-GC content of an alignment
+GC content of aligned or unaligned sequences
 
 Command identity
 ----------------
@@ -29,7 +29,10 @@ Guidance, interpretation, and examples
    :width: 75%
 
 
-Calculate GC content of a fasta file.
+Calculate GC content of a fasta file. Sequences do not need to be aligned.
+
+GC content is the fraction of called bases (A, C, G, T, and U) that are G or C.
+Gaps, N, and ambiguity codes are not counted.
 
 GC content is negatively correlated with phylogenetic signal.
 
@@ -44,7 +47,8 @@ doi: 10.1093/gbe/evw179.
 		phykit gc_content <fasta> [-v/--verbose] [--json]
 
 Options: |br|
-*<fasta>*: first argument after function name should be a fasta file |br|
+*<fasta>*: first argument after function name should be a fasta file. Use ``-`` for
+standard input |br|
 *-v/--verbose*: optional argument to print the GC content of each fasta
 entry |br|
 *--json*: optional argument to print results as JSON

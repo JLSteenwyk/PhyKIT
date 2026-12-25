@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/reference/commands/gc_content.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f5edd4dd"></script>
+      <script src="../../_static/documentation_options.js?v=7bb62513"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -39,8 +39,8 @@
 
 
 
-<meta name="description" content="PhyKIT gc_content — GC content of an alignment. See arguments, defaults, output and examples.">
-<meta property="og:description" content="PhyKIT gc_content — GC content of an alignment. See arguments, defaults, output and examples.">
+<meta name="description" content="PhyKIT gc_content — GC content of aligned or unaligned sequences. See arguments, defaults, output and examples.">
+<meta property="og:description" content="PhyKIT gc_content — GC content of aligned or unaligned sequences. See arguments, defaults, output and examples.">
 
 <meta property="og:title" content="Guanine-cytosine (GC) content — PhyKIT command">
 <meta property="og:site_name" content="PhyKIT">
@@ -52,7 +52,7 @@
 <link rel="help" type="text/plain" href="../../llms.txt" title="Documentation index">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/PhyKIT/#software", "@type": "SoftwareSourceCode", "name": "PhyKIT"}, "description": "PhyKIT gc_content \u2014 GC content of an alignment. See arguments, defaults, output and examples.", "headline": "Guanine-cytosine (GC) content", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "PhyKIT documentation", "url": "https://jlsteenwyk.com/PhyKIT/"}, "url": "https://jlsteenwyk.com/PhyKIT/reference/commands/gc_content.html"}
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/PhyKIT/#software", "@type": "SoftwareSourceCode", "name": "PhyKIT"}, "description": "PhyKIT gc_content \u2014 GC content of aligned or unaligned sequences. See arguments, defaults, output and examples.", "headline": "Guanine-cytosine (GC) content", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "PhyKIT documentation", "url": "https://jlsteenwyk.com/PhyKIT/"}, "url": "https://jlsteenwyk.com/PhyKIT/reference/commands/gc_content.html"}
 </script>
 
 
@@ -210,7 +210,7 @@
              
   <section id="guanine-cytosine-gc-content">
 <span id="command-gc-content"></span><span id="cmd-gc-content"></span><h1>Guanine-cytosine (GC) content<a class="headerlink" href="#guanine-cytosine-gc-content" title="Link to this heading"></a></h1>
-<p>GC content of an alignment</p>
+<p>GC content of aligned or unaligned sequences</p>
 <section id="command-identity">
 <h2>Command identity<a class="headerlink" href="#command-identity" title="Link to this heading"></a></h2>
 <dl class="field-list simple">
@@ -291,7 +291,9 @@ validation and scientific limitations are described in the guidance below.</p>
 <h2>Guidance, interpretation, and examples<a class="headerlink" href="#guidance-interpretation-and-examples" title="Link to this heading"></a></h2>
 <a class="reference internal image-reference" href="../../_images/gc_content.png"><img alt="PhyKIT gc content figure" class="align-center" src="../../_images/gc_content.png" style="width: 75%;" />
 </a>
-<p>Calculate GC content of a fasta file.</p>
+<p>Calculate GC content of a fasta file. Sequences do not need to be aligned.</p>
+<p>GC content is the fraction of called bases (A, C, G, T, and U) that are G or C.
+Gaps, N, and ambiguity codes are not counted.</p>
 <p>GC content is negatively correlated with phylogenetic signal.</p>
 <p>If there are multiple entries, use the -v/--verbose option
 to determine the GC content of each fasta entry separately.
@@ -302,7 +304,8 @@ doi: 10.1093/gbe/evw179.</p>
 </pre></div>
 </div>
 <p>Options: <br />
-<em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br />
+<em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file. Use <code class="docutils literal notranslate"><span class="pre">-</span></code> for
+standard input <br />
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta
 entry <br />
 <em>--json</em>: optional argument to print results as JSON</p>

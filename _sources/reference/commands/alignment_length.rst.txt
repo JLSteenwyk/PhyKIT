@@ -42,5 +42,6 @@ doi: 10.1093/gbe/evw179.
 		phykit aln_len <alignment> [--json]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file |br|
+*<alignment>*: first argument after function name should be an alignment file. Use ``-`` for
+standard input |br|
 *--json*: optional argument to print results as JSON

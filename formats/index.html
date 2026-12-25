@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/formats/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=f5edd4dd"></script>
+      <script src="../_static/documentation_options.js?v=7bb62513"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -88,7 +88,11 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Input formats</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#multiple-sequence-alignments">Multiple sequence alignments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#multiple-sequence-alignments">Multiple sequence alignments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dna-and-protein-alignments">DNA and protein alignments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unaligned-sequences-and-standard-input">Unaligned sequences and standard input</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#phylogenetic-trees">Phylogenetic trees</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#taxon-names">Taxon names</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#single-trait-tables">Single-trait tables</a></li>
@@ -197,6 +201,28 @@ identifier:</p>
 </div>
 <p>Use unique identifiers. Gap characters are normally <code class="docutils literal notranslate"><span class="pre">-</span></code>; the handling of
 ambiguous characters depends on the statistic being calculated.</p>
+<section id="dna-and-protein-alignments">
+<h3>DNA and protein alignments<a class="headerlink" href="#dna-and-protein-alignments" title="Link to this heading"></a></h3>
+<p>PhyKIT detects the sequence type from the letters in the file. The distinction
+matters most for N, which is missing data in DNA and asparagine in proteins.</p>
+<p>Ambiguity codes such as R and Y are also amino acid letters. An alignment that
+contains only nucleotide letters and ambiguity codes is read as DNA when at least
+three quarters of its letters, not counting N, are A, C, G, T, or U. An alignment
+of only R and Y, with or without N, is also read as DNA. For <code class="docutils literal notranslate"><span class="pre">variable_sites</span></code>
+and <code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">--sequence-type</span> <span class="pre">dna</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--sequence-type</span> <span class="pre">protein</span></code> overrides the detection.</p>
+</section>
+<section id="unaligned-sequences-and-standard-input">
+<h3>Unaligned sequences and standard input<a class="headerlink" href="#unaligned-sequences-and-standard-input" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">gc_content</span></code>, <code class="docutils literal notranslate"><span class="pre">faidx</span></code>, and <code class="docutils literal notranslate"><span class="pre">rename_fasta_entries</span></code> accept FASTA files whose
+sequences differ in length.</p>
+<p><code class="docutils literal notranslate"><span class="pre">alignment_length</span></code>, <code class="docutils literal notranslate"><span class="pre">alignment_recoding</span></code>, <code class="docutils literal notranslate"><span class="pre">gc_content</span></code>,
+<code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">rename_fasta_entries</span></code>, and <code class="docutils literal notranslate"><span class="pre">variable_sites</span></code>
+read standard input when the file name is <code class="docutils literal notranslate"><span class="pre">-</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="n">genome</span><span class="o">.</span><span class="n">fa</span> <span class="o">|</span> <span class="n">phykit</span> <span class="n">gc_content</span> <span class="o">-</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="phylogenetic-trees">
 <h2>Phylogenetic trees<a class="headerlink" href="#phylogenetic-trees" title="Link to this heading"></a></h2>

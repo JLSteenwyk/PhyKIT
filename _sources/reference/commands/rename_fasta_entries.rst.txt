@@ -36,6 +36,10 @@ an alignment file.
 	phykit rename_fasta_entries <fasta> -i/--idmap <idmap> [-o/--output <output_file>] [--json]
 
 Options: |br|
-*<fasta>*: first argument after function name should be a FASTA file |br|
-*-i/--idmap*: identifier map of current FASTA names (col1) and desired FASTA names (col2) |br|
+*<fasta>*: first argument after function name should be a FASTA file. Use ``-`` for
+standard input |br|
+*-i/--idmap*: identifier map of current FASTA names (col1) and desired FASTA names (col2).
+Blank lines and lines that start with ``#`` are skipped |br|
+*-o/--output*: optional name of the output file. The default is the input name with
+``.renamed.fa`` added |br|
 *--json*: optional argument to print results as JSON

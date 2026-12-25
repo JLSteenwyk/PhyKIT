@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "phykit_version": "2.13.0",
+  "phykit_version": "2.14.0",
   "generated_from": [
     "phykit/cli_registry.py",
     "live argparse parsers",
@@ -8710,15 +8710,15 @@
         "pk_gc"
       ],
       "title": "Guanine-cytosine (GC) content",
-      "summary": "GC content of an alignment",
+      "summary": "GC content of aligned or unaligned sequences",
       "categories": [
         "Alignment quality & statistics"
       ],
       "page": "reference/commands/gc_content.rst",
       "documentation": {
-        "purpose": "GC content of an alignment",
+        "purpose": "GC content of aligned or unaligned sequences",
         "use_cases": [
-          "GC content of an alignment"
+          "GC content of aligned or unaligned sequences"
         ],
         "input_formats": [],
         "outputs": [],
@@ -12517,6 +12517,39 @@
           "nargs": null,
           "default": null,
           "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "verbose",
+          "flags": [
+            "-v",
+            "--verbose"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        },
+        {
+          "name": "sequence_type",
+          "flags": [
+            "--sequence-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "auto",
+          "choices": [
+            "auto",
+            "dna",
+            "protein"
+          ],
           "metavar": null,
           "action": "_StoreAction"
         },
@@ -25820,6 +25853,39 @@
           "nargs": null,
           "default": null,
           "choices": null,
+          "metavar": null,
+          "action": "_StoreAction"
+        },
+        {
+          "name": "verbose",
+          "flags": [
+            "-v",
+            "--verbose"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "boolean",
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "metavar": null,
+          "action": "_StoreTrueAction"
+        },
+        {
+          "name": "sequence_type",
+          "flags": [
+            "--sequence-type"
+          ],
+          "positional": false,
+          "required": false,
+          "type": "string",
+          "nargs": null,
+          "default": "auto",
+          "choices": [
+            "auto",
+            "dna",
+            "protein"
+          ],
           "metavar": null,
           "action": "_StoreAction"
         },

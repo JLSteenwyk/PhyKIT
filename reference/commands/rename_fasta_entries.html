@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/reference/commands/rename_fasta_entries.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f5edd4dd"></script>
+      <script src="../../_static/documentation_options.js?v=7bb62513"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -295,8 +295,12 @@ an alignment file.</p>
 </pre></div>
 </div>
 <p>Options: <br />
-<em>&lt;fasta&gt;</em>: first argument after function name should be a FASTA file <br />
-<em>-i/--idmap</em>: identifier map of current FASTA names (col1) and desired FASTA names (col2) <br />
+<em>&lt;fasta&gt;</em>: first argument after function name should be a FASTA file. Use <code class="docutils literal notranslate"><span class="pre">-</span></code> for
+standard input <br />
+<em>-i/--idmap</em>: identifier map of current FASTA names (col1) and desired FASTA names (col2).
+Blank lines and lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code> are skipped <br />
+<em>-o/--output</em>: optional name of the output file. The default is the input name with
+<code class="docutils literal notranslate"><span class="pre">.renamed.fa</span></code> added <br />
 <em>--json</em>: optional argument to print results as JSON</p>
 </section>
 </section>

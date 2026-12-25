@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/PhyKIT/reference/commands/parsimony_informative_sites.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=f5edd4dd"></script>
+      <script src="../../_static/documentation_options.js?v=7bb62513"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -235,7 +235,7 @@
 <h2>Runtime interface<a class="headerlink" href="#runtime-interface" title="Link to this heading"></a></h2>
 <section id="synopsis">
 <h3>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit parsimony_informative_sites &lt;alignment&gt; [--json]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>phykit parsimony_informative_sites &lt;alignment&gt; [--verbose] [--sequence-type &lt;sequence_type&gt;] [--json]
 </pre></div>
 </div>
 </section>
@@ -265,6 +265,18 @@ source for accepted spellings, required arguments, types, defaults, and choices.
 <td><p>str</p></td>
 <td><p>required</p></td>
 <td><p>any</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-v,</span> <span class="pre">--verbose</span></code></p></td>
+<td><p>false</p></td>
+<td><p>boolean</p></td>
+<td><p>false</p></td>
+<td><p>any</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--sequence-type</span></code></p></td>
+<td><p>false</p></td>
+<td><p>string</p></td>
+<td><p>auto</p></td>
+<td><p>auto, dna, protein</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
 <td><p>false</p></td>
@@ -296,11 +308,16 @@ sites and phylogenetic signal was determined by Shen
 et al., Genome Biology and Evolution (2016),
 doi: 10.1093/gbe/evw179 and Steenwyk et al., PLOS Biology
 (2020), doi: 10.1371/journal.pbio.3001007.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>parsimony_informative_sites<span class="w"> </span>&lt;alignment&gt;<span class="w"> </span><span class="o">[</span>--json<span class="o">]</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>parsimony_informative_sites<span class="w"> </span>&lt;alignment&gt;<span class="w"> </span><span class="o">[</span>-v/--verbose<span class="o">]</span><span class="w"> </span><span class="o">[</span>--sequence-type<span class="w"> </span>&lt;auto<span class="p">|</span>dna<span class="p">|</span>protein&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>--json<span class="o">]</span>
 </pre></div>
 </div>
 <p>Options: <br />
-<em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br />
+<em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file. Use <code class="docutils literal notranslate"><span class="pre">-</span></code> for
+standard input <br />
+<em>-v/--verbose</em>: optional argument to print the zero-based index and
+classification of each site instead of the summary <br />
+<em>--sequence-type</em>: <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default), <code class="docutils literal notranslate"><span class="pre">dna</span></code>, or <code class="docutils literal notranslate"><span class="pre">protein</span></code>. N is missing data
+in DNA and asparagine in protein alignments <br />
 <em>--json</em>: optional argument to print results as JSON</p>
 </section>
 </section>
