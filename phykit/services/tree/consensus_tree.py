@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .base import Tree
 from ...errors import PhykitUserError
+from ...helpers import consensus
 
 
 _path_exists = os.path.exists
@@ -26,22 +27,7 @@ class _LazyPhylo:
         return self.read(*args, **kwargs)
 
 
-class _LazyConsensus:
-    def strict_consensus(self, *args, **kwargs):
-        from Bio.Phylo import Consensus as _Consensus
-
-        self.strict_consensus = _Consensus.strict_consensus
-        return self.strict_consensus(*args, **kwargs)
-
-    def majority_consensus(self, *args, **kwargs):
-        from Bio.Phylo import Consensus as _Consensus
-
-        self.majority_consensus = _Consensus.majority_consensus
-        return self.majority_consensus(*args, **kwargs)
-
-
 Phylo = _LazyPhylo()
-Consensus = _LazyConsensus()
 
 
 def _all_tip_sets_identical(tip_sets) -> bool:
@@ -182,8 +168,8 @@ class ConsensusTree(Tree):
 
     def _infer_consensus(self, trees: list):
         if self.method == "strict":
-            return Consensus.strict_consensus(trees)
-        return Consensus.majority_consensus(trees, cutoff=0.5)
+            return consensus.strict_consensus(trees)
+        return consensus.majority_consensus(trees, cutoff=0.5)
 
     def run(self):
         trees = self._parse_trees_from_source(self.trees)
@@ -191,8 +177,8 @@ class ConsensusTree(Tree):
             raise PhykitUserError(["No trees were parsed from input."], code=2)
 
         trees, pruned, taxa_count = self._normalize_taxa(trees)
-        consensus = self._infer_consensus(trees)
-        newick = consensus.format("newick").strip()
+        consensus_tree = self._infer_consensus(trees)
+        newick = consensus_tree.format("newick").strip()
 
         if self.json_output:
             print_json(
