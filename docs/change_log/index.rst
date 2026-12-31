@@ -6,6 +6,15 @@ Change log
 
 Major changes to PhyKIT are summarized here.
 
+**Unreleased**:
+
+* ``consensus_tree`` no longer depends on the order in which each tree lists its
+  taxa. Previously, clades were confused when that order differed between trees,
+  so clades could be missing, wrong, or have the wrong support and branch length.
+  **Results change for input trees that list their taxa in different orders**,
+  with both the majority and the strict method. Results are the same when every
+  tree has the same order. The command is also faster.
+
 **2.14.0**:
 
 * ``tree_space`` works with scikit-learn 1.10, so PhyKIT no longer requires an

@@ -5,7 +5,6 @@ import sys
 
 import pytest
 from Bio import Phylo
-from Bio.Phylo import Consensus as BioConsensus
 from Bio.Phylo.BaseTree import TreeMixin
 
 from phykit.errors import PhykitUserError
@@ -25,8 +24,6 @@ import sys
 import phykit.services.tree.consensus_tree as module
 
 assert hasattr(module.Phylo, "read")
-assert hasattr(module.Consensus, "strict_consensus")
-assert hasattr(module.Consensus, "majority_consensus")
 assert "json" not in sys.modules
 assert "typing" not in sys.modules
 assert "phykit.helpers.json_output" not in sys.modules
@@ -67,38 +64,6 @@ def test_lazy_phylo_caches_resolved_read(monkeypatch):
     assert calls == [
         (("tree", "newick"), {}),
         (("tree2", "newick"), {}),
-    ]
-
-
-def test_lazy_consensus_caches_resolved_callables(monkeypatch):
-    strict_calls = []
-    majority_calls = []
-
-    def cached_strict(*args, **kwargs):
-        strict_calls.append((args, kwargs))
-        return "strict"
-
-    def cached_majority(*args, **kwargs):
-        majority_calls.append((args, kwargs))
-        return "majority"
-
-    lazy = consensus_tree_module._LazyConsensus()
-
-    monkeypatch.setattr(BioConsensus, "strict_consensus", cached_strict)
-    monkeypatch.setattr(BioConsensus, "majority_consensus", cached_majority)
-    assert lazy.strict_consensus(["a"]) == "strict"
-    assert lazy.majority_consensus(["b"], cutoff=0.5) == "majority"
-    monkeypatch.setattr(BioConsensus, "strict_consensus", lambda *_args: "uncached")
-    monkeypatch.setattr(BioConsensus, "majority_consensus", lambda *_args: "uncached")
-
-    assert lazy.strict_consensus(["c"]) == "strict"
-    assert lazy.majority_consensus(["d"], cutoff=0.25) == "majority"
-    assert lazy.__dict__["strict_consensus"] is cached_strict
-    assert lazy.__dict__["majority_consensus"] is cached_majority
-    assert strict_calls == [((["a"],), {}), ((["c"],), {})]
-    assert majority_calls == [
-        ((["b"],), {"cutoff": 0.5}),
-        ((["d"],), {"cutoff": 0.25}),
     ]
 
 
@@ -353,3 +318,26 @@ class TestConsensusTree:
         svc.run()
 
         assert "A" in printed["v"] and "D" in printed["v"]
+
+    @pytest.mark.parametrize("method", ["strict", "majority"])
+    def test_taxon_order_does_not_change_consensus(self, tmp_path, capsys, method):
+        # One topology written three ways: every clade is in every tree.
+        trees = _write(
+            tmp_path / "trees.nwk",
+            "(((A:1,B:1):1,C:1):1,(D:1,E:1):1);\n"
+            "((D:1,E:1):1,(C:1,(B:1,A:1):1):1);\n"
+            "((E:1,D:1):1,((B:1,A:1):1,C:1):1);\n",
+        )
+        ConsensusTree(
+            Namespace(trees=trees, method=method, missing_taxa="error", json=False)
+        ).run()
+        tree = Phylo.read(StringIO(capsys.readouterr().out), "newick")
+        clades = {
+            frozenset(tip.name for tip in clade.get_terminals()): clade.confidence
+            for clade in tree.get_nonterminals()
+            if clade is not tree.root
+        }
+        assert {frozenset("AB"), frozenset("ABC")} <= set(clades)
+        assert set(clades) <= {frozenset("AB"), frozenset("ABC"), frozenset("DE")}
+        if method == "majority":
+            assert set(clades.values()) == {100.0}
